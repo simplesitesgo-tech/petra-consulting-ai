@@ -117,7 +117,7 @@ def main():
         check("Approving applies the change and bumps the version",
               r2["version"] == 2 and pb["vendor_rules"]["COSTCO WHSE"]["category"] == "Supplies" and pb["thresholds"]["large_purchase_amount"] == 2000)
         md = (f / "playbook.md").read_text()
-        check("A plain English playbook.md is written by code", "COSTCO WHSE is always **Supplies**" in md and "—" not in md)
+        check("A plain English playbook.md is written by code", "COSTCO WHSE is always **Supplies**" in md and "\u2014" not in md)
         try:
             playbook.decide(f, a["change_id"], True, "Nick")
             twice = False
