@@ -102,7 +102,7 @@ def main():
         check("Every report says it is a draft and not sent to the client", rw.DRAFT_LINE in page)
         check("Items still waiting for review are called out", ("still waiting for review" in page) == (r["items_waiting_for_review"] > 0),
               f"{r['items_waiting_for_review']} waiting")
-        check("No em dashes anywhere in the report", "—" not in page)
+        check("No em dashes anywhere in the report", "\u2014" not in page)
         sent = " ".join(StandIn.sent)
         info = json.loads((f / "client-info.json").read_text())
         balances = [pretty(v) for a in r["cash"].values() for v in a.values()]

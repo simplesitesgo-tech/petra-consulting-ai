@@ -183,7 +183,7 @@ def check_ai_text(text, allowed, must_have=()):
     """Returns a problem description, or None if the text is safe to use."""
     if not text or not text.strip():
         return "empty"
-    if "—" in text or "–" in text:
+    if "\u2014" in text or "\u2013" in text:
         return "used a dash that is not allowed"
     names = PLACEHOLDER.findall(text)
     unknown = [n for n in names if n not in allowed]
