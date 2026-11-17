@@ -268,6 +268,37 @@ def decide(folder, change_id, approve, by, agent="Dashboard", log=None):
     return {"status": "approved", "text": row["text"], "version": pb["version"]}
 
 
+def decide_many(folder, change_ids, by, agent="Dashboard", log=None):
+    """Approve several suggested changes as ONE decision: one new playbook version. Each is still checked."""
+    if not (by or "").strip():
+        raise StopRun("Please enter your name first. It goes in the audit trail.")
+    waiting = {r["change_id"]: r for r in changes(folder, "waiting")}
+    rows = [waiting[i] for i in change_ids if i in waiting]
+    if not rows:
+        return {"approved": 0, "version": load(folder)["version"]}
+    log = log or AuditLog(folder, agent, "approve-all")
+    pb = load(folder)
+    now = dt.datetime.now().isoformat(timespec="seconds")
+    applied = []
+    for row in rows:
+        try:
+            clean = check(folder, pb, row["change"])  # re-checked against the playbook as it is now
+        except StopRun as e:
+            log.write("Playbook change could not be applied", f"{row['text']} | {e}")
+            continue
+        apply(folder, pb, clean)
+        applied.append(row)
+    if not applied:
+        return {"approved": 0, "version": pb["version"]}
+    pb["version"] += 1
+    pb["approved_at"], pb["approved_by"] = now, by
+    save(folder, pb)
+    for row in applied:
+        _append(folder, {**row, "at": now, "status": "approved", "by": by, "playbook_version": pb["version"]})
+    log.write("Playbook changes approved together", f"{len(applied)} changes by {by} | playbook version {pb['version']}")
+    return {"approved": len(applied), "version": pb["version"]}
+
+
 def apply(folder, pb, c):
     k = c["type"]
     if k == "set_text":

@@ -23,6 +23,7 @@ You only need to do this once each time you open Terminal.
 | Talk to the Master Agent about the whole firm | `./petra master` |
 | Mark a monthly report approved, then sent (people only) | `./petra mark marias-tacos 2026-10 approved` |
 | Talk to a client's Lead Agent | `./petra lead marias-tacos` |
+| Add and onboard a new client | In the dashboard: **+ Add client** in the sidebar |
 | Onboarding interview (existing client) | `./petra onboard marias-tacos` |
 | Onboarding interview (new fake client) | `./petra onboard "Sunrise Bakery" --type restaurant` |
 | Approve or fix the Needs Review items | `./petra review marias-tacos` |

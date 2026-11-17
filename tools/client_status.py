@@ -121,6 +121,8 @@ def status(folder):
         blockers.append(f"{len(downloads)} bank download(s) waiting to be imported")
     if blocked:
         blockers.append("The last sorter run stopped on a failed tie-out")
+    elif stage == 2:
+        blockers.append(f"Statements through {latest} are ready for the Sorter")
     if stage == 4:
         blockers.append(f"{len(open_items) - len(asked)} item(s) waiting for an accountant")
     if asked:

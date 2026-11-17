@@ -28,6 +28,7 @@ import csv
 import datetime as dt
 import importlib
 import json
+import os
 import random
 import re
 import shutil
@@ -36,7 +37,7 @@ import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-CLIENTS = PROJECT / "clients"
+CLIENTS = Path(os.environ["PETRA_CLIENTS_DIR"]) if os.environ.get("PETRA_CLIENTS_DIR") else PROJECT / "clients"  # tests use a temp copy
 TEMPLATE = CLIENTS / "_template"
 PROFILES = Path(__file__).resolve().parent / "profiles"
 CHARTS = Path(__file__).resolve().parent / "charts-of-accounts"

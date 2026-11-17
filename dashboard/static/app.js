@@ -371,6 +371,7 @@
     var t = pb.thresholds;
     el.innerHTML = '<div class="head-row"><h2 class="section-title">' + (pb.version ? 'Version ' + pb.version : 'No playbook yet') + '</h2>' +
       '<span class="muted small">' + (pb.approved_by ? 'Last change approved by ' + esc(pb.approved_by) + ' on ' + esc((pb.approved_at || '').slice(0, 10)) : 'Run the onboarding interview: ./petra onboard ' + esc(c.slug)) + '</span></div>' +
+      (pb.version ? '' : '<div class="mark-row" style="margin-bottom:18px"><a class="btn-primary btn-small" href="#onboard-' + esc(c.slug) + '">Start onboarding interview</a><span class="muted small">The Lead asks 22 questions and drafts this playbook for your approval.</span></div>') +
       '<div class="pb-block" style="margin-bottom:20px"><h4>Waiting for a person</h4>' + changes + '</div>' +
       '<div class="pb-grid">' +
         '<div class="pb-block"><h4>Vendor rules</h4>' + (pb.vendor_rules.length ? '<ul>' + pb.vendor_rules.map(function (r) { return '<li>' + esc(r.vendor) + ' is always <b>' + esc(r.category) + '</b></li>'; }).join('') + '</ul>' : '<p>None yet.</p>') + '</div>' +
@@ -627,6 +628,134 @@
     }).catch(function () {});
   }
 
+  // ---------- onboarding a new client ----------
+  function renderNewClient() {
+    main.innerHTML = '<div class="page">' +
+      '<section><div class="section-label">New client</div><h1 class="page-title">Add a client</h1>' +
+      '<p class="lede">Create the client, then the Lead Agent interviews you about how they run their money and drafts their playbook. For now every new client is a fake test client.</p></section>' +
+      steps(1) +
+      '<section><form class="card navy form-grid" id="new-form">' +
+        '<label for="nc-name">Client name<input type="text" id="nc-name" maxlength="60" required placeholder="For example: Sunrise Bakery"></label>' +
+        '<label for="nc-type">Business type<select id="nc-type"><option value="restaurant">Restaurant</option><option value="contractor">Contractor</option></select></label>' +
+        '<label for="nc-loc">Location<input type="text" id="nc-loc" maxlength="80" placeholder="City, State"></label>' +
+        '<label for="nc-emp">Employees<input type="text" id="nc-emp" inputmode="numeric" maxlength="5" placeholder="6"></label>' +
+        '<div class="full"><span class="tag">Fake test client</span><button type="submit" class="btn-primary btn-small">Create and start the interview</button></div>' +
+      '</form></section></div>';
+    enter();
+    document.getElementById('new-form').onsubmit = function (e) {
+      e.preventDefault();
+      needName(function () {
+        api('/api/clients-new', { name: val('nc-name'), business_type: val('nc-type'), location: val('nc-loc'), employees: val('nc-emp'), reviewer: reviewer() })
+          .then(function (r) { toast('Created ' + r.name + '.'); loadOverview(); location.hash = '#onboard-' + r.slug; })
+          .catch(function (err) { toast(err.message, true); });
+      });
+    };
+  }
+  function val(id) { return document.getElementById(id).value; }
+  function steps(n) {
+    var names = ['Create the client', 'Interview', 'Approve the playbook', 'Statements'];
+    return '<ol class="steps">' + names.map(function (s, i) {
+      return '<li class="' + (i + 1 < n ? 'done' : i + 1 === n ? 'now' : '') + '"><span>' + (i + 1) + '</span>' + s + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  function renderOnboard(slug) {
+    main.innerHTML = '<div class="loading">Opening the interview...</div>';
+    api('/api/clients/' + slug + '/onboarding').then(function (o) { drawOnboard(slug, o, true); })
+      .catch(function (e) { main.innerHTML = '<div class="page"><div class="banner">' + esc(e.message) + '</div></div>'; });
+  }
+  function onboardStep(slug, body, busyText) {
+    needName(function () {
+      body.reviewer = reviewer();
+      var side = document.getElementById('ob-side');
+      if (side) side.innerHTML = ringed('running', 'lead') + '<div class="boss-name">Lead Agent</div><div class="bubble">' + esc(busyText || 'Thinking...') + '</div>';
+      main.querySelectorAll('#ob-panel button, #ob-panel textarea').forEach(function (b) { b.disabled = true; });
+      api('/api/clients/' + slug + '/onboarding', body).then(function (o) { drawOnboard(slug, o, false); })
+        .catch(function (e) { toast(e.message, true); renderOnboard(slug); });
+    });
+  }
+  function drawOnboard(slug, o, first) {
+    var stage = !o.started ? 2 : !o.done ? 2 : (o.changes.length || !o.drafted) ? 3 : 4;
+    var says = !o.started ? 'I will ask 22 questions, one at a time. Answer in plain English. Skip anything you do not know yet.'
+      : !o.done ? (o.current.kind === 'follow_up' ? 'One quick follow-up on your last answer.' : o.current.topic + ': question ' + o.current.n + ' of ' + o.total + '.')
+      : !o.drafted ? 'Interview done. I can draft the playbook now.'
+      : o.changes.length ? 'Here is the draft. Approve or reject each change.' : 'Playbook approved. Next, statements.';
+    var panel = '';
+    if (!o.started) {
+      panel = '<p>The interview covers money flow, owner habits, special rules, and reporting needs. Every answer is saved as you go, so you can stop and come back.</p>' +
+        '<p class="muted small">Never type account numbers, tax IDs, or passwords. Answers with them are refused and never sent anywhere.</p>' +
+        '<button type="button" class="btn-primary" id="ob-start">Start the interview</button>';
+    } else if (!o.done) {
+      var recent = (o.recent || []).map(function (a) {
+        return '<div class="msg bot"><span class="from">Lead</span>' + esc(a.question) + '</div><div class="msg me">' + esc(a.answer) + '</div>' +
+          (a.follow_up && a.follow_up_answer ? '<div class="msg bot"><span class="from">Lead</span>' + esc(a.follow_up) + '</div><div class="msg me">' + esc(a.follow_up_answer) + '</div>' : '');
+      }).join('');
+      panel = '<div class="ob-progress"><div class="bar-track"><div class="bar-fill" style="--fill: var(--gold)" data-w="' + Math.round(100 * o.answered / o.total) + '"></div></div>' +
+        '<span class="muted small">' + o.answered + ' of ' + o.total + ' answered</span></div>' +
+        '<div class="chat-log ob-log">' + recent + (o.current.kind === 'question' ? '' : '') + '<div class="msg bot ob-q"><span class="from">' + esc(o.current.kind === 'follow_up' ? 'Lead, follow-up' : o.current.topic) + '</span>' + esc(o.current.text) + '</div></div>' +
+        '<form class="chat-form" id="ob-form"><textarea id="ob-answer" rows="2" placeholder="Your answer..."></textarea>' +
+        '<div class="ob-buttons"><button type="submit" class="btn-primary btn-small">Next</button><button type="button" class="btn-outline btn-small" id="ob-skip">Skip</button></div></form>';
+    } else if (!o.drafted) {
+      panel = '<p>All ' + o.total + ' questions are answered. The Lead will turn your answers into suggested playbook changes. Nothing takes effect until you approve it.</p>' +
+        '<button type="button" class="btn-primary" id="ob-draft">Draft the playbook</button>';
+    } else {
+      var refused = (o.refused || []).map(function (r) { return '<li>' + esc(r.why) + '</li>'; }).join('');
+      panel = (o.changes.length ? '<div class="head-row" style="margin-bottom:6px"><span class="muted small">' + o.changes.length + ' change' + (o.changes.length === 1 ? '' : 's') + ' waiting for you</span>' +
+          '<button type="button" class="btn-primary btn-small" id="ob-all">Approve all remaining</button></div>' +
+          o.changes.map(function (c) {
+            return '<div class="change"><div><div class="what">' + esc(c.text) + '</div><div class="why">' + esc(c.reason) + '</div></div>' +
+              '<div class="actions"><button type="button" class="btn-primary btn-small" data-ch="' + esc(c.id) + '" data-ok="1">Approve</button><button type="button" class="btn-outline btn-small" data-ch="' + esc(c.id) + '" data-ok="0">Reject</button></div></div>';
+          }).join('') : '<p>Every suggested change has a decision. The playbook is version ' + o.playbook_version + '.</p>') +
+        (refused ? '<div class="pb-block" style="margin-top:16px"><h4>Refused by code (safety floor)</h4><ul>' + refused + '</ul></div>' : '');
+    }
+    var stmts = '';
+    if (o.drafted && !o.changes.length) {
+      stmts = o.has_statements
+        ? '<p>Statements are ready.</p><a class="btn-primary btn-small" href="#client-' + esc(slug) + '">Open the client and run the Sorter</a>'
+        : '<p>For this fake test client, create fake bank and card statements so the team can start working. (Real clients will import bank downloads here.)</p>' +
+          '<div class="form-grid inline"><label for="ob-months">Months<input type="text" id="ob-months" inputmode="numeric" value="3"></label>' +
+          '<label for="ob-txns">About how many transactions<input type="text" id="ob-txns" inputmode="numeric" value="240"></label>' +
+          '<div class="full"><button type="button" class="btn-primary btn-small" id="ob-fake">Create fake statements</button></div></div>';
+    }
+    main.innerHTML = '<div class="page">' +
+      '<section><div class="section-label">Onboarding</div><h1 class="page-title">' + esc(o.name) + '</h1><div class="tags"><span class="tag">Fake test client</span><span class="tag">' + esc(o.business_type) + '</span></div></section>' +
+      steps(stage) +
+      '<section><div class="card gold boss"><div class="boss-side" id="ob-side">' + ringed(o.drafted && !o.changes.length ? 'complete' : 'review', 'lead') +
+        '<div class="boss-name">Lead Agent</div><div class="boss-role">' + esc(o.name) + '</div><div class="bubble">' + esc(says) + '</div></div>' +
+        '<div id="ob-panel" class="ob-panel">' + panel + '</div></div></section>' +
+      (stmts ? '<section><div class="section-label">Statements</div><div class="card teal">' + stmts + '</div></section>' : '') +
+      '</div>';
+    if (first) enter(); else main.classList.remove('leaving');
+    countUp(main);
+    var log = main.querySelector('.ob-log'); if (log) log.scrollTop = log.scrollHeight;
+    var ta = document.getElementById('ob-answer');
+    if (ta) {
+      ta.focus();
+      ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('ob-form').requestSubmit(); } });
+      document.getElementById('ob-form').onsubmit = function (e) { e.preventDefault(); if (ta.value.trim()) onboardStep(slug, { action: 'answer', text: ta.value }, 'Reading your answer...'); };
+      document.getElementById('ob-skip').onclick = function () { onboardStep(slug, { action: 'skip' }, 'Saving that as an open question...'); };
+    }
+    var b;
+    if ((b = document.getElementById('ob-start'))) b.onclick = function () { onboardStep(slug, { action: 'start' }, 'Getting ready...'); };
+    if ((b = document.getElementById('ob-draft'))) b.onclick = function () { onboardStep(slug, { action: 'draft' }, 'Drafting the playbook from your answers. This can take a minute or two.'); };
+    if ((b = document.getElementById('ob-all'))) b.onclick = function () { onboardStep(slug, { action: 'approve_all' }, 'Approving...'); };
+    main.querySelectorAll('[data-ch]').forEach(function (btn) {
+      btn.onclick = function () {
+        needName(function () {
+          api('/api/clients/' + slug + '/playbook-decision', { id: btn.dataset.ch, approve: btn.dataset.ok === '1', reviewer: reviewer() })
+            .then(function () { renderOnboardQuiet(slug); }).catch(function (e) { toast(e.message, true); });
+        });
+      };
+    });
+    if ((b = document.getElementById('ob-fake'))) b.onclick = function () {
+      b.disabled = true; b.textContent = 'Creating...';
+      api('/api/clients/' + slug + '/fake-data', { months: val('ob-months'), transactions: val('ob-txns') })
+        .then(function () { toast('Fake statements created.'); loadOverview(); renderOnboardQuiet(slug); })
+        .catch(function (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Create fake statements'; });
+    };
+  }
+  function renderOnboardQuiet(slug) { api('/api/clients/' + slug + '/onboarding').then(function (o) { drawOnboard(slug, o, false); }); }
+
   // ---------- routing ----------
   function route() {
     var h = location.hash.replace('#', '');
@@ -639,7 +768,15 @@
   }
   function go() {
     var h = location.hash.replace('#', '');
-    if (h.indexOf('client-') === 0) {
+    if (h === 'new-client') {
+      state.slug = null; state.client = null;
+      loadOverview();  // keeps the client list in the sidebar filled
+      renderNewClient();
+    } else if (h.indexOf('onboard-') === 0) {
+      state.slug = null; state.client = null;
+      loadOverview();
+      renderOnboard(h.slice(8));
+    } else if (h.indexOf('client-') === 0) {
       state.slug = h.slice(7); state.client = null; state.editing = null; state.report = null; state.lastDecisionAt = Date.now();
       main.innerHTML = '<div class="loading">Opening the client...</div>';
       refreshClient();

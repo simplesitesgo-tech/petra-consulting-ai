@@ -172,8 +172,10 @@ class Onboarding:
             "(Venmo, Zelle, PayPal, Cash App, Apple Cash). Give each change a one-sentence reason that cites the answer. No em dashes.")
         user = json.dumps({"business_type": self.business_type, "allowed_text_fields": fields,
                            "chart_of_accounts": list(load_chart(self.folder)), "answers": self.answers}, indent=1)
-        r = self.client().beta.messages.parse(
-            model=self.model, max_tokens=16000, output_format=Draft, output_config={"effort": "high"},
+        c = self.client()
+        c = c.with_options(timeout=300.0) if hasattr(c, "with_options") else c  # a long draft is never cut off and restarted
+        r = c.beta.messages.parse(
+            model=self.model, max_tokens=16000, output_format=Draft, output_config={"effort": "medium"},
             betas=["server-side-fallback-2026-07-01"], fallbacks="default", system=system,
             messages=[{"role": "user", "content": user}])
         if r.stop_reason == "refusal" or r.parsed_output is None:
@@ -230,6 +232,99 @@ class Onboarding:
         self.say(f"\nDone. {approved} changes approved. The playbook is now version {pb['version']}. "
                  f"Read it in {self.folder.name}/playbook.md.")
         return {"suggested": suggested, "refused": refused, "approved": approved, "version": pb["version"]}
+
+
+class OnboardingFlow(Onboarding):
+    """
+    The same interview, one step at a time, for the dashboard. Every answer is saved
+    right away in conversations/onboarding-state.json, so it can be closed and resumed.
+    """
+
+    def __init__(self, folder, person, client=None, model=MODEL):
+        super().__init__(folder, person, ask=None, say=None, client=client, model=model)
+        self.state_path = folder / "conversations" / "onboarding-state.json"
+        self.qs = questions()
+        st = json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
+        self.answers = st.get("answers", [])
+        self.index = st.get("index", 0)
+        self.pending = st.get("pending")
+        self.drafted = st.get("drafted", False)
+        self.refused = st.get("refused", [])
+        if st.get("run_id"):  # keep one transcript and log run for the whole interview
+            self.run_id = st["run_id"]
+            self.log = AuditLog(folder, AGENT, self.run_id)
+            self.transcript = folder / "conversations" / f"{self.run_id}.jsonl"
+        elif not self.state_path.exists():
+            self.log.write("Onboarding started", f"{len(self.qs)} questions, answered by {self.person} in the dashboard")
+            self._store()
+
+    def _store(self):
+        self.state_path.write_text(json.dumps({"run_id": self.run_id, "answers": self.answers, "index": self.index,
+                                               "pending": self.pending, "drafted": self.drafted, "refused": self.refused},
+                                              indent=1))
+
+    def state(self):
+        cur = None
+        if self.pending:
+            cur = {"kind": "follow_up", "text": self.pending["text"], "n": self.pending["n"]}
+        elif self.index < len(self.qs):
+            q = self.qs[self.index]
+            cur = {"kind": "question", "n": q["n"], "topic": q["topic"], "text": q["question"]}
+        return {"total": len(self.qs), "answered": self.index, "current": cur, "done": cur is None,
+                "drafted": self.drafted, "refused": self.refused,
+                "recent": self.answers[-4:]}
+
+    def answer(self, text, skip=False):
+        if self.drafted:
+            raise StopRun("The interview is finished and the playbook was drafted.")
+        text = no_em_dashes((text or "").strip())
+        if not skip:
+            if not text:
+                raise StopRun("Type an answer, or press Skip.")
+            problem = sensitive_problem(text)
+            if problem:  # never saved, never sent to the AI
+                raise StopRun(f"That looks like it contains {problem}. Playbooks never store those, so it was not "
+                              "saved or sent anywhere. Please answer without it.")
+        if self.pending:
+            self.answers[-1]["follow_up_answer"] = text if not skip else "(skipped)"
+            self.pending = None
+        elif self.index < len(self.qs):
+            q = self.qs[self.index]
+            entry = {"n": q["n"], "topic": q["topic"], "question": q["question"], "answer": text}
+            self.index += 1
+            if skip or text.lower().startswith(SKIP_WORDS):
+                entry["answer"] = "(skipped, not known yet)"
+            else:
+                follow = self._follow_up(q, text)
+                if follow:
+                    entry["follow_up"] = follow
+                    self.pending = {"n": q["n"], "text": follow}
+            self.answers.append(entry)
+            self._save(**entry)
+        else:
+            raise StopRun("Every question is answered. Draft the playbook next.")
+        self._store()
+        if not self.pending and self.index >= len(self.qs):
+            self.log.write("Interview finished", f"{len(self.answers)} answers saved")
+        return self.state()
+
+    def draft(self):
+        if self.pending or self.index < len(self.qs):
+            raise StopRun("Finish the interview first.")
+        if self.drafted:
+            raise StopRun("The playbook was already drafted. Approve or reject the changes below.")
+        draft = self._draft()
+        suggested, refused = [], []
+        for change, reason in draft:
+            try:
+                suggested.append(playbook.suggest(self.folder, change, reason, f"Lead Agent (onboarding with {self.person})", log=self.log))
+            except StopRun as e:
+                refused.append({"change": json.dumps(change)[:200], "why": str(e)})
+                self.log.write("Draft change refused by the safety floor", f"{json.dumps(change)[:200]} | {e}")
+        self.drafted, self.refused = True, refused
+        self._store()
+        self.log.write("Playbook drafted", f"{len(suggested)} changes suggested, {len(refused)} refused by the safety floor")
+        return {"suggested": suggested, "refused": refused}
 
 
 def main():

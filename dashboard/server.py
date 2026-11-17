@@ -39,6 +39,7 @@ sys.path.insert(0, str(ROOT / "agents" / "master-agent"))
 
 import client_status  # noqa: E402
 import lead_agent  # noqa: E402
+import onboarding  # noqa: E402
 import master_agent  # noqa: E402
 import petra_common  # noqa: E402
 import playbook  # noqa: E402
@@ -430,6 +431,100 @@ def master_chat(body, new=False):
     return r
 
 
+# ----------------------------------------------------------------- onboarding a new client
+
+ONBOARD_LOCKS = {}
+
+
+def create_client(body):
+    """Step 1: a new FAKE client folder. The real-data lock stays on."""
+    name = " ".join(str(body.get("name", "")).split())
+    if not (2 <= len(name) <= 60):
+        raise StopRun("Give the client a name (2 to 60 characters).")
+    if not (body.get("reviewer") or "").strip():
+        raise StopRun("Please enter your name first. It goes in the audit trail.")
+    kind = body.get("business_type")
+    if kind not in ("restaurant", "contractor"):
+        raise StopRun("Pick a business type: restaurant or contractor.")
+    from make_fake_client import slugify
+    slug = slugify(name)
+    if not slug or (clients_dir() / slug).exists():
+        raise StopRun("A client with that name already exists. Pick a different name.")
+    folder = onboarding.new_client_folder(name, kind)
+    info = json.loads((folder / "client-info.json").read_text())
+    info["location"] = " ".join(str(body.get("location", "")).split())[:80]
+    try:
+        info["employees"] = max(0, min(int(body.get("employees") or 0), 10000))
+    except ValueError:
+        info["employees"] = 0
+    (folder / "client-info.json").write_text(json.dumps(info, indent=2) + "\n")
+    petra_common.AuditLog(folder, "Dashboard", "new-client").write("Client created", f"{name} ({info['business_type']}), fake test client, by {body['reviewer']}")
+    return {"slug": slug, "name": name}
+
+
+def onboarding_view(folder):
+    state_path = folder / "conversations" / "onboarding-state.json"
+    waiting = [{"id": c["change_id"], "text": c["text"], "reason": c["reason"]} for c in playbook.changes(folder, "waiting")]
+    base = {"name": load_client_info(folder).get("client_name"), "business_type": load_client_info(folder).get("business_type"),
+            "playbook_version": playbook.load(folder)["version"], "changes": waiting,
+            "has_statements": bool(list((folder / "bank-files").glob("checking_*.csv"))) if (folder / "bank-files").exists() else False}
+    if not state_path.exists():
+        return {**base, "started": False, "total": len(onboarding.questions())}
+    flow = onboarding.OnboardingFlow(folder, "Dashboard", client=AI_CLIENT)
+    return {**base, "started": True, **flow.state()}
+
+
+def onboarding_step(folder, body):
+    person = (body.get("reviewer") or "").strip()
+    if not person:
+        raise StopRun("Please enter your name first. It goes in the audit trail.")
+    lock = ONBOARD_LOCKS.setdefault(folder.name, threading.Lock())
+    if not lock.acquire(blocking=False):
+        raise StopRun("The Lead is still working on the last step. Wait a moment.")
+    try:
+        action = body.get("action")
+        flow = onboarding.OnboardingFlow(folder, person, client=AI_CLIENT)
+        if action == "answer":
+            flow.answer(body.get("text", ""))
+        elif action == "skip":
+            flow.answer("", skip=True)
+        elif action == "draft":
+            flow.draft()
+        elif action == "approve_all":
+            playbook.decide_many(folder, [c["change_id"] for c in playbook.changes(folder, "waiting")], person)
+        elif action != "start":
+            raise StopRun("Unknown onboarding step.")
+        return onboarding_view(folder)
+    finally:
+        lock.release()
+
+
+def make_fake_data(folder, body):
+    """For a FAKE client only: statements from the fake data generator, so the client is ready to sort."""
+    info = load_client_info(folder)
+    if list((folder / "bank-files").glob("checking_*.csv")):
+        raise StopRun("This client already has statements.")
+    kind = "contractor" if "contractor" in info.get("business_type", "").lower() else "restaurant"
+    try:
+        months = max(1, min(int(body.get("months") or 3), 12))
+        txns = max(30, min(int(body.get("transactions") or 80 * months), 2000))
+    except ValueError:
+        raise StopRun("Months and transactions must be numbers.")
+    today = dt.date.today().replace(day=1)
+    y, m = today.year, today.month - months
+    while m <= 0:
+        y, m = y - 1, m + 12
+    seed = sum(ord(ch) for ch in folder.name)
+    cmd = [sys.executable, "tools/make_fake_client.py", "--name", info["client_name"], "--type", kind,
+           "--location", info.get("location") or "Dublin, CA", "--employees", str(info.get("employees") or 6),
+           "--months", str(months), "--transactions", str(txns), "--start", f"{y}-{m:02d}", "--seed", str(seed)]
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=agent_env(), timeout=120)
+    if p.returncode != 0:
+        raise StopRun("The fake data generator stopped: " + (p.stdout + p.stderr).strip().splitlines()[-1][:200])
+    petra_common.AuditLog(folder, "Dashboard", "fake-data").write("Fake statements created", f"{months} months, about {txns} transactions")
+    return {"created": True, "months": months}
+
+
 # ----------------------------------------------------------------- web server
 
 class Handler(BaseHTTPRequestHandler):
@@ -470,6 +565,9 @@ class Handler(BaseHTTPRequestHandler):
             m = re.fullmatch(r"/api/clients/([a-z0-9-]+)", path)
             if m:
                 return self.send(200, client_data(m.group(1), detail=True))
+            m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/onboarding", path)
+            if m:
+                return self.send(200, onboarding_view(client_folder(m.group(1))))
             m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/log", path)
             if m:
                 since = int(parse_qs(url.query).get("since", ["-1"])[0])
@@ -503,7 +601,9 @@ class Handler(BaseHTTPRequestHandler):
             path = urlparse(self.path).path
             if path in ("/api/master", "/api/master-new"):
                 return self.send(200, master_chat(body, new=path.endswith("-new")))
-            m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/(review|safe-approve|run|lead|lead-new|playbook-decision|report-mark)", path)
+            if path == "/api/clients-new":
+                return self.send(200, create_client(body))
+            m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/(review|safe-approve|run|lead|lead-new|playbook-decision|report-mark|onboarding|fake-data)", path)
             if not m:
                 return self.error(404, "Not found.")
             slug, what = m.group(1), m.group(2)
@@ -533,6 +633,10 @@ class Handler(BaseHTTPRequestHandler):
             if what == "playbook-decision":
                 return self.send(200, playbook.decide(folder, body.get("id", ""), bool(body.get("approve")),
                                                       body.get("reviewer", ""), agent="Dashboard"))
+            if what == "onboarding":
+                return self.send(200, onboarding_step(folder, body))
+            if what == "fake-data":
+                return self.send(200, make_fake_data(folder, body))
             if what == "report-mark":
                 client_status.mark_report(folder, body.get("month", ""), body.get("status", ""), body.get("reviewer", ""))
                 return self.send(200, {"marked": body.get("status"), "month": body.get("month")})
