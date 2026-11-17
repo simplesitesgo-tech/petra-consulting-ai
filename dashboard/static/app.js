@@ -47,7 +47,7 @@
 
   // ---------- reviewer name ----------
   function reviewer() { return store('petra-reviewer') || ''; }
-  function showReviewer() { document.getElementById('reviewer-name').textContent = reviewer() || 'not set'; }
+  function showReviewer() { document.getElementById('reviewer-name').textContent = reviewer() || 'Your name'; }
   function askName(then) {
     modal('Who is reviewing?', '<p>Your name goes in the audit trail next to every decision.</p><input type="text" id="name-input" autocomplete="name" value="' + esc(reviewer()) + '">',
       'Save name', function (m) {
@@ -57,6 +57,14 @@
       });
   }
   function needName(then) { if (reviewer()) then(); else askName(then); }
+
+  // ---------- page changes ----------
+  function enter() {
+    // Sections rise in one after another; the page itself cross-fades from the last one.
+    main.classList.remove('leaving');
+    var kids = main.querySelectorAll('.page > *');
+    kids.forEach(function (k, i) { k.style.setProperty('--i', i); k.classList.add('rise'); });
+  }
 
   // ---------- count up ----------
   function countUp(root) {
@@ -91,9 +99,33 @@
     if (status === 'soon') return '';
     return '<path class="eye" d="M29 50 q7 5 14 0"/><path class="eye" d="M57 50 q7 5 14 0"/>';
   }
-  function orb(status, extra) {
-    return '<div class="orb s-' + status + (extra ? ' ' + extra : '') + '" role="img" aria-label="' + statusWord(status) + '"><div class="swirl"></div><svg viewBox="0 0 100 100" aria-hidden="true">' + eyes(status) + '</svg></div>';
+  function orb(status, extra, key) {
+    var changed = '';
+    if (key) {  // a quick pulse ring when this orb's status just changed
+      state.prevStatus = state.prevStatus || {};
+      if (state.prevStatus[key] && state.prevStatus[key] !== status) changed = ' changed';
+      state.prevStatus[key] = status;
+    }
+    return '<div class="orb s-' + status + (extra ? ' ' + extra : '') + changed + '" role="img" aria-label="' + statusWord(status) + '"><div class="swirl"></div><svg viewBox="0 0 100 100" aria-hidden="true"><g class="eyes">' + eyes(status) + '</g></svg></div>';
   }
+  // Eyes glance toward the mouse (a few pixels at most).
+  var lookAt = null, lookPending = false;
+  document.addEventListener('mousemove', function (e) {
+    if (REDUCED) return;
+    lookAt = [e.clientX, e.clientY];
+    if (lookPending) return;
+    lookPending = true;
+    requestAnimationFrame(function () {
+      lookPending = false;
+      document.querySelectorAll('.orb:not(.dot):not(.mini):not(.s-soon) .eyes').forEach(function (g) {
+        var r = g.ownerSVGElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        var dx = lookAt[0] - (r.left + r.width / 2), dy = lookAt[1] - (r.top + r.height / 2);
+        var d = Math.max(1, Math.hypot(dx, dy)), k = Math.min(1, d / 400) * 5;
+        g.setAttribute('transform', 'translate(' + (dx / d * k).toFixed(2) + ' ' + (dy / d * k).toFixed(2) + ')');
+      });
+    });
+  });
   function statusWord(s) { return { complete: 'Complete', running: 'Running', review: 'Needs review', problem: 'Problem', idle: 'Not run yet', soon: 'Coming soon' }[s] || s; }
   function statusTag(s) {
     var cls = { complete: 'tag-teal', running: 'tag-blue', review: 'tag-gold', problem: 'tag-red' }[s] || '';
@@ -106,7 +138,9 @@
     if (stageNumber === 8 || stageNumber === 1) return 'complete';
     return 'review';
   }
-  function ringed(status, kind) { return '<div class="ringed ' + kind + '">' + orb(status) + '</div>'; }
+  function ringed(status, kind) {
+    return '<div class="ringed ' + kind + (status === 'running' ? ' thinking' : '') + '">' + orb(status, '', kind + ':' + (state.slug || 'firm')) + '</div>';
+  }
   function md(text) {
     // Plain text from the agent, made safe first, then light formatting: **bold**, "- " lists, paragraphs.
     var lines = esc(text || '').split('\n'), out = [], list = null;
@@ -203,9 +237,13 @@
   function renderSidebar() {
     var o = state.overview; if (!o) return;
     document.getElementById('client-list').innerHTML = o.clients.map(function (c) {
-      var dots = c.agents.filter(function (a) { return a.status !== 'soon'; }).map(function (a) { return '<span class="mini-orb s-' + a.status + '" title="' + esc(a.name + ': ' + statusWord(a.status)) + '"></span>'; }).join('');
-      return '<a class="client-link' + (state.slug === c.slug ? ' active' : '') + '" href="#client-' + esc(c.slug) + '"><span>' + esc(c.name) + '</span><span class="mini-orbs">' + dots + '</span></a>';
+      var st = bossStatus(c.stage_number, c.tie_out_passed);
+      return '<a class="client-link' + (state.slug === c.slug ? ' active' : '') + '" href="#client-' + esc(c.slug) + '" title="' + esc(c.name + ': ' + c.stage) + '">' +
+        orb(st, 'dot') + '<span class="client-name">' + esc(c.name) + '<small>' + esc(c.stage) + '</small></span></a>';
     }).join('');
+    var worst = o.clients.some(function (c) { return c.tie_out_passed === false; }) ? 'problem'
+      : o.clients.every(function (c) { return [1, 8].indexOf(c.stage_number) >= 0; }) ? 'complete' : 'review';
+    document.getElementById('nav-overview').innerHTML = orb(worst, 'dot master-dot') + '<span>Firm overview</span>';
     document.getElementById('nav-overview').classList.toggle('active', !state.slug);
   }
 
@@ -246,6 +284,7 @@
       '</section>' +
       '<section><div class="section-label">Clients</div><div class="grid-3">' + o.clients.map(clientCard).join('') + '</div></section>' +
       '</div>';
+    enter();
     renderMasterSide();
     wireChat('master', '/api/master', '/api/master-new',
       'Try: "Give me a firm briefing" or "Who is waiting on clients?"', function (phase) { renderMasterSide(phase === 'running'); });
@@ -302,6 +341,7 @@
         '<div><div class="section-label">Monthly reports</div><div class="card gold" id="reports"></div></div>' +
         '<div><div class="section-label">Activity log</div><div class="card teal"><ul class="log" id="log"></ul></div></div>' +
       '</section></div>';
+    enter();
     renderAgents(); renderReview(); renderReports(); renderLog(c.log, false); renderLeadSide(); renderPlaybook();
     wireChat('lead-' + c.slug, '/api/clients/' + c.slug + '/lead', '/api/clients/' + c.slug + '/lead-new',
       'Try: "What needs my attention first?" or "How much did we spend at Costco?"',
@@ -357,7 +397,7 @@
     var busy = c.agents.some(function (a) { return a.status === 'running'; });
     el.innerHTML = '<div class="pipeline">' + core.map(function (a) {
       var btn = a.action ? '<button type="button" class="btn-outline btn-small" data-run="' + a.action + '"' + (busy ? ' disabled' : '') + '>' + esc(a.action_label) + '</button>' : (a.key === 'review' && c.open_review ? '<a class="btn-outline btn-small" href="#review-section">Review now</a>' : '');
-      return '<div class="agent' + (a.status === 'running' ? ' flow-in' : '') + '">' + orb(a.status) +
+      return '<div class="agent' + (a.status === 'running' ? ' flow-in' : '') + '">' + orb(a.status, '', c.slug + ':' + a.key) +
         '<div class="agent-name">' + esc(a.name) + '</div><div class="agent-role">' + esc(a.role) + '</div>' +
         '<div class="bubble">' + esc(a.says) + '</div>' +
         (a.status === 'running' ? '<div class="step"><span class="pulse"></span>' + esc(a.step || 'Working') + '</div>' : statusTag(a.status)) +
@@ -390,11 +430,13 @@
       el.innerHTML = head + '<div class="card teal empty">Nothing is waiting. Run the Sorter again after new statements arrive.</div>';
       return;
     }
+    var seen = state.seenReview && state.seenReview.slug === c.slug ? state.seenReview.ids : null;
+    state.seenReview = { slug: c.slug, ids: items.map(function (r) { return r.id; }) };
     el.innerHTML = head + '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th class="amt">Amount</th><th>Suggested</th><th></th></tr></thead><tbody>' +
       items.map(function (r) {
         var cents = amountToCents(r.amount);
         var editing = state.editing === r.id;
-        var row = '<tr class="item" data-id="' + esc(r.id) + '"><td class="muted small">' + esc(niceDate(r.date)) + '<br>' + esc(r.account === 'card' ? 'Card' : 'Checking') + '</td>' +
+        var row = '<tr class="item' + (seen && seen.indexOf(r.id) < 0 ? ' fresh' : '') + '" data-id="' + esc(r.id) + '"><td class="muted small">' + esc(niceDate(r.date)) + '<br>' + esc(r.account === 'card' ? 'Card' : 'Checking') + '</td>' +
           '<td><div class="desc">' + esc(r.description) + '</div><div class="why">' + esc(r.why) + '</div>' +
           (r.asked ? '<span class="tag tag-blue" style="margin-top:6px">Waiting on client' + (r.asked_note ? ': ' + esc(r.asked_note) : '') + '</span>' : '') + '</td>' +
           '<td class="amt">' + money(cents) + '</td>' +
@@ -542,10 +584,26 @@
     renderAgents(); renderReview(); renderReports(); renderLeadSide(); renderPlaybook();
     var nums = main.querySelectorAll('.stats .stat-number');
     var c = state.client;
-    if (nums[2]) nums[2].textContent = String(c.open_review);
-    if (nums[1]) nums[1].textContent = (c.transactions || 0).toLocaleString('en-US');
-    if (nums[0] && c.hours_saved != null) nums[0].textContent = c.hours_saved.toFixed(1);
+    rollTo(nums[2], c.open_review, 'int');
+    rollTo(nums[1], c.transactions || 0, 'int');
+    if (c.hours_saved != null) rollTo(nums[0], c.hours_saved, 'hours');
   }
+  // A number rolls from its old value to the new one, and glows briefly when it changed.
+  function rollTo(el, to, kind) {
+    if (!el) return;
+    var from = parseFloat(String(el.textContent).replace(/[^0-9.\-]/g, ''));
+    var fmt = function (v) { return kind === 'hours' ? v.toFixed(1) : Math.round(v).toLocaleString('en-US'); };
+    if (!isFinite(from) || from === to) { el.textContent = fmt(to); return; }
+    flash(el);
+    if (REDUCED) { el.textContent = fmt(to); return; }
+    var t0 = performance.now();
+    (function step(t) {
+      var p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
   function pollClient() {
     if (!state.slug) return;
     var wasRunning = state.client && state.client.agents.some(function (a) { return a.status === 'running'; });
@@ -573,6 +631,14 @@
   function route() {
     var h = location.hash.replace('#', '');
     document.getElementById('sidebar').classList.remove('open');
+    if (!REDUCED && main.firstElementChild && !main.querySelector('.loading')) {
+      main.classList.add('leaving');
+      clearTimeout(route.t);
+      route.t = setTimeout(go, 140);
+    } else go();
+  }
+  function go() {
+    var h = location.hash.replace('#', '');
     if (h.indexOf('client-') === 0) {
       state.slug = h.slice(7); state.client = null; state.editing = null; state.report = null; state.lastDecisionAt = Date.now();
       main.innerHTML = '<div class="loading">Opening the client...</div>';

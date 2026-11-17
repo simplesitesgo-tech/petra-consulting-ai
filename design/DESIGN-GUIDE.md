@@ -15,6 +15,46 @@ Source files on the website, for reference:
 
 ---
 
+## 0. After dark (the current app look, read this first)
+
+The app is the Petra brand **after dark**: the same identity as the website (logo, fonts, gold section lines, status colors, orb characters, buttons, writing rules), with a near-black, glass treatment. Where this section and a later section disagree on a color, background, card, sidebar, or motion, **this section wins**. Everything else in this guide still applies as written.
+
+**Colors**
+
+| Name | Value | Use |
+|---|---|---|
+| ink | `#05080f` | Page background (near-black) |
+| bg-gradient | `#05080f` to `#060b16` to `#08111f`, top to bottom | Whole-page background |
+| glass | `rgba(16, 26, 46, 0.55)` | Cards, stats bar, tables, chat |
+| glass-strong | `rgba(18, 30, 54, 0.78)` | Modals and toasts |
+| glass-edge | `rgba(255,255,255,0.07)` | Borders on glass |
+| glass-shine | `rgba(255,255,255,0.06)` | The inner highlight on the top edge of glass |
+| sidebar | `rgba(6, 10, 20, 0.72)` with blur | Sidebar |
+
+Status colors, text colors, gold, teal, and blues are unchanged (section 3).
+
+**Background:** the gradient above, plus two large, very soft, still glows far behind the content: navy (`rgba(27,58,107,0.55)`) at the top left and gold (`rgba(201,168,76,0.12)`) at the bottom right, both blurred 90 px. The website grid stays, at 1.8% opacity. The background never moves on its own.
+
+**Glass panels (replaces solid cards):** `glass` fill, `backdrop-filter: blur(18px) saturate(140%)`, a 1 px `glass-edge` border, 16 px corners, `box-shadow: inset 0 1px 0 glass-shine, 0 24px 48px rgba(0,0,0,0.45)`. The colored top stripe becomes a **1 px glowing line**: a gradient of the stripe color that fades out at both ends, with a soft glow of the same color. Hover lift stays.
+
+**Sidebar:** 220 px wide. Each client is a small orb (18 px, no face) in its stage color, then the client's name with its stage in small muted text. The firm overview link has a small Master orb with a thin gold outline. The reviewer's name and the Spacious/Compact switch share one compact row at the bottom.
+
+**Motion (adds to section 11):**
+
+| Effect | Where | Settings |
+|---|---|---|
+| Cross-fade | Changing page (overview or a client) | Old page fades out in 0.14s |
+| Rise in | Each section of a page | Up 16 px and fade in over 0.55s, 60 ms apart, in order |
+| Eyes follow the mouse | Every orb with a face | Up to 5 units in the orb's drawing, easing 0.25s |
+| Lean in | Hovering an agent | Orb grows 7% and brightens 15% |
+| Status pulse | An orb whose status just changed | A ring in the status color expands and fades twice (1.1s) |
+| Thinking rings | Lead or Master answering | Ring turns faster and turns light blue |
+| Rolling numbers | Stats that change | Roll to the new value over 0.7s, with a brief gold glow |
+| New rows | Review rows and log lines that just appeared | Slide in and glow gold, fading over 1.6s |
+| Row leaves | An approved review row | Slides right and fades out (0.35s) |
+
+All motion turns off with the computer's "reduce motion" setting. Text contrast must stay readable on the near-black background.
+
 ## 1. Logo
 
 The logo is built in code, not an image file. Copy it exactly from `Header.css`.
@@ -328,12 +368,17 @@ Copy this block into the top of any future screen's style file.
   --teal:      #0f766e;
   --white:     #ffffff;
 
-  /* Dark app surfaces */
-  --bg-gradient: linear-gradient(145deg, #0f2a52 0%, #1b3a6b 45%, #1a4a7a 70%, #2a5a90 100%);
-  --card:        #0c2245;
-  --card-raised: #12305c;
-  --sidebar:     rgba(10, 28, 56, 0.85);
-  --border:      rgba(255,255,255,0.10);
+  /* After dark app surfaces (section 0) */
+  --ink:          #05080f;
+  --bg-gradient:  linear-gradient(180deg, #05080f 0%, #060b16 55%, #08111f 100%);
+  --glass:        rgba(16, 26, 46, 0.55);
+  --glass-strong: rgba(18, 30, 54, 0.78);
+  --glass-edge:   rgba(255,255,255,0.07);
+  --glass-shine:  rgba(255,255,255,0.06);
+  --card:         var(--glass);
+  --card-raised:  rgba(255,255,255,0.045);
+  --sidebar:      rgba(6, 10, 20, 0.72);
+  --border:       rgba(255,255,255,0.07);
 
   /* Text */
   --text-strong: #ffffff;

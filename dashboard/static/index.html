@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
-<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/app.css?v=after-dark-4">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="bg-grid"></div></div>
@@ -20,16 +20,16 @@
       <span class="tag tag-gold ai-tag">AI</span>
     </a>
     <nav class="nav">
-      <a class="nav-link" href="#overview" id="nav-overview">Firm overview</a>
+      <a class="nav-link" href="#overview" id="nav-overview"><span>Firm overview</span></a>
       <div class="section-label side-label">Clients</div>
       <div id="client-list" class="client-list"></div>
     </nav>
     <div class="side-foot">
+      <button type="button" class="link-btn" id="change-name" title="Change the name used in the audit trail"><span id="reviewer-name">not set</span></button>
       <div class="density" role="group" aria-label="Layout density">
-        <button type="button" class="density-btn" data-density="spacious">Spacious</button>
-        <button type="button" class="density-btn" data-density="compact">Compact</button>
+        <button type="button" class="density-btn" data-density="spacious" title="Spacious (for demos)">Spacious</button>
+        <button type="button" class="density-btn" data-density="compact" title="Compact (for daily work)">Compact</button>
       </div>
-      <button type="button" class="link-btn" id="change-name">Reviewer: <span id="reviewer-name">not set</span></button>
     </div>
   </aside>
 
@@ -55,6 +55,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="/app.js"></script>
+<script src="/app.js?v=after-dark-4"></script>
 </body>
 </html>
