@@ -1,7 +1,7 @@
 # Transaction Sorter: Instructions (SOP)
 
 **Status:** Approved by the owner. Built in `sorter.py`. Fake data only.
-**Version:** 1.4 (1.1 large purchase checks; 1.2 payment app rule and honest confidence from memory; 1.3 respects human decisions from the Review Desk; 1.4 keeps "asked the client" items open)
+**Version:** 1.5 (1.1 large purchase checks; 1.2 payment app rule and honest confidence from memory; 1.3 respects human decisions from the Review Desk; 1.4 keeps "asked the client" items open; 1.5 follows the client's approved playbook)
 
 ## Job
 
@@ -67,6 +67,10 @@ If a person already decided this exact transaction at the Review Desk (`review/d
 If the decision is "asked client", the transaction stays on Needs Review with the reason "Waiting on the client (asked by NAME on DATE)" until a person approves or edits it.
 
 A human decision covers that one transaction only. New transactions from the same vendor still get every problem check (duplicates, refunds, large purchases, payment apps, always review).
+
+### Step 5b: Follow the client's playbook
+
+If the client has an approved playbook (`playbook.json`), its vendor rules come before vendor memory: a vendor with a rule gets that category with high confidence and no AI. Every problem check in Step 7 still runs on these transactions. The playbook's large purchase and new vendor amounts replace the firm defaults for this client. Results record which playbook version was used.
 
 ### Step 5: Check vendor memory first
 

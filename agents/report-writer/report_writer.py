@@ -341,6 +341,10 @@ def run(slug, period=None, use_ai=True):
     if info.get("is_fake_test_client") is not True:
         raise StopRun("The Report Writer only runs on fake test clients until the owner says otherwise in writing.")
     chart = load_chart(folder)
+    import playbook
+    pb = playbook.load(folder)
+    if not pb["team"].get("report_writer", True):
+        raise StopRun("The Report Writer is not on this client's team (see the client's playbook).")
     summary, rows = read_results(folder)
     if not summary.get("tie_out_passed"):
         raise StopRun("The latest Transaction Sorter run did not pass its tie-out. Fix that first.")
@@ -407,7 +411,7 @@ def run(slug, period=None, use_ai=True):
     report = {
         "run_id": run_id, "client": info.get("client_name", slug), "client_folder": slug,
         "is_fake_test_client": True, "status": DRAFT_LINE, "month": period, "basis": "cash",
-        "sorter_run": summary.get("run_id"), "items_waiting_for_review": pending,
+        "sorter_run": summary.get("run_id"), "items_waiting_for_review": pending, "playbook_version": pb["version"],
         "money_in": nums["money_in"], "money_out": nums["money_out"], "net_profit": nums["net_profit"],
         "owner_draws": nums["owner_draws"], "transfers_net": nums["transfers_net"],
         "income_by_category": nums["income"], "money_out_by_category": nums["spend"],

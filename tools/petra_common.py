@@ -60,6 +60,38 @@ def no_em_dashes(text):
     return str(text).replace("\u2014", ", ").replace("\u2013", "-")
 
 
+# ----------------------------------------------------------------- vendors
+
+PAYMENT_APP_WORDS = ("VENMO", "ZELLE", "PAYPAL", "CASH APP", "SQC*", "APPLE CASH")
+
+
+def is_payment_app(description):
+    return any(w in description.upper() for w in PAYMENT_APP_WORDS)
+
+
+def clean_vendor(description):
+    """
+    Removes the random codes banks add so the same vendor is recognized every time.
+    US FOODS CHEMPAY DES:6VZ41NAM  ->  US FOODS CHEMPAY
+    GUSTO DES:NET 260815 ID:ABC    ->  GUSTO NET
+    """
+    text = description.upper()
+    text = re.sub(r"\bID:\S+", " ", text)
+    text = text.replace("DES:", " ")
+    kept = []
+    for token in text.split():
+        if "*" in token and not token.startswith("*"):
+            token = token.split("*")[0]  # US*KZMPJRHT -> US (the part after * is an order code)
+        elif token.startswith("*") and re.search(r"\d", token[1:]):
+            continue
+        if re.search(r"\d", token) or token.startswith("#"):
+            continue
+        if not re.search(r"[A-Z]", token):
+            continue
+        kept.append(token)
+    return " ".join(kept) or description.upper().strip()
+
+
 # ----------------------------------------------------------------- clients
 
 def client_folder(slug):

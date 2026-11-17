@@ -101,6 +101,12 @@ petra-consulting-ai/
       INSTRUCTIONS.md        The agent's SOP (approved)
       report_writer.py       The agent's code (./petra report CLIENT [YYYY-MM])
       settings.json          AI model, ratios by business type, big change thresholds
+    lead-agent/
+      INSTRUCTIONS.md        The Lead Agent's SOP (approved): one per client, the communication point for its team
+      PLAYBOOK-FORMAT.md     What a client playbook holds, and the safety floor no playbook can change
+      ONBOARDING-QUESTIONS.md  The 22 onboarding interview questions
+    master-agent/
+      INSTRUCTIONS.md        The Master Agent's SOP (approved): oversees every client, status only
     sales-matcher/           (not built yet)
     reconciliation/          (not built yet)
     problem-flagger/         (not built yet)
@@ -109,6 +115,9 @@ petra-consulting-ai/
       client-info.json       Basic facts about the client (name, business type, location)
       chart-of-accounts.csv  The client's categories
       vendor-memory.json     Vendors this client has seen and their categories
+      playbook.json          How this client runs its money and its special rules (approved changes only)
+      playbook.md            The same playbook in plain English
+      playbook-changes.csv   Every suggested playbook change and who approved or rejected it
       bank-files/            Standard monthly statements (checking_YYYY-MM.csv, credit-card_YYYY-MM.csv)
         downloads/           Inbox for bank downloads (checking/, credit-card/)
         statement-balances.csv  Beginning and ending balance from each PDF statement
@@ -125,6 +134,7 @@ petra-consulting-ai/
     set_api_key.py           Saves the Anthropic API key safely into .env
     review_desk.py           Review Desk: a human approves or fixes Needs Review items (./petra review CLIENT)
     review_core.py           The one set of review rules shared by the Review Desk and the dashboard
+    playbook.py              Client playbooks: suggest, safety-floor check, human approval, apply
     bank_formats.py          Reads Chase, Bank of America, and Wells Fargo download layouts (writes fake ones for tests)
     import_bank_files.py     Bank import: downloads + PDF balances become standard monthly files (./petra import CLIENT)
   tests/                     Tests that compare agent results to answer keys
@@ -134,6 +144,7 @@ petra-consulting-ai/
     test_bank_import.py      Bank import tests, including broken files
     test_report_writer.py    Report Writer tests (AI stand-ins that misbehave on purpose)
     test_dashboard.py        Dashboard tests, including its safety rules
+    test_playbook.py         Playbook tests: every safety-floor rule, and agents following approved changes
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

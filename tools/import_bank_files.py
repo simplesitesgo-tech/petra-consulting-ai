@@ -89,6 +89,9 @@ def run(slug, replace=False):
     info = load_client_info(folder)
     if info.get("is_fake_test_client") is not True:
         raise StopRun("Bank import only runs on fake test clients until the owner says otherwise in writing.")
+    import playbook
+    if not playbook.team_on(folder, "importer"):
+        raise StopRun("The Importer is not on this client's team (see the client's playbook).")
     bank_dir = folder / "bank-files"
     run_id = "import-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     log = AuditLog(folder, AGENT, run_id)

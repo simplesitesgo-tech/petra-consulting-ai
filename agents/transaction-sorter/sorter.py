@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "tools"))
 
 from petra_common import (  # noqa: E402
+    PAYMENT_APP_WORDS, clean_vendor, is_payment_app,
     AuditLog, StopRun, client_folder, load_chart, load_client_info, load_env,
     money, no_em_dashes, pretty, read_all_statements, tie_out,
 )
@@ -32,14 +33,9 @@ TRANSFER_CATEGORY = "Credit Card Payment (Transfer)"
 PERSONAL_CATEGORY = "Owner Personal (Not Business)"
 UNCATEGORIZED = "Uncategorized"
 CARD_PAYMENT_WORDS = ("PAYMENT", "AUTOPAY", "THANK YOU")
-PAYMENT_APP_WORDS = ("VENMO", "ZELLE", "PAYPAL", "CASH APP", "SQC*", "APPLE CASH")  # SOP v1.2
 PAYMENT_APP_REASON = ("Paid through a payment app. Confirm who this is and whether it is business or personal. "
                       "Subcontractors may need a 1099.")
 CURRENT_LOG = None  # the audit log of the run in progress, so a stop can be recorded
-
-
-def is_payment_app(description):
-    return any(w in description.upper() for w in PAYMENT_APP_WORDS)
 
 
 def to_cents_setting(dollars):
@@ -48,29 +44,6 @@ def to_cents_setting(dollars):
 
 
 # ----------------------------------------------------------------- step 4: clean vendor names
-
-def clean_vendor(description):
-    """
-    Removes the random codes banks add so the same vendor is recognized every time.
-    US FOODS CHEMPAY DES:6VZ41NAM  ->  US FOODS CHEMPAY
-    GUSTO DES:NET 260815 ID:ABC    ->  GUSTO NET
-    """
-    text = description.upper()
-    text = re.sub(r"\bID:\S+", " ", text)
-    text = text.replace("DES:", " ")
-    kept = []
-    for token in text.split():
-        if "*" in token and not token.startswith("*"):
-            token = token.split("*")[0]  # US*KZMPJRHT -> US (the part after * is an order code)
-        elif token.startswith("*") and re.search(r"\d", token[1:]):
-            continue
-        if re.search(r"\d", token) or token.startswith("#"):
-            continue
-        if not re.search(r"[A-Z]", token):
-            continue
-        kept.append(token)
-    return " ".join(kept) or description.upper().strip()
-
 
 # ----------------------------------------------------------------- step 6: AI for new vendors
 
@@ -193,6 +166,10 @@ def run(slug):
     if info.get("is_fake_test_client") is not True:
         raise StopRun("This client is not marked as a fake test client. The sorter only runs on fake data until the owner says otherwise in writing.")
     chart = load_chart(folder)
+    import playbook
+    pb = playbook.load(folder)
+    if pb["version"]:
+        log.write("Playbook loaded", f"version {pb['version']}: {len(pb['vendor_rules'])} vendor rules, thresholds {pb['thresholds'] or 'firm defaults'}")
     statements = read_all_statements(folder)
     all_txns = [t for s in statements for t in s["txns"]]
     log.write("Safety checks passed", f"fake test client confirmed. {len(statements)} statements, {len(all_txns)} transactions, {len(chart)} categories")
@@ -258,6 +235,18 @@ def run(slug):
                             + (f". Note: {d['human_note']}" if d.get("human_note") else ""))
         applied_human += 1
     log.write("Human decisions applied", f"{applied_human} transactions decided by a human at the Review Desk")
+
+    # Step 5b: the client's approved playbook vendor rules (SOP v1.5). Problem checks still run on these.
+    from_rules = 0
+    for t in all_txns:
+        if t["category"]:
+            continue
+        rule = pb["vendor_rules"].get(t["vendor"])
+        if rule and rule["category"] in chart:
+            t.update(category=rule["category"], confidence="high", source="playbook rule")
+            from_rules += 1
+    if pb["vendor_rules"]:
+        log.write("Playbook vendor rules applied", f"{from_rules} transactions categorized by the client's playbook")
 
     # Step 5: vendor memory first
     memory_path = folder / "vendor-memory.json"
@@ -344,8 +333,9 @@ def run(slug):
             t["reasons"].append(PAYMENT_APP_REASON)
 
     # Large purchases (SOP v1.1). "memory" here is vendor memory as it was when the run started.
-    large = to_cents_setting(settings.get("large_purchase_amount", 5000))
-    large_new = to_cents_setting(settings.get("large_new_vendor_amount", 2500))
+    large = to_cents_setting(pb["thresholds"].get("large_purchase_amount", settings.get("large_purchase_amount", 5000)))
+    large_new = to_cents_setting(pb["thresholds"].get("large_new_vendor_amount", settings.get("large_new_vendor_amount", 2500)))
+    large_new = min(large_new, large)  # the new vendor amount is never higher than the large purchase amount
     skip = set(settings.get("large_purchase_skip_categories",
                             ["Payroll", "Payroll Taxes", "Rent", TRANSFER_CATEGORY]))
     times_in_run = {}
@@ -465,7 +455,7 @@ def run(slug):
         "manual_hours_estimate": round(manual_minutes / 60, 2),
         "human_review_hours_estimate": round(review_minutes / 60, 2),
         "hours_saved_estimate": round(hours_saved, 2),
-        "from_human_decisions": applied_human,
+        "from_human_decisions": applied_human, "from_playbook_rules": from_rules, "playbook_version": pb["version"],
         "review_minutes_per_item": round(per_item, 2), "review_time_basis": review_time_basis,
         "assumptions": {k: settings[k] for k in ("minutes_per_transaction_by_hand",
                                                   "minutes_per_statement_tie_out_by_hand",

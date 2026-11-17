@@ -1,0 +1,12 @@
+decided_at,reviewed_by,run_id,transaction_id,account,date,description,amount,suggested_category,human_decision,human_category,human_note,remembered_for_vendor,vendor,seconds_spent
+2026-11-16T23:28:42,Nick Habhab,run-20261116-185153,card-2026-05-003,card,2026-05-04,SPOTIFY USA,-11.99,Owner Personal (Not Business),approved,Owner Personal (Not Business),,no,SPOTIFY USA,55.3
+2026-11-16T23:28:51,Nick Habhab,run-20261116-185153,card-2026-06-033,card,2026-06-22,COSTCO WHSE #1013 DUBLIN,-243.18,Owner Personal (Not Business),approved,Owner Personal (Not Business),,no,COSTCO WHSE DUBLIN,8.9
+2026-11-16T23:28:52,Nick Habhab,run-20261116-185153,card-2026-06-043,card,2026-06-28,STAPLES 9543668,-94.22,Office Supplies,approved,Office Supplies,,no,STAPLES,1.6
+2026-11-16T23:28:53,Nick Habhab,run-20261116-185153,card-2026-07-011,card,2026-07-10,FERGUSON ENT #4471,-485.00,Materials and Parts,approved,Materials and Parts,,no,FERGUSON ENT,1.0
+2026-11-16T23:28:54,Nick Habhab,run-20261116-185153,card-2026-08-010,card,2026-08-10,FERGUSON ENT #1492,-906.56,Materials and Parts,approved,Materials and Parts,,no,FERGUSON ENT,1.0
+2026-11-16T23:29:00,Nick Habhab,run-20261116-185153,checking-2026-09-030,checking,2026-09-20,BAY AREA FORD DES:DOWN PMT ID:MDWEYRRZ,-14800.00,Vehicle and Fuel,approved,Vehicle and Fuel,,no,BAY AREA FORD DOWN PMT,5.6
+2026-11-16T23:29:01,Nick Habhab,run-20261116-185153,checking-2026-07-035,checking,2026-07-27,VENMO DES:PAYMENT INDN:CARLOS MENDOZA ID:2O91X2Q2,-1450.00,Subcontractors,approved,Subcontractors,,no,VENMO PAYMENT INDN:CARLOS MENDOZA,0.9
+2026-11-16T23:29:03,Nick Habhab,run-20261116-185153,card-2026-10-026,card,2026-10-16,CHEVRON 6609,-143.57,Vehicle and Fuel,approved,Vehicle and Fuel,,no,CHEVRON,2.1
+2026-11-16T23:29:05,Nick Habhab,run-20261116-185153,card-2026-10-018,card,2026-10-12,STAPLES 7447165,-136.68,Office Supplies,approved,Office Supplies,,no,STAPLES,1.4
+2026-11-16T23:29:07,Nick Habhab,run-20261116-185153,card-2026-09-016,card,2026-09-12,FERGUSON ENT #4471 CREDIT,486.20,Materials and Parts,approved,Materials and Parts,,no,FERGUSON ENT CREDIT,2.2
+2026-11-16T23:30:41,Nick Habhab,run-20261116-232959,card-2026-05-015,card,2026-05-10,AMZN Mktp US*BWHVLXYW,-77.83,Uncategorized,approved,Uncategorized,,no,AMZN MKTP US,10.2

@@ -28,8 +28,9 @@ It never reads the answer key or another client's files.
 
 1. Confirm the client is marked as a fake test client (until the owner says otherwise in writing).
 2. Find the latest Transaction Sorter run. Its tie-out must have passed. If not, stop.
-3. Pick the month: the one the owner asked for, or the latest month in the results.
-4. Write "Report started" to the log.
+3. Check the client's playbook: if the Report Writer is not on this client's team, stop.
+4. Pick the month: the one the owner asked for, or the latest month in the results.
+5. Write "Report started" to the log.
 
 ### Step 2: Tie-out again (code only)
 

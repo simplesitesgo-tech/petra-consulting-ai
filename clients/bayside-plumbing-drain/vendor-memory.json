@@ -9,7 +9,7 @@
     "example": "ACH DEBIT DUBLIN COMMERCE PARK LLC ID:BHS1LT4C",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "ACH PMT TRI-VALLEY TRENCHLESS LLC": {
     "category": "Subcontractors",
@@ -21,7 +21,7 @@
     "example": "ACH PMT TRI-VALLEY TRENCHLESS LLC",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 45
+    "times_seen": 54
   },
   "ADP TAX ADP TAX": {
     "category": "Payroll Taxes",
@@ -33,7 +33,7 @@
     "example": "ADP TAX DES:ADP TAX ID:93FPSMHL",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 60
+    "times_seen": 72
   },
   "ADP WAGE PAY WAGE PAY": {
     "category": "Payroll",
@@ -45,7 +45,7 @@
     "example": "ADP WAGE PAY DES:WAGE PAY ID:4EEPCICY",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 60
+    "times_seen": 72
   },
   "AMZN MKTP US": {
     "category": "Uncategorized",
@@ -53,11 +53,11 @@
     "source": "ai",
     "status": "waiting for human approval",
     "always_review": false,
-    "reason": "Amazon sells almost anything, so these could be tools, parts, office items, or personal buys. Receipts are needed.",
+    "reason": "Amazon sells almost everything, so these could be tools, supplies, parts, or personal items. Please check the order details.",
     "example": "AMZN Mktp US*BWHVLXYW",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 40
+    "times_seen": 48
   },
   "ARCO": {
     "category": "Vehicle and Fuel",
@@ -69,7 +69,7 @@
     "example": "ARCO #2219",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 55
+    "times_seen": 66
   },
   "BAY AREA FORD DOWN PMT": {
     "category": "Vehicle and Fuel",
@@ -93,7 +93,7 @@
     "example": "BILL.COM DES:ROCKRIDGE CONCRETE ID:F62V1ZRK",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 45
+    "times_seen": 54
   },
   "CA CSLB LICENSE RENEWAL": {
     "category": "Licenses and Permits",
@@ -105,7 +105,7 @@
     "example": "CA CSLB LICENSE RENEWAL",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 5
+    "times_seen": 6
   },
   "CHEVRON": {
     "category": "Vehicle and Fuel",
@@ -117,7 +117,7 @@
     "example": "CHEVRON 1081",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 150
+    "times_seen": 179
   },
   "CITY OF DUBLIN PERMITS": {
     "category": "Licenses and Permits",
@@ -129,7 +129,7 @@
     "example": "CITY OF DUBLIN PERMITS",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 15
+    "times_seen": 18
   },
   "COSTCO WHSE DUBLIN": {
     "category": "Owner Personal (Not Business)",
@@ -153,7 +153,7 @@
     "example": "DUBLIN SAN RAMON SVCS DIST WEB PMT 7651",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "FERGUSON ENT": {
     "category": "Materials and Parts",
@@ -165,7 +165,7 @@
     "example": "FERGUSON ENT #4814",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 235
+    "times_seen": 280
   },
   "FERGUSON ENT CREDIT": {
     "category": "Materials and Parts",
@@ -189,7 +189,7 @@
     "example": "GOOGLE *ADS9319",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "HARBOR FREIGHT TOOLS": {
     "category": "Tools and Equipment",
@@ -201,7 +201,7 @@
     "example": "HARBOR FREIGHT TOOLS 700",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 45
+    "times_seen": 54
   },
   "HOME DEPOT PRO": {
     "category": "Materials and Parts",
@@ -213,7 +213,7 @@
     "example": "HOME DEPOT PRO 6612",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 25
+    "times_seen": 30
   },
   "HOMEDEPOT.COM": {
     "category": "Materials and Parts",
@@ -225,7 +225,7 @@
     "example": "HOMEDEPOT.COM",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 40
+    "times_seen": 48
   },
   "HOUSECALL PRO": {
     "category": "Phone and Software",
@@ -237,7 +237,7 @@
     "example": "HOUSECALL PRO",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "INTUIT *QBOOKS ONLINE": {
     "category": "Phone and Software",
@@ -249,7 +249,7 @@
     "example": "INTUIT *QBOOKS ONLINE",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "LOWE'S": {
     "category": "Materials and Parts",
@@ -261,7 +261,7 @@
     "example": "LOWE'S #4525",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 45
+    "times_seen": 54
   },
   "MOBILE DEPOSIT REF NUMBER": {
     "category": "Service Revenue",
@@ -273,7 +273,7 @@
     "example": "MOBILE DEPOSIT REF NUMBER 87716741",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 130
+    "times_seen": 156
   },
   "MONTHLY SERVICE FEE": {
     "category": "Bank and Card Fees",
@@ -285,7 +285,7 @@
     "example": "MONTHLY SERVICE FEE",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "NEXT INSURANCE PREMIUM": {
     "category": "Insurance",
@@ -297,7 +297,7 @@
     "example": "NEXT INSURANCE DES:PREMIUM ID:X3S35EFS",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "OREILLY AUTO": {
     "category": "Vehicle and Fuel",
@@ -309,7 +309,7 @@
     "example": "OREILLY AUTO 4767",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 15
+    "times_seen": 18
   },
   "PG&E WEB ONLINE WEB ONLINE": {
     "category": "Utilities",
@@ -321,7 +321,7 @@
     "example": "PG&E WEB ONLINE DES:WEB ONLINE ID:8DJB2JEP",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "PROGRESSIVE INS AUTOPAY": {
     "category": "Insurance",
@@ -333,7 +333,7 @@
     "example": "PROGRESSIVE INS DES:AUTOPAY ID:2DUIJ1SU",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "RIDGID TOOL STORE": {
     "category": "Tools and Equipment",
@@ -345,7 +345,7 @@
     "example": "RIDGID TOOL STORE",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 5
+    "times_seen": 6
   },
   "SHELL OIL": {
     "category": "Vehicle and Fuel",
@@ -357,7 +357,7 @@
     "example": "SHELL OIL 57442148",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 155
+    "times_seen": 186
   },
   "SPOTIFY USA": {
     "category": "Owner Personal (Not Business)",
@@ -381,7 +381,7 @@
     "example": "SQ *BAY AREA TOOL REPAIR",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 20
+    "times_seen": 24
   },
   "STAPLES": {
     "category": "Office Supplies",
@@ -393,7 +393,7 @@
     "example": "STAPLES 7844447",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 25
+    "times_seen": 28
   },
   "STATE COMP INS FUND PREMIUM": {
     "category": "Insurance",
@@ -405,7 +405,7 @@
     "example": "STATE COMP INS FUND DES:PREMIUM ID:V1FFWECY",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "STRIPE TRANSFER": {
     "category": "Service Revenue",
@@ -417,7 +417,7 @@
     "example": "STRIPE DES:TRANSFER ID:OB3DU6HD",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 660
+    "times_seen": 792
   },
   "THE HOME DEPOT": {
     "category": "Materials and Parts",
@@ -429,7 +429,7 @@
     "example": "THE HOME DEPOT #6612",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 90
+    "times_seen": 108
   },
   "TVM SVCS LLC": {
     "category": "Uncategorized",
@@ -437,11 +437,11 @@
     "source": "ai",
     "status": "waiting for human approval",
     "always_review": false,
-    "reason": "The name does not tell us what this company does, so we cannot categorize it without more details.",
+    "reason": "The name does not tell us what this business does. Please confirm what this $1,386.40 charge was for.",
     "example": "TVM SVCS LLC 925",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 5
+    "times_seen": 6
   },
   "VENMO PAYMENT INDN:CARLOS MENDOZA": {
     "category": "Subcontractors",
@@ -465,7 +465,7 @@
     "example": "VZWRLSS*MY VZ VB P",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   },
   "WINSUPPLY OF HAYWARD": {
     "category": "Materials and Parts",
@@ -477,7 +477,7 @@
     "example": "WINSUPPLY OF HAYWARD",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 85
+    "times_seen": 102
   },
   "YELP INC": {
     "category": "Advertising",
@@ -489,6 +489,6 @@
     "example": "YELP INC 877-767-9357",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 30
+    "times_seen": 36
   }
 }

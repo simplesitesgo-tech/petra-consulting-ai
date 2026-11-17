@@ -42,6 +42,10 @@ Last updated: 2026-11-16
   - Answer:
 - [ ] Who reviews the work today, and how long does a typical month of bookkeeping take for one of these clients?
   - Answer:
+- [ ] What are the firm's real monthly steps for a bookkeeping client, from getting statements to sending the report? The Master Agent tracks these stages, starting with: waiting on statements, imported, sorted, in review, waiting on client, report drafted, approved by accountant, sent to client.
+  - Answer:
+- [ ] What onboarding questions does the firm already ask new clients? The Lead Agent's interview should include them.
+  - Answer:
 
 ### Proof (hours saved)
 
@@ -76,6 +80,8 @@ Last updated: 2026-11-16
 - [ ] **GitHub account.** The code backup lives in the `simplesitesgo-tech` GitHub account. Move it to a firm-owned account later?
   - Decision:
 - [ ] **Receipts.** Amazon and similar stores can't be categorized from a bank statement alone. Ask clients for receipts, or ask them about those purchases each month?
+  - Decision:
+- [ ] **Client names and the AI.** Should the Master Agent use real client names when talking to the AI, or short codes like "Client A"?
   - Decision:
 - [ ] **The final OK.** The written go-ahead to lift the "fake data only" lock, for named pilot clients only.
   - Decision and date:
