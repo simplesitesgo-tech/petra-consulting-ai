@@ -287,7 +287,7 @@ class LeadSession:
             load_env()
             if not os.environ.get("ANTHROPIC_API_KEY"):
                 raise StopRun("No Anthropic API key found. Run: ./petra set-key")
-            self._client = anthropic.Anthropic()
+            self._client = anthropic.Anthropic(timeout=120.0, max_retries=2)  # a stuck connection becomes a clean stop
         return self._client
 
     def _call(self):

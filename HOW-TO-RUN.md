@@ -20,6 +20,8 @@ You only need to do this once each time you open Terminal.
 | Open the dashboard (only this computer can see it) | `./petra dashboard` |
 | Import bank downloads (Chase, Bank of America, Wells Fargo) | `./petra import marias-tacos` |
 | Sort a client's transactions | `./petra sort marias-tacos` |
+| Talk to the Master Agent about the whole firm | `./petra master` |
+| Mark a monthly report approved, then sent (people only) | `./petra mark marias-tacos 2026-10 approved` |
 | Talk to a client's Lead Agent | `./petra lead marias-tacos` |
 | Onboarding interview (existing client) | `./petra onboard marias-tacos` |
 | Onboarding interview (new fake client) | `./petra onboard "Sunrise Bakery" --type restaurant` |

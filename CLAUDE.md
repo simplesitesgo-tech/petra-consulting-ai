@@ -109,6 +109,7 @@ petra-consulting-ai/
       ONBOARDING-QUESTIONS.md  The 22 onboarding interview questions
     master-agent/
       INSTRUCTIONS.md        The Master Agent's SOP (approved): oversees every client, status only
+      master_agent.py        The Master Agent (./petra master): firm status, hands client details to Leads
     sales-matcher/           (not built yet)
     reconciliation/          (not built yet)
     problem-flagger/         (not built yet)
@@ -150,6 +151,7 @@ petra-consulting-ai/
     test_dashboard.py        Dashboard tests, including its safety rules
     test_playbook.py         Playbook tests: every safety-floor rule, and agents following approved changes
     test_lead_agent.py       Lead Agent tests: tools, numbers check, safety floor, confirm step, privacy, onboarding
+    test_master_agent.py     Master Agent tests: status only, hand-offs to Leads, report marks by people only
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

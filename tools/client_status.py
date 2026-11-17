@@ -58,6 +58,25 @@ def mark_report(folder, month, status, by):
     AuditLog(folder, "Dashboard", "report-" + month).write(f"Report marked {status}", f"{month} by {by}")
 
 
+def main():
+    """./petra mark CLIENT MONTH approved|sent  (a person marks a report; Petra AI never sends anything)"""
+    import sys
+    from petra_common import client_folder
+    if len(sys.argv) != 4:
+        print("Usage: ./petra mark CLIENT YYYY-MM approved|sent")
+        sys.exit(2)
+    try:
+        folder = client_folder(sys.argv[1])
+        if load_client_info(folder).get("is_fake_test_client") is not True:
+            raise StopRun("Only fake test clients for now.")
+        name = input("Your name (for the audit trail): ").strip()
+        mark_report(folder, sys.argv[2], sys.argv[3], name)
+        print(f"Marked the {sys.argv[2]} report {sys.argv[3]}. Stage is now: {status(folder)['stage']}.")
+    except StopRun as e:
+        print(f"STOPPED: {e}")
+        sys.exit(1)
+
+
 def status(folder):
     """Everything a Lead or the Master needs to know about where this client stands. No transactions."""
     info = load_client_info(folder)
@@ -111,8 +130,12 @@ def status(folder):
     if stage == 6:
         blockers.append(f"The {latest} report is waiting for accountant review")
 
+    log = _csv(folder / "logs" / "activity-log.csv")
+    last_activity = log[-1]["timestamp"] if log else None
+    days_quiet = (dt.datetime.now() - dt.datetime.fromisoformat(last_activity)).days if last_activity else None
+
     return {
-        "client_folder": folder.name, "name": info.get("client_name", folder.name),
+        "client_folder": folder.name, "last_activity": last_activity, "days_since_last_activity": days_quiet, "name": info.get("client_name", folder.name),
         "business_type": info.get("business_type", ""), "fake": info.get("is_fake_test_client") is True,
         "stage_number": stage, "stage": STAGES[stage], "latest_month": latest, "months": periods,
         "blockers": blockers, "items_waiting_for_accountant": len(open_items) - len(asked),
@@ -124,3 +147,7 @@ def status(folder):
         "report_months": report_months,
         "report_marks": {m: v["status"] for m, v in marks.items()},
     }
+
+
+if __name__ == "__main__":
+    main()
