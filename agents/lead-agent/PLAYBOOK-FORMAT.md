@@ -38,7 +38,7 @@ Code checks every suggested change against these rules. A change that breaks one
 1. Every statement must tie out to the cent. Nothing skips the tie-out.
 2. Possible duplicates, refunds, personal purchases, payment apps, and unusual amounts always go to a person, even for vendors with a vendor rule.
 3. **Thresholds** must stay between $1,000 and $50,000, and the new vendor amount can never be higher than the large purchase amount.
-4. **Vendor rules** cannot be set for payment apps (Venmo, Zelle, PayPal, Cash App, Apple Cash). Their category must exist in the client's chart. A vendor rule to Owner Personal still goes to review every time.
+4. **Vendor rules** must name a specific business (not a short or general start like "SQ" or "POS"; a rule for "COSTCO" also covers "COSTCO WHSE"), and cannot be set for payment apps (Venmo, Zelle, PayPal, Cash App, Apple Cash). Their category must exist in the client's chart. A vendor rule to Owner Personal still goes to review every time.
 5. **Chart changes** can add or rename categories, but can never remove or rename Owner Personal (Not Business), Credit Card Payment (Transfer), or Uncategorized. A rename applies from the next run forward; past results are not rewritten.
 6. **Team changes** cannot remove the Sorter, and the Report Writer cannot run without the Sorter.
 7. Humans make every final call. AI never does math. Fake data only until the owner says otherwise in writing.

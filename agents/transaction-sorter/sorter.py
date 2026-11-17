@@ -242,6 +242,9 @@ def run(slug):
         if t["category"]:
             continue
         rule = pb["vendor_rules"].get(t["vendor"])
+        if rule is None:  # a rule for "COSTCO" also covers "COSTCO WHSE" (the longest matching rule wins)
+            keys = [k for k in pb["vendor_rules"] if t["vendor"].startswith(k + " ")]
+            rule = pb["vendor_rules"][max(keys, key=len)] if keys else None
         if rule and rule["category"] in chart:
             t.update(category=rule["category"], confidence="high", source="playbook rule")
             from_rules += 1

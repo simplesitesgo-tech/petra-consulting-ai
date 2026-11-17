@@ -17,6 +17,9 @@ import re
 
 from petra_common import AuditLog, StopRun, clean_vendor, is_payment_app, load_chart, no_em_dashes, pretty
 
+# Start of many unrelated statement descriptions; a rule on these alone would catch too much.
+GENERIC_VENDOR_WORDS = {"SQ", "SQ *", "POS", "ACH", "ACH DEBIT", "ACH CREDIT", "DEBIT", "CREDIT", "CHECKCARD", "PURCHASE",
+                        "PAYMENT", "ONLINE", "WEB", "CARD", "TST*", "TST", "IN *", "IN", "PP", "THE", "INC", "LLC"}
 PROTECTED = {"Owner Personal (Not Business)", "Credit Card Payment (Transfer)", "Uncategorized"}
 CATEGORY_TYPES = {"Income", "Cost of Goods Sold", "Expense", "Equity", "Transfer", "Other"}
 TEXT_SECTIONS = {
@@ -106,6 +109,10 @@ def check(folder, pb, change):
         vendor = clean_vendor(raw) if raw else ""
         if not vendor:
             raise StopRun("Name the vendor for the rule.")
+        first = vendor.split()[0].lstrip("*")
+        if len(vendor.replace(" ", "")) < 4 or vendor in GENERIC_VENDOR_WORDS or (len(vendor.split()) == 1 and first in GENERIC_VENDOR_WORDS):
+            raise StopRun(f"'{vendor}' is too short or too general for a vendor rule (it would match many different "
+                          "businesses). Use more of the name, like it appears on the statement.")
         if is_payment_app(raw) or is_payment_app(vendor):
             raise StopRun("Payment apps (Venmo, Zelle, PayPal, Cash App, Apple Cash) can never get a vendor rule. "
                           "A person reviews every one of those payments (safety floor).")

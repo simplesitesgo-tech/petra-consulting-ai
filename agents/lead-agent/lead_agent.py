@@ -124,7 +124,7 @@ def unverified_numbers(answer, corpus):
 class LeadSession:
     """One conversation with one client's Lead Agent."""
 
-    def __init__(self, slug, person, confirm=None, client=None, model=MODEL):
+    def __init__(self, slug, person, confirm=None, client=None, model=MODEL, defer_runs=False):
         self.folder = client_folder(slug)
         self.slug = slug
         info = load_client_info(self.folder)
@@ -143,6 +143,8 @@ class LeadSession:
         self.transcript = self.folder / "conversations" / f"{self.run_id}.jsonl"
         self.transcript.parent.mkdir(exist_ok=True)
         self.suggested = []
+        self.defer_runs = defer_runs  # dashboard: the person confirms runs with a button instead
+        self.run_requests = []
         self.usage = {"input_tokens": 0, "output_tokens": 0}
         self._client = client
         self.log.write("Conversation started", f"with {self.person}")
@@ -256,6 +258,11 @@ class LeadSession:
         if agent not in AGENT_SCRIPTS:
             return {"refused": "Unknown agent."}
         cost = "" if agent == "import" else " It costs a few cents of AI."
+        if self.defer_runs:
+            self.run_requests.append(agent)
+            self.log.write("Agent run requested", f"{AGENT_WORDS[agent]} (waiting for {self.person} to confirm with a button)")
+            return {"waiting": f"A button asking {self.person} to confirm the {AGENT_WORDS[agent]} run is now showing. "
+                               "It has NOT run yet. Do not say it ran."}
         if not self.confirm(f"The Lead Agent wants to run the {AGENT_WORDS[agent]} for this client.{cost} Run it?"):
             self.log.write("Agent run declined", f"{AGENT_WORDS[agent]} (declined by {self.person})")
             return {"declined": f"{self.person} chose not to run the {AGENT_WORDS[agent]}."}
@@ -335,6 +342,7 @@ class LeadSession:
             raise StopRun("Type a question.")
         self.corpus += "\n" + text
         self.suggested = []
+        self.run_requests = []
         self.messages.append({"role": "user", "content": text})
         self._save("person", text)
         answer = self._turn()
@@ -354,7 +362,7 @@ class LeadSession:
         answer = no_em_dashes(answer)
         self._save("lead", answer, warning)
         self.log.write("Answered", f"{len(answer)} characters" + (" (with a numbers warning)" if warning else ""))
-        return {"answer": answer, "warning": warning, "suggested": list(self.suggested)}
+        return {"answer": answer, "warning": warning, "suggested": list(self.suggested), "run_requests": list(self.run_requests)}
 
     def _save(self, who, text, warning=None):
         with open(self.transcript, "a") as f:

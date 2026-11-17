@@ -95,10 +95,13 @@ def main():
               refused(f, {"type": "set_text", "section": "money_flow", "field": "accounts", "value": "Chase checking 123456789012"}, "account number"))
         check("Tax ID numbers are refused in playbook text",
               refused(f, {"type": "set_text", "section": "profile", "field": "business_description", "value": "EIN 12-3456789"}, "tax id"))
+        check("Vendor rules that are too short or too general are refused",
+              refused(f, {"type": "add_vendor_rule", "vendor": "SQ", "category": "Supplies"}, "too general")
+              and refused(f, {"type": "add_vendor_rule", "vendor": "POS", "category": "Supplies"}, "too general"))
         check("Nothing refused was recorded", not (f / "playbook-changes.csv").exists())
 
         # ---- suggest, then a person decides
-        a = playbook.suggest(f, {"type": "add_vendor_rule", "vendor": "COSTCO WHSE #1037", "category": "Supplies",
+        a = playbook.suggest(f, {"type": "add_vendor_rule", "vendor": "COSTCO", "category": "Supplies",
                                  "note": "Maria buys only paper goods at Costco"}, "Owner said so at onboarding", "Lead Agent")
         b = playbook.suggest(f, {"type": "set_threshold", "field": "large_purchase_amount", "value": 2000}, "Small shop", "Lead Agent")
         c = playbook.suggest(f, {"type": "rename_category", "from": "Supplies", "to": "Kitchen Supplies"}, "Client's wording", "Lead Agent")
@@ -115,9 +118,9 @@ def main():
         r2 = playbook.decide(f, b["change_id"], True, "Nick")
         pb = playbook.load(f)
         check("Approving applies the change and bumps the version",
-              r2["version"] == 2 and pb["vendor_rules"]["COSTCO WHSE"]["category"] == "Supplies" and pb["thresholds"]["large_purchase_amount"] == 2000)
+              r2["version"] == 2 and pb["vendor_rules"]["COSTCO"]["category"] == "Supplies" and pb["thresholds"]["large_purchase_amount"] == 2000)
         md = (f / "playbook.md").read_text()
-        check("A plain English playbook.md is written by code", "COSTCO WHSE is always **Supplies**" in md and "\u2014" not in md)
+        check("A plain English playbook.md is written by code", "COSTCO is always **Supplies**" in md and "\u2014" not in md)
         try:
             playbook.decide(f, a["change_id"], True, "Nick")
             twice = False
@@ -129,7 +132,7 @@ def main():
         run_sorter()
         rows = latest_rows(f)
         costco = [r for r in rows if "COSTCO" in r["description"]]
-        check("The Sorter uses the playbook's vendor rule", costco and all(r["category"] == "Supplies" and r["source"] == "playbook rule" for r in costco),
+        check("The Sorter uses the playbook's vendor rule (a rule for COSTCO covers COSTCO WHSE)", costco and all(r["category"] == "Supplies" and r["source"] == "playbook rule" for r in costco),
               f"{len(costco)} Costco transactions set to Supplies by the playbook")
         sent = json.dumps([s.get("messages") for s in FakeAnthropic.sent])
         check("A vendor with a playbook rule is not sent to the AI", "COSTCO" not in sent)
@@ -149,7 +152,7 @@ def main():
         check("Renaming a category updates the chart, vendor memory, and vendor rules",
               "Kitchen Supplies" in chart and "Supplies" not in chart
               and not any(e.get("category") == "Supplies" for e in mem.values())
-              and pb["vendor_rules"]["COSTCO WHSE"]["category"] == "Kitchen Supplies")
+              and pb["vendor_rules"]["COSTCO"]["category"] == "Kitchen Supplies")
 
         playbook.decide(f, d["change_id"], True, "Nick")
         real_print = builtins.print

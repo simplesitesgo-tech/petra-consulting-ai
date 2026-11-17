@@ -99,7 +99,7 @@ def find_client(name):
 
 
 class MasterSession:
-    def __init__(self, person, on_lead_answer=None, confirm=None, client=None, lead_client=None, model=MODEL):
+    def __init__(self, person, on_lead_answer=None, confirm=None, client=None, lead_client=None, model=MODEL, defer_runs=False):
         if not (person or "").strip():
             raise StopRun("Please enter your name first. It goes in the audit trail.")
         self.person = person.strip()
@@ -112,6 +112,7 @@ class MasterSession:
         (firm_dir() / "conversations").mkdir(exist_ok=True)
         self.transcript = firm_dir() / "conversations" / f"{self.run_id}.jsonl"
         self.leads = {}
+        self.defer_runs = defer_runs
         self.handoffs = []
         self.usage = {"input_tokens": 0, "output_tokens": 0}
         self.log.write("Conversation started", f"with {self.person}")
@@ -132,9 +133,10 @@ class MasterSession:
             return {"error": "No client by that name.", "clients": [load_client_info(x).get("client_name") for x in client_folders()]}
         name = load_client_info(f).get("client_name", f.name)
         if f.name not in self.leads:
-            self.leads[f.name] = lead_agent.LeadSession(f.name, self.person, confirm=self.confirm, client=self._lead_client)
+            self.leads[f.name] = lead_agent.LeadSession(f.name, self.person, confirm=self.confirm, client=self._lead_client,
+                                                        defer_runs=self.defer_runs)
         result = self.leads[f.name].ask(a.get("question") or "")
-        self.handoffs.append({"client": name, **result})
+        self.handoffs.append({"client": name, "client_folder": f.name, **result})
         self.on_lead_answer(name, result)  # straight to the person; the Master never sees the answer
         self.log.write("Handed a question to a Lead Agent", f"{name} Lead answered the person directly")
         return {"handed_to": f"{name} Lead Agent", "note": "The Lead answered the person directly. You do not see the answer."}

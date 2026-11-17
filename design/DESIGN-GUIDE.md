@@ -297,6 +297,13 @@ Each agent appears as a character: a glowing orb with soft eyes. The orb's color
 - Agents sit in a row in the order they work, joined by a thin line. While one runs, a light travels along the line into it.
 - With reduced motion turned on, orbs stay still and only color and eyes show status.
 
+### Lead and Master orbs
+
+- **Lead Agent:** one per client, shown above its team on the client page. Same orb, 1.25 times the team's size, with a thin gold ring (2 px, `#c9a84c` at 70% opacity, 6 px outside the orb) that slowly turns. Its color follows the client's stage: teal when nothing is waiting, gold when something needs a person, soft red on a problem, light blue while it is thinking.
+- **Master Agent:** one for the firm, shown on the firm overview. The largest orb (1.5 times the team's size) with a double gold ring. Same color rules, based on the whole firm.
+- While a Lead or the Master is answering, it uses the running look (swirl and focused eyes) and the chat shows "Thinking..." with the pulsing dot.
+- **Chat panels** sit in a card next to their orb: the person's messages on the right in a light blue tint, the agent's on the left on `--card-raised`, newest at the bottom. Suggested playbook changes and run requests appear inside the chat as small cards with their own buttons.
+
 ## 15. Density
 
 A switch in the sidebar toggles **Spacious** (for demos, the default) and **Compact** (for daily work). Compact keeps every color, font, and shape, and only tightens spacing (section gaps 48 px to 24 px, card padding about half, smaller orbs and stat numbers).

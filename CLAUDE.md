@@ -152,6 +152,7 @@ petra-consulting-ai/
     test_playbook.py         Playbook tests: every safety-floor rule, and agents following approved changes
     test_lead_agent.py       Lead Agent tests: tools, numbers check, safety floor, confirm step, privacy, onboarding
     test_master_agent.py     Master Agent tests: status only, hand-offs to Leads, report marks by people only
+    test_dashboard_agents.py Dashboard tests for the Lead and Master chats, playbook approvals, run requests, report marks
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

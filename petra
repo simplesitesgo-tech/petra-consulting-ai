@@ -73,7 +73,7 @@ case "$1" in
     python3 dashboard/server.py
     ;;
   safety)
-    python3 tests/test_safety.py && python3 tests/test_review_desk.py && python3 tests/test_bank_import.py && python3 tests/test_report_writer.py && python3 tests/test_dashboard.py && python3 tests/test_playbook.py && python3 tests/test_lead_agent.py && python3 tests/test_master_agent.py
+    python3 tests/test_safety.py && python3 tests/test_review_desk.py && python3 tests/test_bank_import.py && python3 tests/test_report_writer.py && python3 tests/test_dashboard.py && python3 tests/test_playbook.py && python3 tests/test_lead_agent.py && python3 tests/test_master_agent.py && python3 tests/test_dashboard_agents.py
     ;;
   import)
     need_client "$2" import

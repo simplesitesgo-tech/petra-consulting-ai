@@ -34,8 +34,14 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "agents" / "lead-agent"))
+sys.path.insert(0, str(ROOT / "agents" / "master-agent"))
 
+import client_status  # noqa: E402
+import lead_agent  # noqa: E402
+import master_agent  # noqa: E402
 import petra_common  # noqa: E402
+import playbook  # noqa: E402
 import review_core  # noqa: E402
 from petra_common import StopRun, client_folder, load_chart, load_client_info, to_cents  # noqa: E402
 
@@ -50,6 +56,9 @@ STATIC_FILES = {"/": ("index.html", "text/html; charset=utf-8"), "/app.css": ("a
 REPORT_NAME = re.compile(r"monthly-report_\d{4}-\d{2}_\d{8}-\d{6}\.html")
 RUNS = {}
 RUNS_LOCK = threading.Lock()
+SESSIONS = {}  # ongoing Lead and Master conversations, kept in memory while the dashboard runs
+SESSIONS_LOCK = threading.Lock()
+AI_CLIENT = None  # tests put an AI stand-in here; None means the real AI
 
 FRIENDLY = {
     "Run started": "Starting up", "Safety checks passed": "Safety checks passed",
@@ -196,7 +205,13 @@ def client_data(slug, detail=False):
         "accuracy": acc, "problems": problems_caught(rows) if rows else None,
         "running": running_state(slug),
     }
+    st = client_status.status(folder)
+    out["stage"], out["stage_number"], out["blockers"] = st["stage"], st["stage_number"], st["blockers"]
+    out["latest_month"], out["report_marks"] = st["latest_month"], st["report_marks"]
     out["agents"] = agent_cards(folder, out, log, summary, open_rows, asked)
+    pb = playbook.load(folder)
+    out["playbook_version"] = pb["version"]
+    out["changes_waiting"] = len(playbook.changes(folder, "waiting"))
     if detail:
         chart = load_chart(folder)
         twins = review_core.duplicate_twins(review_rows)
@@ -210,6 +225,12 @@ def client_data(slug, detail=False):
         out["blocked"] = [r["why_it_needs_review"] for r in review_rows if not r.get("transaction_id")]
         out["reports"] = reports(folder)
         out["log"] = log_rows(log)
+        out["playbook"] = {"version": pb["version"], "approved_by": pb.get("approved_by"), "approved_at": pb.get("approved_at"),
+                           "vendor_rules": [{"vendor": v, **r} for v, r in sorted(pb["vendor_rules"].items())],
+                           "thresholds": pb["thresholds"], "team": pb["team"], "open_questions": pb["open_questions"],
+                           "filled": {sec: {k: v for k, v in pb[sec].items() if v} for sec in playbook.TEXT_SECTIONS}}
+        out["changes"] = [{"id": c["change_id"], "text": c["text"], "reason": c["reason"], "by": c["by"], "at": c["at"]}
+                          for c in playbook.changes(folder, "waiting")]
     return out
 
 
@@ -314,8 +335,16 @@ def overview():
             p["count"] += v["count"]
             p["cents"] += v["cents"]
     spm = [c["seconds_per_month"] for c in ran if c["seconds_per_month"]]
+    order = {4: 0, 2: 1, 6: 2, 3: 3, 5: 4, 1: 5, 7: 6, 8: 7}
+    ranked = sorted(clients, key=lambda c: (0 if c["tie_out_passed"] is False else 1, order.get(c["stage_number"], 9),
+                                             -c["open_review"]))
+    first = ranked[0] if ranked else None
+    master_says = ("No clients yet." if not first else
+                   f"Start with {first['name']}: {first['stage'].lower()}" + (f", {first['blockers'][0]}." if first["blockers"] else "."))
     return {
-        "clients": clients,
+        "clients": clients, "master_says": master_says,
+        "stages": [{"name": c["name"], "slug": c["slug"], "stage": c["stage"], "stage_number": c["stage_number"],
+                    "blockers": c["blockers"]} for c in ranked],
         "totals": {
             "hours_saved": round(sum(c["hours_saved"] or 0 for c in ran), 1),
             "manual_hours": round(sum(c["manual_hours"] or 0 for c in ran), 1),
@@ -355,6 +384,50 @@ def agent_env():
     if clients_dir() != ROOT / "clients":  # tests run against a temporary copy
         env["PETRA_CLIENTS_DIR"] = str(clients_dir())
     return env
+
+
+def record_error():
+    """Technical details of an unexpected error go to a file for fixing, not onto the screen."""
+    import traceback
+    path = clients_dir() / "_firm" / "logs" / "dashboard-errors.log"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a") as f:
+        f.write(f"--- {dt.datetime.now().isoformat(timespec='seconds')}\n{traceback.format_exc()}\n")
+
+
+# ----------------------------------------------------------------- Lead and Master conversations
+
+def lead_chat(slug, body, new=False):
+    person = (body.get("reviewer") or "").strip()
+    if not person:
+        raise StopRun("Please enter your name first. It goes in the audit trail.")
+    key = ("lead", slug, person)
+    with SESSIONS_LOCK:
+        if new or key not in SESSIONS:
+            SESSIONS[key] = {"session": lead_agent.LeadSession(slug, person, client=AI_CLIENT, defer_runs=True),
+                             "lock": threading.Lock()}
+        entry = SESSIONS[key]
+    if new and not body.get("message"):
+        return {"answer": None}
+    with entry["lock"]:  # one question at a time per conversation
+        return entry["session"].ask(body.get("message", ""))
+
+
+def master_chat(body, new=False):
+    person = (body.get("reviewer") or "").strip()
+    if not person:
+        raise StopRun("Please enter your name first. It goes in the audit trail.")
+    key = ("master", person)
+    with SESSIONS_LOCK:
+        if new or key not in SESSIONS:
+            SESSIONS[key] = {"session": master_agent.MasterSession(person, client=AI_CLIENT, lead_client=AI_CLIENT,
+                                                                   defer_runs=True), "lock": threading.Lock()}
+        entry = SESSIONS[key]
+    if new and not body.get("message"):
+        return {"answer": None}
+    with entry["lock"]:
+        r = entry["session"].ask(body.get("message", ""))
+    return r
 
 
 # ----------------------------------------------------------------- web server
@@ -411,6 +484,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.error(404, "Not found.")
         except StopRun as e:
             return self.error(400, str(e))
+        except Exception:
+            record_error()
+            return self.error(500, "Something went wrong on this computer. Try again.")
 
     def do_POST(self):
         if not self.allowed_host():
@@ -424,7 +500,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             length = min(int(self.headers.get("Content-Length") or 0), 100_000)
             body = json.loads(self.rfile.read(length) or b"{}")
-            m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/(review|safe-approve|run)", urlparse(self.path).path)
+            path = urlparse(self.path).path
+            if path in ("/api/master", "/api/master-new"):
+                return self.send(200, master_chat(body, new=path.endswith("-new")))
+            m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/(review|safe-approve|run|lead|lead-new|playbook-decision|report-mark)", path)
             if not m:
                 return self.error(404, "Not found.")
             slug, what = m.group(1), m.group(2)
@@ -449,10 +528,22 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {"approved": len(done)})
             if what == "run":
                 return self.send(200, start_agent(slug, body.get("agent", "")))
+            if what in ("lead", "lead-new"):
+                return self.send(200, lead_chat(slug, body, new=what == "lead-new"))
+            if what == "playbook-decision":
+                return self.send(200, playbook.decide(folder, body.get("id", ""), bool(body.get("approve")),
+                                                      body.get("reviewer", ""), agent="Dashboard"))
+            if what == "report-mark":
+                client_status.mark_report(folder, body.get("month", ""), body.get("status", ""), body.get("reviewer", ""))
+                return self.send(200, {"marked": body.get("status"), "month": body.get("month")})
         except StopRun as e:
             return self.error(400, str(e))
         except (ValueError, json.JSONDecodeError):
             return self.error(400, "Could not read the request.")
+        except Exception:  # never drop the connection: say something went wrong, keep the details for fixing
+            record_error()
+            return self.error(500, "Something went wrong on this computer. Nothing was changed by this request. "
+                                   "Try again, and if it keeps happening, tell Claude what you clicked.")
 
 
 def make_server(port):

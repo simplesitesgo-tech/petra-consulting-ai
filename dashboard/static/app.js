@@ -100,6 +100,105 @@
     return '<span class="tag ' + cls + '">' + statusWord(s) + '</span>';
   }
 
+  // ---------- Lead and Master ----------
+  function bossStatus(stageNumber, tieOut) {
+    if (tieOut === false) return 'problem';
+    if (stageNumber === 8 || stageNumber === 1) return 'complete';
+    return 'review';
+  }
+  function ringed(status, kind) { return '<div class="ringed ' + kind + '">' + orb(status) + '</div>'; }
+  function md(text) {
+    // Plain text from the agent, made safe first, then light formatting: **bold**, "- " lists, paragraphs.
+    var lines = esc(text || '').split('\n'), out = [], list = null;
+    lines.forEach(function (l) {
+      var t = l.trim(), m = t.match(/^(?:[-*]|\d+\.)\s+(.*)$/);
+      if (m) { if (!list) { list = []; } list.push('<li>' + m[1] + '</li>'); return; }
+      if (list) { out.push('<ul>' + list.join('') + '</ul>'); list = null; }
+      if (t) out.push('<p>' + t + '</p>');
+    });
+    if (list) out.push('<ul>' + list.join('') + '</ul>');
+    return out.join('').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<b>$1</b>');
+  }
+  state.chats = {};
+  function chatHtml(key, placeholder, intro) {
+    return '<div class="chat" data-chat="' + esc(key) + '"><div class="chat-tools"><span class="muted small">' + esc(intro) + '</span>' +
+      '<button type="button" class="link-btn" data-newchat>New conversation</button></div>' +
+      '<div class="chat-log" aria-live="polite"></div>' +
+      '<form class="chat-form"><label class="sr" for="in-' + esc(key) + '" hidden>Message</label>' +
+      '<textarea id="in-' + esc(key) + '" rows="1" placeholder="' + esc(placeholder) + '"></textarea>' +
+      '<button type="submit" class="btn-primary btn-small">Send</button></form></div>';
+  }
+  function chatLog(key) { return main.querySelector('[data-chat="' + key + '"] .chat-log'); }
+  function drawChat(key, empty) {
+    var log = chatLog(key); if (!log) return;
+    var items = state.chats[key] || [];
+    if (!items.length) { log.innerHTML = '<p class="chat-empty">' + esc(empty) + '</p>'; return; }
+    log.innerHTML = items.map(function (m, i) {
+      if (m.kind === 'me') return '<div class="msg me">' + esc(m.text) + '</div>';
+      if (m.kind === 'thinking') return '<div class="msg bot thinking"><span class="pulse"></span>' + esc(m.text) + '</div>';
+      if (m.kind === 'change') return '<div class="chat-card"><span><b>Suggested playbook change:</b> ' + esc(m.text) + '</span>' +
+        (m.done ? '<span class="muted">' + esc(m.done) + '</span>' : '<div class="row"><button type="button" class="btn-primary btn-small" data-pb="1" data-i="' + i + '">Approve</button><button type="button" class="btn-outline btn-small" data-pb="0" data-i="' + i + '">Reject</button></div>') + '</div>';
+      if (m.kind === 'run') return '<div class="chat-card"><span>The Lead would like to run the <b>' + esc(m.label) + '</b>.</span>' +
+        (m.done ? '<span class="muted">' + esc(m.done) + '</span>' : '<div class="row"><button type="button" class="btn-primary btn-small" data-runreq="' + esc(m.agent) + '" data-slug="' + esc(m.slug) + '" data-i="' + i + '">Review and run</button></div>') + '</div>';
+      return '<div class="msg bot"><span class="from">' + esc(m.from) + '</span>' + md(m.text) + (m.warning ? '<div class="warn">' + esc(m.warning) + '</div>' : '') + '</div>';
+    }).join('');
+    log.scrollTop = log.scrollHeight;
+    log.querySelectorAll('[data-pb]').forEach(function (b) {
+      b.onclick = function () {
+        var m = state.chats[key][+b.dataset.i];
+        needName(function () {
+          api('/api/clients/' + m.slug + '/playbook-decision', { id: m.id, approve: b.dataset.pb === '1', reviewer: reviewer() })
+            .then(function (r) { m.done = r.status === 'approved' ? 'Approved. Playbook is now version ' + r.version + '.' : 'Rejected.'; drawChat(key, empty); toast(m.done); if (state.slug) refreshClient(); })
+            .catch(function (e) { toast(e.message, true); });
+        });
+      };
+    });
+    log.querySelectorAll('[data-runreq]').forEach(function (b) {
+      b.onclick = function () {
+        var m = state.chats[key][+b.dataset.i];
+        if (state.slug !== m.slug) { location.hash = '#client-' + m.slug; return; }
+        confirmRun(m.agent, function () { m.done = 'Started from the confirm window.'; drawChat(key, empty); });
+      };
+    });
+  }
+  function wireChat(key, url, newUrl, empty, onDone) {
+    var box = main.querySelector('[data-chat="' + key + '"]'); if (!box) return;
+    var form = box.querySelector('form'), ta = box.querySelector('textarea');
+    drawChat(key, empty);
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+    box.querySelector('[data-newchat]').onclick = function () {
+      needName(function () {
+        api(newUrl, { reviewer: reviewer() }).then(function () { state.chats[key] = []; drawChat(key, empty); toast('Started a new conversation.'); })
+          .catch(function (e) { toast(e.message, true); });
+      });
+    };
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var text = ta.value.trim(); if (!text) return;
+      needName(function () {
+        var items = state.chats[key] = state.chats[key] || [];
+        items.push({ kind: 'me', text: text });
+        items.push({ kind: 'thinking', text: 'Thinking...' });
+        ta.value = ''; ta.disabled = true; drawChat(key, empty); onDone && onDone('running');
+        api(url, { message: text, reviewer: reviewer() }).then(function (r) {
+          items.pop();
+          var who = key === 'master' ? 'Master Agent' : 'Lead Agent';
+          (r.handoffs || []).forEach(function (h) {
+            items.push({ kind: 'agent', from: h.client + ' Lead', text: h.answer, warning: h.warning });
+            (h.suggested || []).forEach(function (s) { items.push({ kind: 'change', text: s.text, id: s.change_id, slug: h.client_folder }); });
+            (h.run_requests || []).forEach(function (a) { items.push({ kind: 'run', agent: a, label: runLabel(a), slug: h.client_folder }); });
+          });
+          items.push({ kind: 'agent', from: who, text: r.answer, warning: r.warning });
+          (r.suggested || []).forEach(function (s) { items.push({ kind: 'change', text: s.text, id: s.change_id, slug: state.slug }); });
+          (r.run_requests || []).forEach(function (a) { items.push({ kind: 'run', agent: a, label: runLabel(a), slug: state.slug }); });
+        }).catch(function (err) {
+          items.pop(); items.push({ kind: 'agent', from: 'Petra', text: 'Stopped: ' + err.message });
+        }).then(function () { ta.disabled = false; ta.focus(); drawChat(key, empty); onDone && onDone('done'); });
+      });
+    };
+  }
+  function runLabel(a) { return { sort: 'Sorter', report: 'Report Writer', import: 'Importer' }[a] || a; }
+
   // ---------- sidebar ----------
   function renderSidebar() {
     var o = state.overview; if (!o) return;
@@ -137,13 +236,31 @@
         '<div class="stat"><span class="stat-number" data-count="' + t.problems_cents + '" data-kind="money">0</span><span class="stat-label">Problems caught: ' + pc('duplicates').count + ' duplicates, ' + pc('personal').count + ' personal, ' + pc('refunds').count + ' refunds</span></div><div class="stat-divider"></div>' +
         '<div class="stat"><span class="stat-number" ' + (t.seconds_per_month == null ? '>none yet' : 'data-count="' + t.seconds_per_month + '" data-kind="sec">0') + '</span><span class="stat-label">To sort one month of books</span></div>' +
       '</section>' +
+      '<section><div class="section-label">Master Agent</div><div class="card gold boss">' +
+        '<div class="boss-side" id="master-side"></div>' +
+        chatHtml('master', 'Ask about the whole firm, or about one client...', 'Sees status only. Client details go to that client\'s Lead.') +
+      '</div></section>' +
       '<section class="grid-2">' +
         '<div class="card teal"><div class="chart-title">Hours saved by client <span class="tag tag-gold badge" title="' + esc(assume) + '">' + t.hours_basis + '</span></div><div class="bars">' + (hoursBars || '<p class="muted">No sorter runs yet.</p>') + '</div><p class="chart-note">By hand: about ' + t.manual_hours.toFixed(1) + ' hours. With Petra AI: the review list only.</p></div>' +
         '<div class="card gold"><div class="chart-title">Accuracy by client</div><div class="bars">' + (accBars || '<p class="muted">No graded runs yet.</p>') + '</div><p class="chart-note">Graded against answer keys for fake test clients. Every wrong answer so far was sent to a person.</p></div>' +
       '</section>' +
       '<section><div class="section-label">Clients</div><div class="grid-3">' + o.clients.map(clientCard).join('') + '</div></section>' +
       '</div>';
+    renderMasterSide();
+    wireChat('master', '/api/master', '/api/master-new',
+      'Try: "Give me a firm briefing" or "Who is waiting on clients?"', function (phase) { renderMasterSide(phase === 'running'); });
     countUp(main);
+  }
+  function renderMasterSide(thinking) {
+    var el = document.getElementById('master-side'), o = state.overview; if (!el || !o) return;
+    var worst = o.clients.some(function (c) { return c.tie_out_passed === false; }) ? 'problem'
+      : o.clients.every(function (c) { return [1, 8].indexOf(c.stage_number) >= 0; }) ? 'complete' : 'review';
+    el.innerHTML = ringed(thinking ? 'running' : worst, 'master') +
+      '<div class="boss-name">Master Agent</div><div class="boss-role">Oversees every client</div>' +
+      '<div class="bubble">' + esc(thinking ? 'Thinking...' : o.master_says) + '</div>' +
+      '<ul class="stage-list">' + o.stages.map(function (s) {
+        return '<li><a href="#client-' + esc(s.slug) + '">' + esc(s.name) + '</a>' + statusTag(bossStatus(s.stage_number)).replace(/>[^<]+</, '>' + esc(s.stage) + '<') + '</li>';
+      }).join('') + '</ul>';
   }
   function clientCard(c) {
     var orbs = c.agents.filter(function (a) { return a.status !== 'soon'; }).map(function (a) { return '<span title="' + esc(a.name + ': ' + statusWord(a.status)) + '">' + orb(a.status, 'mini') + '</span>'; }).join('');
@@ -173,15 +290,64 @@
         '<div class="stat"><span class="stat-number">' + (c.tie_out_passed === true ? 'Passed' : c.tie_out_passed === false ? 'Failed' : 'Not run') + '</span><span class="stat-label">Tie-out to the cent</span></div><div class="stat-divider"></div>' +
         '<div class="stat"><span class="stat-number" ' + (c.accuracy ? 'data-count="' + c.accuracy.accuracy + '" data-kind="pct">0' : '>not tested') + '</span><span class="stat-label">Accuracy on test data' + (c.accuracy && !c.accuracy.is_latest_run ? ' (earlier run)' : '') + '</span></div>' +
       '</section>' +
+      '<section><div class="section-label">Lead Agent</div><div class="card gold boss">' +
+        '<div class="boss-side" id="lead-side"></div>' +
+        chatHtml('lead-' + c.slug, 'Ask this client\'s Lead anything...', 'Knows this client\'s playbook. Every number is checked by code.') +
+      '</div></section>' +
       '<section><div class="head-row"><div><div class="section-label">Agents</div><h2 class="section-title">The team on this client</h2></div></div>' +
         '<div class="card navy" id="agents"></div></section>' +
       '<section id="review-section"></section>' +
+      '<section><div class="section-label">Client playbook</div><div class="card teal" id="playbook"></div></section>' +
       '<section class="grid-2">' +
         '<div><div class="section-label">Monthly reports</div><div class="card gold" id="reports"></div></div>' +
         '<div><div class="section-label">Activity log</div><div class="card teal"><ul class="log" id="log"></ul></div></div>' +
       '</section></div>';
-    renderAgents(); renderReview(); renderReports(); renderLog(c.log, false);
+    renderAgents(); renderReview(); renderReports(); renderLog(c.log, false); renderLeadSide(); renderPlaybook();
+    wireChat('lead-' + c.slug, '/api/clients/' + c.slug + '/lead', '/api/clients/' + c.slug + '/lead-new',
+      'Try: "What needs my attention first?" or "How much did we spend at Costco?"',
+      function (phase) { renderLeadSide(phase === 'running'); if (phase === 'done') refreshClient(); });
     countUp(main);
+  }
+
+  function renderLeadSide(thinking) {
+    var c = state.client, el = document.getElementById('lead-side'); if (!el || !c) return;
+    var status = thinking ? 'running' : bossStatus(c.stage_number, c.tie_out_passed);
+    var says = thinking ? 'Thinking...' : ('Stage: ' + c.stage + '.' + (c.blockers && c.blockers.length ? ' ' + c.blockers[0] + '.' : ' Nothing is blocking us.'));
+    el.innerHTML = ringed(status, 'lead') + '<div class="boss-name">Lead Agent</div><div class="boss-role">' + esc(c.name) + '</div>' +
+      '<div class="bubble">' + esc(says) + '</div>' + statusTag(status).replace(/>[^<]+</, '>' + esc(c.stage) + '<') +
+      (c.changes_waiting ? '<a class="arrow-link" href="#playbook">' + c.changes_waiting + ' playbook change' + (c.changes_waiting === 1 ? '' : 's') + ' waiting</a>' : '');
+  }
+
+  function renderPlaybook() {
+    var c = state.client, el = document.getElementById('playbook'); if (!el || !c.playbook) return;
+    var pb = c.playbook;
+    var changes = c.changes.length ? c.changes.map(function (x) {
+      return '<div class="change"><div><div class="what">' + esc(x.text) + '</div><div class="why">' + esc(x.reason || '') + ' (suggested by ' + esc(x.by) + ')</div></div>' +
+        '<div class="actions"><button type="button" class="btn-primary btn-small" data-change="' + esc(x.id) + '" data-approve="1">Approve</button>' +
+        '<button type="button" class="btn-outline btn-small" data-change="' + esc(x.id) + '" data-approve="0">Reject</button></div></div>';
+    }).join('') : '<p class="muted small">No suggested changes waiting.</p>';
+    var filled = [];
+    Object.keys(pb.filled).forEach(function (sec) { Object.keys(pb.filled[sec]).forEach(function (k) { filled.push('<li><b>' + esc(k.replace(/_/g, ' ')) + ':</b> ' + esc(pb.filled[sec][k]) + '</li>'); }); });
+    var t = pb.thresholds;
+    el.innerHTML = '<div class="head-row"><h2 class="section-title">' + (pb.version ? 'Version ' + pb.version : 'No playbook yet') + '</h2>' +
+      '<span class="muted small">' + (pb.approved_by ? 'Last change approved by ' + esc(pb.approved_by) + ' on ' + esc((pb.approved_at || '').slice(0, 10)) : 'Run the onboarding interview: ./petra onboard ' + esc(c.slug)) + '</span></div>' +
+      '<div class="pb-block" style="margin-bottom:20px"><h4>Waiting for a person</h4>' + changes + '</div>' +
+      '<div class="pb-grid">' +
+        '<div class="pb-block"><h4>Vendor rules</h4>' + (pb.vendor_rules.length ? '<ul>' + pb.vendor_rules.map(function (r) { return '<li>' + esc(r.vendor) + ' is always <b>' + esc(r.category) + '</b></li>'; }).join('') + '</ul>' : '<p>None yet.</p>') + '</div>' +
+        '<div class="pb-block"><h4>Thresholds</h4><ul><li>Large purchase: ' + money((t.large_purchase_amount || 5000) * 100) + (t.large_purchase_amount ? '' : ' (firm default)') + '</li><li>New vendor: ' + money((t.large_new_vendor_amount || Math.min(2500, t.large_purchase_amount || 5000)) * 100) + (t.large_new_vendor_amount ? '' : ' (firm default)') + '</li></ul></div>' +
+        '<div class="pb-block"><h4>Team</h4><ul>' + Object.keys(pb.team).map(function (k) { return '<li>' + esc(runLabel({ importer: 'import', sorter: 'sort', report_writer: 'report' }[k])) + ': ' + (pb.team[k] ? 'on' : 'off') + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="pb-block"><h4>How this client runs its money</h4>' + (filled.length ? '<ul>' + filled.join('') + '</ul>' : '<p>Not filled in yet.</p>') + '</div>' +
+        '<div class="pb-block"><h4>Open questions</h4>' + (pb.open_questions.length ? '<ul>' + pb.open_questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '<p>None.</p>') + '</div>' +
+      '</div>';
+    el.querySelectorAll('[data-change]').forEach(function (b) {
+      b.onclick = function () {
+        needName(function () {
+          api('/api/clients/' + c.slug + '/playbook-decision', { id: b.dataset.change, approve: b.dataset.approve === '1', reviewer: reviewer() })
+            .then(function (r) { toast(r.status === 'approved' ? 'Approved. Playbook is now version ' + r.version + '.' : 'Rejected.'); refreshClient(); })
+            .catch(function (e) { toast(e.message, true); });
+        });
+      };
+    });
   }
 
   function renderAgents() {
@@ -201,14 +367,14 @@
     el.querySelectorAll('[data-run]').forEach(function (b) { b.onclick = function () { confirmRun(b.dataset.run); }; });
   }
 
-  function confirmRun(agent) {
+  function confirmRun(agent, onStarted) {
     var words = {
       sort: ['Run the Sorter?', 'The Sorter ties out every statement, then categorizes every transaction. New vendors are sent to the AI, which costs a few cents.', 'Run sorter'],
       report: ['Write the monthly report?', 'The Report Writer ties out the latest month, calculates every number, and asks the AI to write the sentences. It costs a few cents. The report is a draft for review.', 'Write report'],
       import: ['Import bank downloads?', 'The Importer reads the bank downloads and ties every statement out to the PDF balances. If anything is off, it stops and imports nothing. No AI is used.', 'Import'],
     }[agent];
     modal(words[0], '<p>' + esc(words[1]) + '</p>', words[2], function () {
-      api('/api/clients/' + state.slug + '/run', { agent: agent }).then(function () { toast('Started. Watch the agent work.'); refreshClient(); }).catch(function (e) { toast(e.message, true); });
+      api('/api/clients/' + state.slug + '/run', { agent: agent }).then(function () { toast('Started. Watch the agent work.'); if (onStarted) onStarted(); refreshClient(); }).catch(function (e) { toast(e.message, true); });
     });
   }
 
@@ -315,8 +481,31 @@
       var d = new Date(r.month + '-01T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
       return '<button type="button" class="report-tab' + (r.file === cur.file ? ' on' : '') + '" data-file="' + esc(r.file) + '">' + esc(d) + '</button>';
     }).join('') + '</div><a class="btn-outline btn-small" href="' + src + '" target="_blank" rel="noopener">Open in new tab</a></div>' +
+      markRow(cur.month) +
       '<iframe class="report-frame" title="Monthly report" src="' + src + '"></iframe>';
     el.querySelectorAll('.report-tab').forEach(function (b) { b.onclick = function () { state.report = b.dataset.file; renderReports(); }; });
+    el.querySelectorAll('[data-mark]').forEach(function (b) {
+      b.onclick = function () {
+        var status = b.dataset.mark, month = b.dataset.month;
+        needName(function () {
+          modal(status === 'approved' ? 'Mark this report approved?' : 'Mark this report sent?',
+            '<p>' + (status === 'approved' ? 'This records that you, a Petra accountant, reviewed and approved the ' + esc(month) + ' report.'
+              : 'This records that you sent the ' + esc(month) + ' report to the client yourself. Petra AI never sends anything.') + '</p>',
+            status === 'approved' ? 'Mark approved' : 'Mark sent', function () {
+              api('/api/clients/' + c.slug + '/report-mark', { month: month, status: status, reviewer: reviewer() })
+                .then(function () { toast('Marked ' + status + '.'); refreshClient(); }).catch(function (e) { toast(e.message, true); });
+            });
+        });
+      };
+    });
+  }
+  function markRow(month) {
+    var mark = (state.client.report_marks || {})[month];
+    var tag = mark === 'sent' ? '<span class="tag tag-teal">Sent to client</span>' : mark === 'approved' ? '<span class="tag tag-teal">Approved by accountant</span>' : '<span class="tag tag-gold">Draft for review</span>';
+    var btn = mark === 'sent' ? '' : mark === 'approved'
+      ? '<button type="button" class="btn-outline btn-small" data-mark="sent" data-month="' + esc(month) + '">Mark sent</button>'
+      : '<button type="button" class="btn-primary btn-small" data-mark="approved" data-month="' + esc(month) + '">Mark approved</button>';
+    return '<div class="mark-row">' + tag + btn + '</div>';
   }
 
   // ---------- activity log ----------
@@ -350,7 +539,7 @@
     }).catch(function (e) { main.innerHTML = '<div class="page"><div class="banner">' + esc(e.message) + '</div></div>'; });
   }
   function patchClient() {
-    renderAgents(); renderReview(); renderReports();
+    renderAgents(); renderReview(); renderReports(); renderLeadSide(); renderPlaybook();
     var nums = main.querySelectorAll('.stats .stat-number');
     var c = state.client;
     if (nums[2]) nums[2].textContent = String(c.open_review);

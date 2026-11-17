@@ -70,7 +70,7 @@ A human decision covers that one transaction only. New transactions from the sam
 
 ### Step 5b: Follow the client's playbook
 
-If the client has an approved playbook (`playbook.json`), its vendor rules come before vendor memory: a vendor with a rule gets that category with high confidence and no AI. Every problem check in Step 7 still runs on these transactions. The playbook's large purchase and new vendor amounts replace the firm defaults for this client. Results record which playbook version was used.
+If the client has an approved playbook (`playbook.json`), its vendor rules come before vendor memory: a vendor with a rule gets that category with high confidence and no AI. A rule also covers longer names that start with it (a rule for "COSTCO" covers "COSTCO WHSE"); the longest matching rule wins. Rules that are too short or too general (like "SQ") are refused when suggested. Every problem check in Step 7 still runs on these transactions. The playbook's large purchase and new vendor amounts replace the firm defaults for this client. Results record which playbook version was used.
 
 ### Step 5: Check vendor memory first
 
