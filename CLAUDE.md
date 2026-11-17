@@ -104,7 +104,7 @@ petra-consulting-ai/
       vendor-memory.json     Vendors this client has seen and their categories
       bank-files/            Bank and credit card statements (CSV)
       results/               Agent output spreadsheets
-      review/                Needs Review list for a human
+      review/                Needs Review list, human decisions (decisions.csv), measured review time
       logs/                  Timestamped audit trail of every agent action
       answer-key/            Test clients only: the correct answers, used by tests
   tools/                     Shared tools
@@ -113,6 +113,7 @@ petra-consulting-ai/
     profiles/                Business types for the generator (restaurant.py, contractor.py)
     charts-of-accounts/      Master charts of accounts by business type (restaurant.csv, contractor.csv)
     set_api_key.py           Saves the Anthropic API key safely into .env
+    review_desk.py           Review Desk: a human approves or fixes Needs Review items (./petra review CLIENT)
   tests/                     Tests that compare agent results to answer keys
     test_sorter.py           Transaction Sorter accuracy test (the only code that reads answer keys)
     test_safety.py           Safety tests: stops on bad tie-outs, real-client lock, privacy (no AI, uses temp copies)

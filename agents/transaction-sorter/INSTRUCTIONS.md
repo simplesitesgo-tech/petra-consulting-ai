@@ -1,7 +1,7 @@
 # Transaction Sorter: Instructions (SOP)
 
 **Status:** Approved by the owner. Built in `sorter.py`. Fake data only.
-**Version:** 1.2 (1.1 added large purchase checks; 1.2 added the payment app rule and honest confidence from memory, after the Bayside stress test)
+**Version:** 1.3 (1.1 large purchase checks; 1.2 payment app rule and honest confidence from memory; 1.3 respects human decisions from the Review Desk)
 
 ## Job
 
@@ -59,6 +59,12 @@ Bank descriptions contain random codes. Code removes them to get a clean vendor 
 | `SQUARE INC DES:SQ260801 ID:JI0Y6DPB` | `SQUARE INC` |
 | `AMZN Mktp US*71HSSBEL` | `AMZN MKTP US` |
 | `COSTCO WHSE #1037` | `COSTCO WHSE` |
+
+### Step 5a: Apply human decisions
+
+If a person already decided this exact transaction at the Review Desk (`review/decisions.csv`), use the human's category. It does not go back to Needs Review. The decision is only used if the transaction still matches exactly (same ID, date, description, and amount). If anything differs, the decision is ignored, the mismatch is logged, and the transaction is treated normally.
+
+A human decision covers that one transaction only. New transactions from the same vendor still get every problem check (duplicates, refunds, large purchases, payment apps, always review).
 
 ### Step 5: Check vendor memory first
 
@@ -141,7 +147,7 @@ Record how long the run took. Estimate the time a person would take by hand usin
 - 1.5 minutes to categorize one transaction
 - 15 minutes to tie out one statement
 
-Hours saved = estimated manual time minus the time a human still spends on Needs Review (2 minutes per item) minus the run time. Always label this as an estimate and show the assumptions next to it.
+Hours saved = estimated manual time minus the time a human still spends on Needs Review minus the run time. Review time uses the real measured time from the Review Desk once there are at least 5 decisions; until then it assumes 2 minutes per item. Always label this as an estimate and show the assumptions next to it.
 
 ## Rules (never break these)
 

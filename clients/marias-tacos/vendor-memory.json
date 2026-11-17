@@ -9,7 +9,7 @@
     "example": "ACH DEBIT SLO PROPERTY MGMT LLC RENT 1452",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "AMZN MKTP US": {
     "category": "Supplies",
@@ -17,11 +17,11 @@
     "source": "ai",
     "status": "waiting for human approval",
     "always_review": false,
-    "reason": "Amazon purchases are often restaurant supplies, but they could be equipment, repairs, or personal items, so please check the orders.",
+    "reason": "Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked.",
     "example": "AMZN Mktp US*MKZEBBK7",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 70
+    "times_seen": 80
   },
   "CHARTER SPECTRUM MO": {
     "category": "Utilities",
@@ -33,7 +33,7 @@
     "example": "CHARTER SPECTRUM 855-707-7328 MO",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "CITY OF SLO UTIL BILL PAY": {
     "category": "Utilities",
@@ -45,7 +45,7 @@
     "example": "CITY OF SLO UTIL BILL PAY 5920",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "COSTCO WHSE": {
     "category": "Food Costs",
@@ -57,7 +57,7 @@
     "example": "COSTCO WHSE #2375",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 35
+    "times_seen": 40
   },
   "DOORDASH, INC. PAYOUT": {
     "category": "Delivery App Sales",
@@ -69,7 +69,7 @@
     "example": "DOORDASH, INC. DES:PAYOUT ID:KX7EEDTJ",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 91
+    "times_seen": 104
   },
   "EMPLOYERS INS PREM WC": {
     "category": "Insurance",
@@ -81,7 +81,7 @@
     "example": "EMPLOYERS INS PREM DES:WC ID:6GBPS3Y7",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "GUSTO NET": {
     "category": "Payroll",
@@ -93,7 +93,7 @@
     "example": "GUSTO DES:NET 260815 ID:O4KH2VLP",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 42
+    "times_seen": 48
   },
   "GUSTO TAX": {
     "category": "Payroll Taxes",
@@ -105,7 +105,7 @@
     "example": "GUSTO DES:TAX 260815 ID:IL3FB9W1",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 42
+    "times_seen": 48
   },
   "IN *COASTAL KITCHEN EQUIPMENT": {
     "category": "Equipment",
@@ -117,7 +117,7 @@
     "example": "IN *COASTAL KITCHEN EQUIPMENT",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 7
+    "times_seen": 8
   },
   "MONTHLY MAINTENANCE FEE": {
     "category": "Bank and Card Fees",
@@ -129,7 +129,7 @@
     "example": "MONTHLY MAINTENANCE FEE",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "NETFLIX.COM CA": {
     "category": "Owner Personal (Not Business)",
@@ -141,7 +141,7 @@
     "example": "NETFLIX.COM 866-579-7172 CA",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 7
+    "times_seen": 8
   },
   "PG&E WEB ONLINE WEB ONLINE": {
     "category": "Utilities",
@@ -153,7 +153,7 @@
     "example": "PG&E WEB ONLINE DES:WEB ONLINE ID:H2ZQU7EE",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "POS JMK ENT LLC": {
     "category": "Uncategorized",
@@ -165,7 +165,7 @@
     "example": "POS 4471 JMK ENT LLC 805",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 7
+    "times_seen": 8
   },
   "SLO GARBAGE CO WEB PMT": {
     "category": "Utilities",
@@ -177,7 +177,7 @@
     "example": "SLO GARBAGE CO WEB PMT 6967",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "SMART&FINAL SLO": {
     "category": "Food Costs",
@@ -189,7 +189,7 @@
     "example": "SMART&FINAL #271 SLO",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 84
+    "times_seen": 96
   },
   "SOCALGAS PAID SCGC": {
     "category": "Utilities",
@@ -201,7 +201,7 @@
     "example": "SOCALGAS DES:PAID SCGC ID:OOKEP7Y6",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "SQ *CENTRAL COAST HVAC": {
     "category": "Repairs",
@@ -213,7 +213,7 @@
     "example": "SQ *CENTRAL COAST HVAC",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 7
+    "times_seen": 8
   },
   "SQ *LA PALMA TORTILLERIA": {
     "category": "Food Costs",
@@ -225,7 +225,7 @@
     "example": "SQ *LA PALMA TORTILLERIA",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 49
+    "times_seen": 56
   },
   "SQ *SLO FARMERS PRODUCE": {
     "category": "Food Costs",
@@ -237,7 +237,7 @@
     "example": "SQ *SLO FARMERS PRODUCE",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 56
+    "times_seen": 64
   },
   "SQ *SLO RESTAURANT SUPPLY": {
     "category": "Supplies",
@@ -249,7 +249,7 @@
     "example": "SQ *SLO RESTAURANT SUPPLY",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "SQ *SYSCO FOODS": {
     "category": "Food Costs",
@@ -261,7 +261,7 @@
     "example": "SQ *SYSCO FOODS 8834",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 49
+    "times_seen": 56
   },
   "SQ *SYSCO FOODS RETURN": {
     "category": "Food Costs",
@@ -273,7 +273,7 @@
     "example": "SQ *SYSCO FOODS 8834 RETURN",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 7
+    "times_seen": 8
   },
   "SQUARE INC": {
     "category": "Sales",
@@ -285,7 +285,7 @@
     "example": "SQUARE INC DES:SQ260801 ID:0IFD0TVB",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 553
+    "times_seen": 632
   },
   "STATE FARM RO SFPP": {
     "category": "Insurance",
@@ -297,7 +297,7 @@
     "example": "STATE FARM RO 27 SFPP ID:G8JDP0LV",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 21
+    "times_seen": 24
   },
   "TARGET SLO": {
     "category": "Owner Personal (Not Business)",
@@ -309,7 +309,7 @@
     "example": "TARGET 0001272 SLO",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 7
+    "times_seen": 8
   },
   "THE HOME DEPOT": {
     "category": "Repairs",
@@ -321,7 +321,7 @@
     "example": "THE HOME DEPOT #8532",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 35
+    "times_seen": 40
   },
   "TRADER JOE S SLO": {
     "category": "Owner Personal (Not Business)",
@@ -333,7 +333,7 @@
     "example": "TRADER JOE S #353 SLO",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 7
+    "times_seen": 8
   },
   "UBER USA EATS PAYOUT": {
     "category": "Delivery App Sales",
@@ -345,7 +345,7 @@
     "example": "UBER USA 6787 DES:EATS PAYOUT ID:6HID25OW",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 91
+    "times_seen": 104
   },
   "US FOODS CHEMPAY": {
     "category": "Food Costs",
@@ -357,7 +357,7 @@
     "example": "US FOODS DES:CHEMPAY ID:8YG0JV1V",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 147
+    "times_seen": 168
   },
   "WEBSTAURANTSTORE.COM": {
     "category": "Supplies",
@@ -369,6 +369,6 @@
     "example": "WEBSTAURANTSTORE.COM",
     "first_seen": "2026-11-16",
     "last_seen": "2026-11-16",
-    "times_seen": 35
+    "times_seen": 40
   }
 }

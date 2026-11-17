@@ -1910,3 +1910,272 @@ timestamp,agent,run_id,action,details
 2026-11-16T18:52:10,Transaction Sorter,run-20261116-185203,Vendor memory updated,2 vendors saved (2 waiting for human approval). Memory now has 31 vendors
 2026-11-16T18:52:10,Transaction Sorter,run-20261116-185203,Results saved,"transaction-sorter_20261116-185203.xlsx, transaction-sorter_20261116-185203.csv, review/needs-review.csv"
 2026-11-16T18:52:10,Transaction Sorter,run-20261116-185203,Run finished,6.9 seconds. 16 items need review. Estimated hours saved 7.0
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Run started,client folder marias-tacos
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Safety checks passed,"fake test client confirmed. 6 statements, 240 transactions, 15 categories"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"card 2026-08: expected 9964.31, statement 9964.31. Ties out to the cent"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"card 2026-09: expected 15895.16, statement 15895.16. Ties out to the cent"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"card 2026-10: expected 3721.97, statement 3721.97. Ties out to the cent"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"checking 2026-08: expected 33402.43, statement 33402.43. Ties out to the cent"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"checking 2026-09: expected 45969.75, statement 45969.75. Ties out to the cent"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"checking 2026-10: expected 48891.66, statement 48891.66. Ties out to the cent"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"checking 2026-08 end = 2026-09 start: expected 33402.43, statement 33402.43. Matches"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"checking 2026-09 end = 2026-10 start: expected 45969.75, statement 45969.75. Matches"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"card 2026-08 end = 2026-09 start: expected 9964.31, statement 9964.31. Matches"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Tie-out passed,"card 2026-09 end = 2026-10 start: expected 15895.16, statement 15895.16. Matches"
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Matched card payment,checking-2026-08-041 -3412.55 with card-2026-08-016 3412.55
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Matched card payment,checking-2026-09-038 -9964.31 with card-2026-09-022 9964.31
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Matched card payment,checking-2026-10-042 -15895.16 with card-2026-10-018 15895.16
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Transfer matching done,3 card payments matched to checking
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Human decisions applied,0 transactions decided by a human at the Review Desk
+2026-11-16T20:00:08,Transaction Sorter,run-20261116-200008,Vendor memory checked,223 transactions categorized from vendor memory
+2026-11-16T20:00:09,Transaction Sorter,run-20261116-200008,Asked AI to categorize new vendors,2 vendors sent to claude-opus-5-5
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,AI categorization done,11 transactions categorized by AI across 2 new vendors
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Final tie-out passed,card 2026-08: categorized total -6551.76 equals statement activity
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Final tie-out passed,card 2026-09: categorized total -5930.85 equals statement activity
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Final tie-out passed,card 2026-10: categorized total 12173.19 equals statement activity
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Final tie-out passed,checking 2026-08: categorized total 8587.01 equals statement activity
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Final tie-out passed,checking 2026-09: categorized total 12567.32 equals statement activity
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Final tie-out passed,checking 2026-10: categorized total 2921.91 equals statement activity
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-001 | SQ *SYSCO FOODS 8834 | -2217.77 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-002 | SQ *SLO FARMERS PRODUCE | -351.47 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-003 | SQ *SLO FARMERS PRODUCE | -268.99 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-004 | CHARTER SPECTRUM 855-707-7328 MO | -149.99 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-08-005 | AMZN Mktp US*MKZEBBK7 | -62.27 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-006 | TRADER JOE S #353 SLO | -64.37 | Owner Personal (Not Business) | medium | vendor memory | NEEDS REVIEW: Always reviewed for this vendor: A single small purchase at a consumer grocery store looks like home groceries.
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-007 | SQ *SLO FARMERS PRODUCE | -297.80 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-08-008 | AMZN Mktp US*13JCAT9M | -70.58 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-009 | SQ *SLO RESTAURANT SUPPLY | -174.97 | Supplies | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-010 | SQ *SYSCO FOODS 8834 | -1876.39 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-011 | SQ *SLO FARMERS PRODUCE | -332.18 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-012 | WEBSTAURANTSTORE.COM | -63.32 | Supplies | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-08-013 | AMZN Mktp US*YMRLRMJK | -124.99 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-08-014 | AMZN Mktp US*18HAFEYU | -31.59 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-015 | THE HOME DEPOT #8532 | -176.07 | Repairs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-016 | AUTOPAY PAYMENT THANK YOU | 3412.55 | Credit Card Payment (Transfer) | high | code: transfer match
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-017 | COSTCO WHSE #2375 | -197.76 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-018 | THE HOME DEPOT #3683 | -48.76 | Repairs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-019 | SQ *LA PALMA TORTILLERIA | -157.26 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-020 | SQ *LA PALMA TORTILLERIA | -255.96 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-021 | SMART&FINAL #271 SLO | -180.87 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-022 | WEBSTAURANTSTORE.COM | -220.62 | Supplies | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-08-023 | SQ *SYSCO FOODS 8834 | -2501.38 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-08-024 | AMZN Mktp US*A5UR7KO6 | -138.95 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-001 | SQ *SYSCO FOODS 8834 | -2605.21 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-002 | SQ *SLO FARMERS PRODUCE | -221.71 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-003 | SQ *SLO RESTAURANT SUPPLY | -188.10 | Supplies | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-09-004 | AMZN Mktp US*PKYRYBOV | -81.55 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-005 | SQ *SLO FARMERS PRODUCE | -254.61 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-006 | NETFLIX.COM 866-579-7172 CA | -22.99 | Owner Personal (Not Business) | high | vendor memory | NEEDS REVIEW: Always reviewed for this vendor: Netflix is a personal streaming subscription.
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-007 | THE HOME DEPOT #8538 | -161.28 | Repairs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-008 | CHARTER SPECTRUM 855-707-7328 MO | -149.99 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-009 | COSTCO WHSE #8900 | -281.40 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-010 | SQ *SYSCO FOODS 8834 | -2219.06 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-011 | SQ *LA PALMA TORTILLERIA | -175.00 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-012 | SQ *SYSCO FOODS 8834 | -2152.55 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-013 | SQ *SLO RESTAURANT SUPPLY | -160.04 | Supplies | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-014 | SMART&FINAL #506 SLO | -83.61 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-015 | SQ *LA PALMA TORTILLERIA | -222.57 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-016 | SMART&FINAL #217 SLO | -154.86 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-017 | IN *COASTAL KITCHEN EQUIPMENT | -2180.00 | Equipment | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-018 | SQ *LA PALMA TORTILLERIA | -220.71 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-019 | SQ *LA PALMA TORTILLERIA | -98.44 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-020 | WEBSTAURANTSTORE.COM | -200.66 | Supplies | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-09-021 | POS 4471 JMK ENT LLC 805 | -1240.00 | Uncategorized | low | AI | NEEDS REVIEW: Low confidence: The name JMK ENT LLC does not show what this business sells, so this $1,240 charge needs review."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-022 | AUTOPAY PAYMENT THANK YOU | 9964.31 | Credit Card Payment (Transfer) | high | code: transfer match
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-09-023 | AMZN Mktp US*Q7UWW5WF | -119.94 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-024 | SMART&FINAL #988 SLO | -198.58 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-09-025 | AMZN Mktp US*IFHV1XG1 | -49.19 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-026 | SQ *SYSCO FOODS 8834 | -2363.53 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-09-027 | WEBSTAURANTSTORE.COM | -89.58 | Supplies | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-001 | SMART&FINAL #295 SLO | -96.01 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-002 | COSTCO WHSE #5662 | -399.57 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-003 | SMART&FINAL #730 SLO | -95.79 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-004 | COSTCO WHSE #7229 | -523.56 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-005 | CHARTER SPECTRUM 855-707-7328 MO | -149.99 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-006 | SQ *LA PALMA TORTILLERIA | -121.91 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-007 | SMART&FINAL #687 SLO | -99.93 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-10-008 | AMZN Mktp US*KZMPJRHT | -31.89 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-10-009 | AMZN Mktp US*KZMPJRHT | -31.89 | Supplies | low | AI | NEEDS REVIEW: Low confidence: Amazon sells almost anything, so these could be supplies, repair parts, or personal items; receipts should be checked. Same vendor, same amount, same day as card-2026-10-008. Possible duplicate charge."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-010 | SQ *SYSCO FOODS 8834 RETURN | 214.60 | Food Costs | high | vendor memory | NEEDS REVIEW: Money came back from a vendor. Looks like a refund. Match it to the original purchase.
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-011 | SQ *SLO FARMERS PRODUCE | -233.09 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-012 | SQ *SLO FARMERS PRODUCE | -181.05 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-013 | COSTCO WHSE #3198 | -503.69 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"card-2026-10-014 | TARGET 0001272 SLO | -87.42 | Owner Personal (Not Business) | medium | vendor memory | NEEDS REVIEW: Always reviewed for this vendor: Target is a general retail store, so this looks like personal shopping unless receipts show supplies."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-015 | SQ *CENTRAL COAST HVAC | -381.63 | Repairs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-016 | SMART&FINAL #296 SLO | -218.65 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-017 | SMART&FINAL #835 SLO | -144.30 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-018 | AUTOPAY PAYMENT THANK YOU | 15895.16 | Credit Card Payment (Transfer) | high | code: transfer match
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-019 | SMART&FINAL #711 SLO | -68.73 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-020 | SMART&FINAL #681 SLO | -156.67 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-021 | THE HOME DEPOT #4728 | -189.26 | Repairs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-022 | THE HOME DEPOT #1613 | -77.42 | Repairs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-023 | SMART&FINAL #279 SLO | -72.22 | Food Costs | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,card-2026-10-024 | WEBSTAURANTSTORE.COM | -71.90 | Supplies | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-001 | SQUARE INC DES:SQ260801 ID:0IFD0TVB | 1871.07 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-002 | ACH DEBIT SLO PROPERTY MGMT LLC RENT 1452 | -6500.00 | Rent | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-003 | SQUARE INC DES:SQ260802 ID:VUZZPQK5 | 2011.96 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-004 | SQUARE INC DES:SQ260803 ID:PKH1DNMM | 1927.19 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-005 | STATE FARM RO 27 SFPP ID:G8JDP0LV | -412.18 | Insurance | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-08-006 | DOORDASH, INC. DES:PAYOUT ID:KX7EEDTJ | 1826.92 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-007 | EMPLOYERS INS PREM DES:WC ID:6GBPS3Y7 | -286.40 | Insurance | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-008 | US FOODS DES:CHEMPAY ID:8YG0JV1V | -2904.73 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-08-009 | US FOODS DES:CHEMPAY ID:8YG0JV1V | -2904.73 | Food Costs | high | vendor memory | NEEDS REVIEW: Same vendor, same amount, same day as checking-2026-08-008. Possible duplicate charge."
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-010 | SQUARE INC DES:SQ260805 ID:QE7CKW5N | 1792.25 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-011 | SLO GARBAGE CO WEB PMT 6967 | -201.14 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-012 | UBER USA 6787 DES:EATS PAYOUT ID:6HID25OW | 752.29 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-013 | SQUARE INC DES:SQ260806 ID:X1945NQ4 | 1822.56 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-014 | SQUARE INC DES:SQ260807 ID:YZYCWTIQ | 2154.34 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-015 | SQUARE INC DES:SQ260808 ID:YHL1C32O | 2816.36 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-016 | US FOODS DES:CHEMPAY ID:R1YXR2DH | -2565.42 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-017 | CITY OF SLO UTIL BILL PAY 5920 | -250.83 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-018 | SQUARE INC DES:SQ260809 ID:UZHR5XFF | 2802.13 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-019 | SQUARE INC DES:SQ260810 ID:0PVN9ER1 | 2367.66 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-08-020 | DOORDASH, INC. DES:PAYOUT ID:MY4SJ6BW | 2040.58 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-021 | SOCALGAS DES:PAID SCGC ID:OOKEP7Y6 | -498.52 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-022 | SQUARE INC DES:SQ260812 ID:FYVNVQJT | 1919.27 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-023 | SQUARE INC DES:SQ260813 ID:E511MKFA | 2531.74 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-024 | UBER USA 6787 DES:EATS PAYOUT ID:5935A0L7 | 1010.29 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-025 | SQUARE INC DES:SQ260814 ID:81SDW4SH | 2577.49 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-026 | GUSTO DES:TAX 260815 ID:IL3FB9W1 | -3392.26 | Payroll Taxes | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-027 | GUSTO DES:NET 260815 ID:O4KH2VLP | -11588.92 | Payroll | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-028 | SQUARE INC DES:SQ260815 ID:877VREN9 | 1929.39 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-029 | SQUARE INC DES:SQ260816 ID:IUC039TE | 2019.85 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-030 | US FOODS DES:CHEMPAY ID:NY20479T | -1576.08 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-031 | SQUARE INC DES:SQ260817 ID:FSV871YZ | 2841.28 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-08-032 | DOORDASH, INC. DES:PAYOUT ID:A1WJ0TPA | 1157.78 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-033 | PG&E WEB ONLINE DES:WEB ONLINE ID:H2ZQU7EE | -1228.62 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-034 | SQUARE INC DES:SQ260819 ID:N6QICATV | 2521.76 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-035 | US FOODS DES:CHEMPAY ID:RTP0LZJJ | -2467.36 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-036 | US FOODS DES:CHEMPAY ID:D14VE92M | -2136.61 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-037 | UBER USA 6787 DES:EATS PAYOUT ID:J2D54I3Q | 1025.27 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-038 | SQUARE INC DES:SQ260820 ID:CCBLSKRT | 2563.74 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-039 | SQUARE INC DES:SQ260821 ID:UIRODXMO | 2766.42 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-040 | SQUARE INC DES:SQ260822 ID:XXC02DGT | 1804.70 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-041 | CARD SERVICES DES:AUTOPAY ID:6WZS3T60 | -3412.55 | Credit Card Payment (Transfer) | high | code: transfer match
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-042 | SQUARE INC DES:SQ260823 ID:Q5C34DXT | 1954.86 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-043 | SQUARE INC DES:SQ260824 ID:1IOR56FA | 1850.09 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-044 | US FOODS DES:CHEMPAY ID:RIPZIM6C | -2866.55 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-08-045 | DOORDASH, INC. DES:PAYOUT ID:6T4UFEL6 | 2005.73 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-046 | SQUARE INC DES:SQ260826 ID:2KZ02XRG | 2817.67 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-047 | US FOODS DES:CHEMPAY ID:1Q3VLI7K | -2910.78 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-048 | SQUARE INC DES:SQ260827 ID:0CLBR7TC | 1809.71 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-049 | UBER USA 6787 DES:EATS PAYOUT ID:IXOKC1MS | 998.31 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-050 | SQUARE INC DES:SQ260828 ID:CC5O7UUB | 2730.37 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-051 | SQUARE INC DES:SQ260829 ID:ULJYLJEX | 2505.14 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-052 | SQUARE INC DES:SQ260830 ID:7AWUDTSE | 2820.57 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-053 | SQUARE INC DES:SQ260831 ID:IKPTK93T | 1821.68 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-054 | GUSTO DES:NET 260831 ID:R62GDSWM | -12140.01 | Payroll | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-055 | GUSTO DES:TAX 260831 ID:UZNOFY64 | -3312.72 | Payroll Taxes | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-08-056 | MONTHLY MAINTENANCE FEE | -25.00 | Bank and Card Fees | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-09-001 | DOORDASH, INC. DES:PAYOUT ID:DNMKZA3O | 1733.35 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-002 | ACH DEBIT SLO PROPERTY MGMT LLC RENT 9850 | -6500.00 | Rent | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-003 | SQUARE INC DES:SQ260902 ID:AKRM8J5E | 1959.86 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-004 | SQUARE INC DES:SQ260903 ID:UYF38DIU | 2435.78 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-005 | STATE FARM RO 27 SFPP ID:5X4W7KYH | -412.18 | Insurance | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-006 | UBER USA 6787 DES:EATS PAYOUT ID:QC1IYYO4 | 850.95 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-007 | SQUARE INC DES:SQ260904 ID:W1N6KVPU | 2563.43 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-008 | EMPLOYERS INS PREM DES:WC ID:4DYT9MOG | -286.40 | Insurance | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-009 | SQUARE INC DES:SQ260905 ID:D1WJCITF | 3008.56 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-010 | SLO GARBAGE CO WEB PMT 2501 | -222.25 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-011 | SQUARE INC DES:SQ260906 ID:QBKK4CIJ | 2677.46 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-012 | US FOODS DES:CHEMPAY ID:1KERPETI | -1859.75 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-013 | SQUARE INC DES:SQ260907 ID:2HEIFJFC | 2555.68 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-014 | US FOODS DES:CHEMPAY ID:493WXA73 | -2624.89 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-09-015 | DOORDASH, INC. DES:PAYOUT ID:2960361I | 1998.89 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-016 | SQUARE INC DES:SQ260909 ID:37PQKOJT | 2562.11 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-017 | CITY OF SLO UTIL BILL PAY 4990 | -319.28 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-018 | SQUARE INC DES:SQ260910 ID:60VAIY4V | 2565.77 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-019 | US FOODS DES:CHEMPAY ID:1UDBFWYJ | -2350.35 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-020 | UBER USA 6787 DES:EATS PAYOUT ID:2ATQYYV3 | 818.36 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-021 | SQUARE INC DES:SQ260911 ID:3U1GSPK9 | 2769.66 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-022 | SOCALGAS DES:PAID SCGC ID:H3TV3I12 | -465.00 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-023 | SQUARE INC DES:SQ260912 ID:8QOLDFOR | 2830.18 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-024 | SQUARE INC DES:SQ260913 ID:1BDJE153 | 2324.13 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-025 | SQUARE INC DES:SQ260914 ID:QBSWRPBJ | 2897.59 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-09-026 | DOORDASH, INC. DES:PAYOUT ID:WWYZX4W6 | 1387.05 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-027 | GUSTO DES:NET 260915 ID:4FEJGXAA | -11526.85 | Payroll | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-028 | GUSTO DES:TAX 260915 ID:DS8B25SQ | -3289.06 | Payroll Taxes | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-029 | SQUARE INC DES:SQ260916 ID:5RBW2ZLA | 2186.65 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-030 | SQUARE INC DES:SQ260917 ID:4E8XF7KZ | 2109.20 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-031 | UBER USA 6787 DES:EATS PAYOUT ID:YQW7LVXW | 842.01 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-032 | PG&E WEB ONLINE DES:WEB ONLINE ID:JWTL9TQV | -1032.70 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-033 | SQUARE INC DES:SQ260918 ID:QQFGV0EC | 2424.47 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-034 | US FOODS DES:CHEMPAY ID:SOLMLGSE | -2549.75 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-035 | SQUARE INC DES:SQ260919 ID:M2JA04UX | 2879.30 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-036 | SQUARE INC DES:SQ260920 ID:RL1N759I | 2380.51 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-037 | SQUARE INC DES:SQ260921 ID:OLR6N92X | 2881.26 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-038 | CARD SERVICES DES:AUTOPAY ID:X1ZHQIMQ | -9964.31 | Credit Card Payment (Transfer) | high | code: transfer match
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-09-039 | DOORDASH, INC. DES:PAYOUT ID:2BNE6LOH | 1504.92 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-040 | US FOODS DES:CHEMPAY ID:7MGFXC08 | -2309.98 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-041 | SQUARE INC DES:SQ260923 ID:E8LD4D6A | 3014.33 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-042 | UBER USA 6787 DES:EATS PAYOUT ID:XEBB9EIT | 1096.08 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-043 | SQUARE INC DES:SQ260924 ID:8C2JWOCL | 2899.50 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-044 | SQUARE INC DES:SQ260925 ID:8W5RTWIY | 2486.99 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-045 | SQUARE INC DES:SQ260926 ID:D91ZDFKB | 2112.61 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-046 | SQUARE INC DES:SQ260927 ID:MPIOYGGV | 1903.04 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-047 | SQUARE INC DES:SQ260928 ID:RUIWQY6Q | 2669.84 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-09-048 | DOORDASH, INC. DES:PAYOUT ID:T63J3R30 | 1579.53 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-049 | GUSTO DES:TAX 260930 ID:94PDZP6L | -2939.86 | Payroll Taxes | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-050 | GUSTO DES:NET 260930 ID:VAJEPECQ | -11423.72 | Payroll | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-051 | US FOODS DES:CHEMPAY ID:C3DD03UV | -2743.26 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-052 | MONTHLY MAINTENANCE FEE | -25.00 | Bank and Card Fees | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-09-053 | SQUARE INC DES:SQ260930 ID:C89K8YQK | 2502.86 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-001 | UBER USA 6787 DES:EATS PAYOUT ID:S13C9XQY | 1327.39 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-002 | SQUARE INC DES:SQ261001 ID:LRFCD6MZ | 2470.39 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-003 | ACH DEBIT SLO PROPERTY MGMT LLC RENT 9159 | -6500.00 | Rent | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-004 | SQUARE INC DES:SQ261002 ID:IPPSFNKO | 1920.16 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-005 | US FOODS DES:CHEMPAY ID:IIDLRYE8 | -2892.09 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-006 | STATE FARM RO 27 SFPP ID:XKI3OQYF | -412.18 | Insurance | medium | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-007 | SQUARE INC DES:SQ261003 ID:2XCDYK0X | 2408.45 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-008 | EMPLOYERS INS PREM DES:WC ID:HVLZ049E | -286.40 | Insurance | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-009 | SQUARE INC DES:SQ261004 ID:MUFM8ZOV | 2724.61 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-010 | US FOODS DES:CHEMPAY ID:YO1750CE | -2582.55 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-011 | SLO GARBAGE CO WEB PMT 2739 | -231.01 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-012 | SQUARE INC DES:SQ261005 ID:N23Y30YS | 2077.47 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-10-013 | DOORDASH, INC. DES:PAYOUT ID:ZHWY9HEC | 1441.16 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-014 | SQUARE INC DES:SQ261007 ID:NNGH8RIE | 2208.14 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-015 | UBER USA 6787 DES:EATS PAYOUT ID:XG8P6BEF | 1422.60 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-016 | SQUARE INC DES:SQ261008 ID:D145BM1E | 2691.49 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-017 | CITY OF SLO UTIL BILL PAY 5061 | -357.32 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-018 | SQUARE INC DES:SQ261009 ID:313FPOYI | 1908.32 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-019 | US FOODS DES:CHEMPAY ID:791ZYRRU | -2089.47 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-020 | SQUARE INC DES:SQ261010 ID:0QTL3Q4N | 2049.16 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-021 | SQUARE INC DES:SQ261011 ID:QKNS832E | 2852.23 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-022 | SOCALGAS DES:PAID SCGC ID:KNWI5FLU | -296.58 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-023 | SQUARE INC DES:SQ261012 ID:5TD44K1J | 2458.15 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-10-024 | DOORDASH, INC. DES:PAYOUT ID:QDY4LMCT | 2035.02 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-025 | SQUARE INC DES:SQ261014 ID:P8HQMABS | 1891.22 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-026 | GUSTO DES:NET 261015 ID:RSRLA8S8 | -11217.70 | Payroll | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-027 | UBER USA 6787 DES:EATS PAYOUT ID:7I8SKCH8 | 1122.91 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-028 | GUSTO DES:TAX 261015 ID:01NOUHTC | -3073.32 | Payroll Taxes | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-029 | SQUARE INC DES:SQ261015 ID:NB74X2EK | 2863.81 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-030 | SQUARE INC DES:SQ261016 ID:EZQACJ4T | 2521.17 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-031 | SQUARE INC DES:SQ261017 ID:EKKBP2QD | 2327.96 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-032 | PG&E WEB ONLINE DES:WEB ONLINE ID:FVOBBZ2S | -1444.77 | Utilities | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-033 | SQUARE INC DES:SQ261018 ID:ASIFPWIO | 2407.14 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-034 | SQUARE INC DES:SQ261019 ID:9CSS9TOQ | 1820.34 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-035 | US FOODS DES:CHEMPAY ID:3SDYGFLI | -2562.96 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-10-036 | DOORDASH, INC. DES:PAYOUT ID:Z7W2SEHE | 1306.44 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-037 | SQUARE INC DES:SQ261021 ID:JA2M0W10 | 2848.33 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-038 | US FOODS DES:CHEMPAY ID:RH8LX6DU | -2747.01 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-039 | SQUARE INC DES:SQ261022 ID:T3G2QZW3 | 1772.95 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-040 | UBER USA 6787 DES:EATS PAYOUT ID:WDXVUGW6 | 1096.91 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-041 | US FOODS DES:CHEMPAY ID:SLG6MM1Z | -2754.02 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-042 | CARD SERVICES DES:AUTOPAY ID:WF90KM3T | -15895.16 | Credit Card Payment (Transfer) | high | code: transfer match
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-043 | SQUARE INC DES:SQ261023 ID:QKBHB7S9 | 2613.15 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-044 | SQUARE INC DES:SQ261024 ID:1GM25LEN | 2012.87 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-045 | US FOODS DES:CHEMPAY ID:8K0AXYCE | -2199.90 | Food Costs | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-046 | SQUARE INC DES:SQ261025 ID:6N9RR7S2 | 2575.40 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-047 | SQUARE INC DES:SQ261026 ID:V3TLCXLV | 1812.67 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,"checking-2026-10-048 | DOORDASH, INC. DES:PAYOUT ID:MUQ9E5CO | 1134.45 | Delivery App Sales | high | vendor memory"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-049 | SQUARE INC DES:SQ261028 ID:MB5M9J98 | 2513.93 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-050 | SQUARE INC DES:SQ261029 ID:N2Y8FV2B | 2453.94 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-051 | UBER USA 6787 DES:EATS PAYOUT ID:B5C81JHU | 1438.74 | Delivery App Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-052 | SQUARE INC DES:SQ261030 ID:NNUVY8N1 | 2615.82 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-053 | GUSTO DES:NET 261031 ID:BKV4YKAD | -11725.09 | Payroll | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-054 | SQUARE INC DES:SQ261031 ID:OXIE0RNU | 2329.90 | Sales | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-055 | MONTHLY MAINTENANCE FEE | -25.00 | Bank and Card Fees | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Categorized transaction,checking-2026-10-056 | GUSTO DES:TAX 261031 ID:K9YE9O2M | -3260.35 | Payroll Taxes | high | vendor memory
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Vendor memory updated,2 vendors saved (2 waiting for human approval). Memory now has 31 vendors
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Results saved,"transaction-sorter_20261116-200008.xlsx, transaction-sorter_20261116-200008.csv, review/needs-review.csv"
+2026-11-16T20:00:14,Transaction Sorter,run-20261116-200008,Run finished,5.7 seconds. 16 items need review. Estimated hours saved 7.0

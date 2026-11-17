@@ -37,7 +37,7 @@ def find_runs(folder):
 
 def caught(problem, r):
     """Caught = reached a human (it is on the Needs Review list). This is what protects the books."""
-    return r["needs_review"] == "yes"
+    return r["needs_review"] == "yes" or r["reason"].startswith("Reviewed by ")
 
 
 # The sorter's OWN fixed wording (written by code, never by AI), so grading cannot flip between runs.

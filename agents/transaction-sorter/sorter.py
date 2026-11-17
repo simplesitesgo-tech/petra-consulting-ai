@@ -232,6 +232,29 @@ def run(slug):
             p["reasons"].append("Card payment with no matching payment from checking. Check where it was paid from.")
     log.write("Transfer matching done", f"{matched} card payments matched to checking")
 
+    # Step 5a: human decisions from the Review Desk (SOP v1.3). Only applied when the
+    # transaction still matches exactly: same ID, date, description, and amount.
+    decisions_path = folder / "review" / "decisions.csv"
+    human = {}
+    if decisions_path.exists():
+        with open(decisions_path, newline="") as f:
+            for d in csv.DictReader(f):
+                human[d["transaction_id"]] = d  # later decisions replace earlier ones
+    applied_human = 0
+    for t in all_txns:
+        d = human.get(t["id"])
+        if not d:
+            continue
+        if (d["description"] != t["description"] or d["amount"] != money(t["cents"])
+                or d["date"] != t["date"].isoformat() or d["human_category"] not in chart):
+            log.write("Human decision not applied", f"{t['id']}: the statement no longer matches the decision, so it goes back to review")
+            continue
+        t.update(category=d["human_category"], confidence="high", source="human decision",
+                 human_note=f"Reviewed by {d['reviewed_by']} on {d['decided_at'][:10]}: {d['human_decision']}"
+                            + (f". Note: {d['human_note']}" if d.get("human_note") else ""))
+        applied_human += 1
+    log.write("Human decisions applied", f"{applied_human} transactions decided by a human at the Review Desk")
+
     # Step 5: vendor memory first
     memory_path = folder / "vendor-memory.json"
     memory = json.loads(memory_path.read_text()) if memory_path.exists() else {}
@@ -245,7 +268,9 @@ def run(slug):
             t.update(category=entry["category"], confidence=saved_conf, source="vendor memory")
             if entry.get("always_review"):
                 t["personal_flag"] = True
-                t["reasons"].append("Vendor is marked 'always review' in vendor memory.")
+                why = entry.get("reason", "")
+                t["reasons"].append("Always reviewed for this vendor" + (f": {why}" if why else ".")
+                                    + ("" if why.endswith(".") or not why else "."))
             from_memory += 1
     log.write("Vendor memory checked", f"{from_memory} transactions categorized from vendor memory")
 
@@ -342,6 +367,10 @@ def run(slug):
                 t["reasons"].append("Possible personal purchase. " + reason)
         if t["category"] == UNCATEGORIZED and not t["reasons"]:
             t["reasons"].append("Could not be categorized.")
+        if t.get("source") == "human decision":
+            t["reasons"] = [t["human_note"]]  # a human already looked at this exact transaction
+            t["needs_review"] = False
+            continue
         t["needs_review"] = bool(t["reasons"])
 
     # Step 8: final tie-out on the categorized results
@@ -400,7 +429,18 @@ def run(slug):
     review_items = [t for t in all_txns if t["needs_review"]]
     manual_minutes = (len(all_txns) * settings["minutes_per_transaction_by_hand"]
                       + len(statements) * settings["minutes_per_statement_tie_out_by_hand"])
-    review_minutes = len(review_items) * settings["minutes_per_review_item_for_human"]
+    per_item = settings["minutes_per_review_item_for_human"]
+    review_time_basis = "assumed"
+    sessions_path = folder / "review" / "review-sessions.csv"
+    if sessions_path.exists():
+        with open(sessions_path, newline="") as f:
+            sess = list(csv.DictReader(f))
+        items = sum(int(x["items_decided"]) for x in sess)
+        secs = sum(float(x["seconds_spent"]) for x in sess)
+        if items >= 5:  # enough real data to measure
+            per_item = secs / 60 / items
+            review_time_basis = f"measured from {items} real review decisions"
+    review_minutes = len(review_items) * per_item
     hours_saved = (manual_minutes - review_minutes - seconds / 60) / 60
     cost = (usage["input_tokens"] * settings["price_per_million_input_tokens"]
             + usage["output_tokens"] * settings["price_per_million_output_tokens"]) / 1_000_000
@@ -417,6 +457,8 @@ def run(slug):
         "manual_hours_estimate": round(manual_minutes / 60, 2),
         "human_review_hours_estimate": round(review_minutes / 60, 2),
         "hours_saved_estimate": round(hours_saved, 2),
+        "from_human_decisions": applied_human,
+        "review_minutes_per_item": round(per_item, 2), "review_time_basis": review_time_basis,
         "assumptions": {k: settings[k] for k in ("minutes_per_transaction_by_hand",
                                                   "minutes_per_statement_tie_out_by_hand",
                                                   "minutes_per_review_item_for_human")},
@@ -501,6 +543,7 @@ def write_spreadsheet(path, info, summary, txns, statements, chart, tie_rows):
         ["Categorized from vendor memory", summary["from_vendor_memory"]],
         ["Categorized by AI", summary["from_ai"]],
         ["Matched as transfers by code", summary["from_code_transfer_match"]],
+        ["Decided by a human at the Review Desk", summary["from_human_decisions"]],
         ["New vendors sent to AI", summary["new_vendors_sent_to_ai"]],
         ["Needs review", summary["needs_review"]],
         ["Tie-out", "PASSED (every statement ties out to the cent)"],
@@ -510,7 +553,7 @@ def write_spreadsheet(path, info, summary, txns, statements, chart, tie_rows):
         ["ESTIMATED HOURS SAVED", summary["hours_saved_estimate"]],
         ["Assumption: minutes per transaction by hand", summary["assumptions"]["minutes_per_transaction_by_hand"]],
         ["Assumption: minutes per statement tie-out by hand", summary["assumptions"]["minutes_per_statement_tie_out_by_hand"]],
-        ["Assumption: minutes per review item", summary["assumptions"]["minutes_per_review_item_for_human"]],
+        ["Minutes per review item", f"{summary['review_minutes_per_item']} ({summary['review_time_basis']})"],
         ["Note", "Suggestions only. Nothing here is final until a human approves it."],
     ]
     sheet(ws, ["Item", "Value"], info_rows, widths=[48, 60])
@@ -584,6 +627,7 @@ def main():
     print(f"    from vendor memory:     {s['from_vendor_memory']}")
     print(f"    by AI (new vendors):    {s['from_ai']}  ({s['new_vendors_sent_to_ai']} new vendors)")
     print(f"    transfers (by code):    {s['from_code_transfer_match']}")
+    print(f"    human decisions:        {s['from_human_decisions']}")
     print(f"  Needs review:             {s['needs_review']}")
     print(f"  Run time:                 {s['seconds']:.1f} seconds")
     print(f"  Estimated AI cost:        ${s['estimated_ai_cost_usd']:.2f}")

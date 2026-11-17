@@ -18,6 +18,7 @@ You only need to do this once each time you open Terminal.
 | What you want | Type this |
 |---|---|
 | Sort a client's transactions | `./petra sort marias-tacos` |
+| Approve or fix the Needs Review items | `./petra review marias-tacos` |
 | Check the sorter's accuracy (fake clients only) | `./petra test marias-tacos` |
 | Run the safety tests (free, no AI) | `./petra safety` |
 | Make a new fake test client | `./petra new-client` |
@@ -38,7 +39,20 @@ Replace `marias-tacos` with any client folder name.
 | Needs review | Items a human must look at. Open the review list (below). |
 | Estimated hours saved | Time by hand minus time to clear the review list. It is an estimate, based on the numbers in `agents/transaction-sorter/settings.json`. |
 
-## 4. What the test tells you
+## 4. Using the Review Desk
+
+`./petra review marias-tacos` shows each Needs Review item, one at a time. Type a letter and press Enter:
+
+| Letter | What it does |
+|---|---|
+| A | Approve the suggested category |
+| E | Pick the right category from a numbered list |
+| S | Skip it for now |
+| Q | Save and quit (everything decided so far is already saved) |
+
+After each decision it asks if this category should be used for this vendor from now on. Only say Y if the vendor is ALWAYS that category (say N for Amazon, Costco, and other stores that sell everything). Then run `./petra sort` again to apply your decisions.
+
+## 5. What the test tells you
 
 | Line | Meaning |
 |---|---|
@@ -48,7 +62,7 @@ Replace `marias-tacos` with any client folder name.
 | Planted problems caught | Duplicates, personal purchases, the odd vendor, the refund. Goal: all of them. |
 | Compared with the previous run | Shows how much faster and cheaper the run got as vendor memory grew. |
 
-## 5. Where to find things
+## 6. Where to find things
 
 Everything for a client is in `clients/CLIENT-NAME/`:
 
@@ -57,10 +71,12 @@ Everything for a client is in `clients/CLIENT-NAME/`:
 | Results spreadsheet (open in Excel or Numbers) | `results/transaction-sorter_DATE-TIME.xlsx` |
 | Accuracy report | `results/accuracy-report_DATE-TIME.md` |
 | Needs Review list | `review/needs-review.csv` |
+| Every human decision | `review/decisions.csv` |
+| Review time (measured) | `review/review-sessions.csv` |
 | Audit trail of every action | `logs/activity-log.csv` |
 | Vendors the sorter remembers | `vendor-memory.json` |
 
-## 6. If you see STOPPED
+## 7. If you see STOPPED
 
 The sorter stopped on purpose to protect the books. Nothing was marked final. Read the message on screen. Common ones:
 
