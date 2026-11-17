@@ -22,6 +22,7 @@ from typing import List, Literal
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "tools"))
 
+import ai_budget  # noqa: E402
 from petra_common import (  # noqa: E402
     PAYMENT_APP_WORDS, clean_vendor, is_payment_app,
     AuditLog, StopRun, client_folder, load_chart, load_client_info, load_env,
@@ -111,17 +112,17 @@ def ask_ai(new_vendors, chart, business_type, settings, log):
         user = (f"Business type: {business_type}\n\nChart of accounts:\n{chart_text}\n\n"
                 f"New vendors to categorize:\n" + "\n".join(lines))
 
-        log.write("Asked AI to categorize new vendors", f"{len(batch)} vendors sent to {settings['model']}")
+        model = ai_budget.check("Transaction Sorter")  # the switch and the monthly cap, before every request
+        log.write("Asked AI to categorize new vendors", f"{len(batch)} vendors sent to {model}")
         try:
             response = client.beta.messages.parse(
-                model=settings["model"],
+                model=model,
                 max_tokens=16000,
                 system=system,
                 messages=[{"role": "user", "content": user}],
                 output_config={"effort": settings.get("effort", "high")},
                 output_format=Decisions,
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
+                **ai_budget.request_options(model),
             )
         except anthropic.AuthenticationError:
             raise StopRun("The Anthropic API key was rejected. Run: python3 tools/set_api_key.py")
@@ -135,6 +136,8 @@ def ask_ai(new_vendors, chart, business_type, settings, log):
             raise StopRun(f"Anthropic returned an error (status {e.status_code}). Try again later.")
 
         usage["requests"] += 1
+        usage["cost"] = usage.get("cost", 0) + ai_budget.record("Transaction Sorter", model, response.usage)
+        usage["model"] = model
         usage["input_tokens"] += response.usage.input_tokens
         usage["output_tokens"] += response.usage.output_tokens
 
@@ -281,19 +284,30 @@ def run(slug):
         v["amounts"].append(t["cents"])
         v["count"] += 1
 
-    usage = {"input_tokens": 0, "output_tokens": 0, "requests": 0}
+    usage = {"input_tokens": 0, "output_tokens": 0, "requests": 0, "cost": 0.0}
     decisions = {}
+    ai_off = None
     if new_vendors:
-        load_env()
-        if not os.environ.get("ANTHROPIC_API_KEY"):
-            raise StopRun("No Anthropic API key found, and there are new vendors to categorize. Run: python3 tools/set_api_key.py")
-        decisions, usage = ask_ai(new_vendors, chart, info.get("business_type", "Small business"), settings, log)
+        try:
+            ai_budget.check("Transaction Sorter")
+            load_env()
+            if not os.environ.get("ANTHROPIC_API_KEY"):
+                raise StopRun("No Anthropic API key found, and there are new vendors to categorize. Run: python3 tools/set_api_key.py")
+            decisions, usage = ask_ai(new_vendors, chart, info.get("business_type", "Small business"), settings, log)
+        except ai_budget.AIOff as e:  # free path: new vendors go to a person instead of the AI
+            ai_off = str(e)
+            log.write("AI not used", f"{len(new_vendors)} new vendors go to review instead. {e}")
 
     from_ai = 0
     for t in all_txns:
         if t["category"]:
             continue
         d = decisions.get(t["vendor"])
+        if d is None and ai_off:
+            t.update(category=UNCATEGORIZED, confidence="low", source="AI off")
+            t["reasons"].append("New vendor, and AI is off. Pick the category and tick 'use for this vendor from now on' "
+                                "so it is sorted free next time.")
+            continue
         if d is None:
             t.update(category=UNCATEGORIZED, confidence="low", source="AI (no answer)")
             t["reasons"].append("AI did not return an answer for this vendor.")
@@ -443,12 +457,11 @@ def run(slug):
             review_time_basis = f"measured from {items} real review decisions"
     review_minutes = len(review_items) * per_item
     hours_saved = (manual_minutes - review_minutes - seconds / 60) / 60
-    cost = (usage["input_tokens"] * settings["price_per_million_input_tokens"]
-            + usage["output_tokens"] * settings["price_per_million_output_tokens"]) / 1_000_000
+    cost = usage.get("cost", 0.0)  # from the spending ledger (tools/ai_budget.py)
 
     summary = {
         "run_id": run_id, "client": slug, "run_at": dt.datetime.now().isoformat(timespec="seconds"),
-        "model": settings["model"], "seconds": round(seconds, 2),
+        "model": usage.get("model") or "none (AI off)", "ai_off": bool(ai_off), "seconds": round(seconds, 2),
         "transactions": len(all_txns), "statements": len(statements),
         "from_vendor_memory": from_memory, "from_ai": from_ai, "from_code_transfer_match": matched * 2,
         "new_vendors_sent_to_ai": len(new_vendors), "ai_requests": usage["requests"],

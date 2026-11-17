@@ -216,7 +216,7 @@
         ta.value = ''; ta.disabled = true; drawChat(key, empty); onDone && onDone('running');
         api(url, { message: text, reviewer: reviewer() }).then(function (r) {
           items.pop();
-          var who = key === 'master' ? 'Master Agent' : 'Lead Agent';
+          var who = (key === 'master' ? 'Master Agent' : 'Lead Agent') + (r.ai_off ? ' (AI off, answered by code)' : '');
           (r.handoffs || []).forEach(function (h) {
             items.push({ kind: 'agent', from: h.client + ' Lead', text: h.answer, warning: h.warning });
             (h.suggested || []).forEach(function (s) { items.push({ kind: 'change', text: s.text, id: s.change_id, slug: h.client_folder }); });
@@ -410,8 +410,8 @@
 
   function confirmRun(agent, onStarted) {
     var words = {
-      sort: ['Run the Sorter?', 'The Sorter ties out every statement, then categorizes every transaction. New vendors are sent to the AI, which costs a few cents.', 'Run sorter'],
-      report: ['Write the monthly report?', 'The Report Writer ties out the latest month, calculates every number, and asks the AI to write the sentences. It costs a few cents. The report is a draft for review.', 'Write report'],
+      sort: ['Run the Sorter?', 'The Sorter ties out every statement, then categorizes every transaction. ' + (aiOn() ? 'New vendors are sent to the AI, which costs a few cents (capped).' : 'AI is off, so this is free: new vendors go to review for you to categorize once.'), 'Run sorter'],
+      report: ['Write the monthly report?', 'The Report Writer ties out the latest month and calculates every number. ' + (aiOn() ? 'The AI writes the sentences, which costs a few cents (capped).' : 'AI is off, so code writes the sentences. Free.') + ' The report is a draft for review.', 'Write report'],
       import: ['Import bank downloads?', 'The Importer reads the bank downloads and ties every statement out to the PDF balances. If anything is off, it stops and imports nothing. No AI is used.', 'Import'],
     }[agent];
     modal(words[0], '<p>' + esc(words[1]) + '</p>', words[2], function () {
@@ -568,8 +568,31 @@
 
   // ---------- data loading ----------
   function loadOverview() {
-    return api('/api/overview').then(function (o) { state.overview = o; renderSidebar(); return o; });
+    return api('/api/overview').then(function (o) { state.overview = o; state.ai = o.ai; renderSidebar(); renderAi(); return o; });
   }
+  // ---------- AI switch and spending ----------
+  function aiOn() { return state.ai && state.ai.mode !== 'off'; }
+  function renderAi() {
+    var a = state.ai, b = document.getElementById('ai-pill'); if (!a || !b) return;
+    b.className = 'ai-pill ' + (a.mode === 'off' ? 'off' : 'on');
+    b.innerHTML = '<span class="dot"></span>AI: ' + (a.mode === 'off' ? 'off (free)' : a.mode) +
+      '<small>$' + a.spent_this_month_usd.toFixed(2) + ' of $' + a.monthly_cap_usd.toFixed(2) + ' this month</small>';
+  }
+  document.getElementById('ai-pill').onclick = function () {
+    var a = state.ai || { mode: 'off', monthly_cap_usd: 0, spent_this_month_usd: 0 };
+    modal('AI switch and spending',
+      '<p>AI spent this month: <b>$' + a.spent_this_month_usd.toFixed(2) + '</b> of a <b>$' + a.monthly_cap_usd.toFixed(2) + '</b> cap.</p>' +
+      '<p class="muted small">Off is free: everything runs on code, and new vendors go to review. Economy uses Claude Haiku 5.5 (about 40 times cheaper than Best). Best uses Claude Opus 5.5. AI stops for the month at the cap.</p>' +
+      '<div class="form-grid"><label for="ai-mode">Mode<select id="ai-mode">' + ['off', 'economy', 'best'].map(function (m) { return '<option' + (m === a.mode ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ai-cap">Monthly cap in dollars<input type="text" id="ai-cap" inputmode="decimal" value="' + a.monthly_cap_usd.toFixed(2) + '"></label></div>',
+      'Save', function (m) {
+        needName(function () {
+          api('/api/ai', { mode: m.querySelector('#ai-mode').value, cap: m.querySelector('#ai-cap').value, reviewer: reviewer() })
+            .then(function (s) { state.ai = s; renderAi(); toast(s.mode === 'off' ? 'AI is off. Everything is free.' : 'AI is on (' + s.mode + '), capped at $' + s.monthly_cap_usd.toFixed(2) + ' this month.'); })
+            .catch(function (e) { toast(e.message, true); });
+        });
+      });
+  };
   function refreshClient() {
     var slug = state.slug;
     return api('/api/clients/' + slug).then(function (c) {

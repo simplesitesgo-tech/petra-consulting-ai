@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import ai_budget  # noqa: E402
 import playbook  # noqa: E402
 import petra_common  # noqa: E402
 from petra_common import AuditLog, StopRun, load_chart, load_client_info, load_env, no_em_dashes  # noqa: E402
@@ -74,6 +75,55 @@ def new_client_folder(name, business_type):
     return folder
 
 
+# Which playbook section each question's answer fills when the draft is made by code (AI off).
+CODE_FIELDS = {
+    1: ("profile", "business_description"), 2: ("money_flow", "accounts"), 3: ("money_flow", "sales_channels"),
+    4: ("money_flow", "cash_income"), 5: ("money_flow", "payroll"), 6: ("money_flow", "loans"),
+    7: ("money_flow", "bill_payment"), 8: ("money_flow", "main_vendors"), 9: ("owner_habits", "personal_on_business"),
+    10: ("owner_habits", "business_on_personal"), 11: ("owner_habits", "owner_pay"),
+    12: ("owner_habits", "family_on_payroll"), 13: ("owner_habits", "shared_stores"),
+    16: ("money_flow", "regular_payments"), 17: ("profile", "seasons"), 18: ("reporting", "wants"),
+    19: ("reporting", "deadline"), 20: ("reporting", "tax_preparer"), 22: ("profile", "fiscal_year_end"),
+}
+
+
+def code_draft(answers):
+    """The free draft (AI off): each answer goes straight into its playbook section, written by code."""
+    out = []
+    for a in answers:
+        n, text = a["n"], a["answer"]
+        if a.get("follow_up_answer") and a["follow_up_answer"] != "(skipped)":
+            text = f"{text} {a['follow_up_answer']}"
+        if text.startswith("(skipped"):
+            out.append(({"type": "add_open_question", "text": f"Not known yet: {a['question']}"}, f"Question {n} was skipped."))
+            continue
+        if n in CODE_FIELDS:
+            sec, field = CODE_FIELDS[n]
+            out.append(({"type": "set_text", "section": sec, "field": field, "value": text}, f"Answer to question {n}."))
+            if n == 22 and re.search(r"\b(cash|accrual)\b", text, re.I):
+                basis = re.search(r"\b(cash|accrual)\b", text, re.I).group(1).lower()
+                out.append(({"type": "set_text", "section": "profile", "field": "accounting_basis", "value": f"{basis.capitalize()} basis"},
+                            f"Answer to question {n}."))
+        elif n == 15:
+            m = re.search(r"\$?\s*([\d,]+(?:\.\d+)?)\s*(k)?\b", text, re.I)
+            amount = None
+            if m:
+                amount = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
+            if amount and 1000 <= amount <= 50000:
+                out.append(({"type": "set_threshold", "field": "large_purchase_amount", "value": int(amount)},
+                            f"Answer to question 15: {text}"))
+            else:
+                out.append(({"type": "add_open_question", "text": f"Set the large purchase amount from this answer: {text}"},
+                            "Question 15 did not contain an amount between $1,000 and $50,000."))
+        elif n == 14:
+            out.append(({"type": "add_open_question", "text": f"Add vendor rules from this answer: {text}"},
+                        "Vendor rules need a person to add them when AI is off."))
+        elif n == 21:
+            out.append(({"type": "add_open_question", "text": f"Category changes requested: {text}"},
+                        "Category changes need a person to add them when AI is off."))
+    return out
+
+
 class Onboarding:
     def __init__(self, folder, person, ask, say, client=None, model=MODEL):
         info = load_client_info(folder)
@@ -121,20 +171,30 @@ class Onboarding:
             clear: bool
             follow_up: str
 
+        try:
+            model = ai_budget.check(AGENT)  # the switch and the monthly cap
+        except ai_budget.AIOff:
+            return None  # free: no AI follow-up questions
         r = self.client().beta.messages.parse(
-            model=self.model, max_tokens=2000, output_format=Check,
-            output_config={"effort": "low"}, betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            model=model, max_tokens=2000, output_format=Check,
+            output_config={"effort": "low"}, **ai_budget.request_options(model),
             system=("You help a bookkeeper onboard a small business client. Decide if the answer to the onboarding "
                     "question is clear and complete enough to write bookkeeping rules from. If not, write ONE short, "
                     "friendly follow-up question. If it is clear, set clear to true and follow_up to an empty string. "
                     "No em dashes."),
             messages=[{"role": "user", "content": f"Business type: {self.business_type}\nQuestion: {q['question']}\nAnswer: {answer}"}])
+        ai_budget.record(AGENT, model, r.usage, self.folder.name)
         if r.stop_reason == "refusal" or r.parsed_output is None:
             return None
         out = r.parsed_output
         return None if out.clear or not out.follow_up.strip() else no_em_dashes(out.follow_up.strip())
 
     def _draft(self):
+        try:
+            model = ai_budget.check(AGENT)  # the switch and the monthly cap
+        except ai_budget.AIOff:
+            self.log.write("Playbook drafted by code", "AI is off, so answers go straight into their playbook sections")
+            return code_draft(self.answers)
         from pydantic import BaseModel
 
         class Change(BaseModel):
@@ -175,9 +235,9 @@ class Onboarding:
         c = self.client()
         c = c.with_options(timeout=300.0) if hasattr(c, "with_options") else c  # a long draft is never cut off and restarted
         r = c.beta.messages.parse(
-            model=self.model, max_tokens=16000, output_format=Draft, output_config={"effort": "medium"},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default", system=system,
-            messages=[{"role": "user", "content": user}])
+            model=model, max_tokens=16000, output_format=Draft, output_config={"effort": "medium"},
+            system=system, messages=[{"role": "user", "content": user}], **ai_budget.request_options(model))
+        ai_budget.record(AGENT, model, r.usage, self.folder.name)
         if r.stop_reason == "refusal" or r.parsed_output is None:
             raise StopRun("The AI could not draft the playbook. The answers are saved; try again later.")
         out = []

@@ -48,6 +48,7 @@ Every decision should support this path. When choosing between two approaches, p
 8. **Fake data only.** Use fake data only until the owner says otherwise in writing. Never use real client data.
 9. **No browser clicking.** Agents never click around in websites, online banking, or QuickBooks through a browser. They only read and write files.
 10. **Client privacy.** Client data must always stay private and separate. An agent working on one client never reads, writes, or mentions another client's files. Vendor memory is never shared between clients.
+11. **AI spending.** During the beta, AI is OFF with a $0 monthly cap (`./petra ai`). Every AI call goes through the gate in `tools/ai_budget.py`, which refuses it when AI is off or the cap would be crossed, and every agent has a free, code-only path. Never turn AI on or raise the cap without the owner asking. Tests use AI stand-ins and never spend money.
 
 ## 5. Agent instruction files (SOPs)
 
@@ -140,6 +141,7 @@ petra-consulting-ai/
     review_core.py           The one set of review rules shared by the Review Desk and the dashboard
     playbook.py              Client playbooks: suggest, safety-floor check, human approval, apply
     client_status.py         Each client's monthly stage and blockers, calculated by code (Leads, Master, dashboard)
+    ai_budget.py             The AI switch (off, economy, best), the monthly cap, and the spending ledger (./petra ai)
     bank_formats.py          Reads Chase, Bank of America, and Wells Fargo download layouts (writes fake ones for tests)
     import_bank_files.py     Bank import: downloads + PDF balances become standard monthly files (./petra import CLIENT)
   tests/                     Tests that compare agent results to answer keys
@@ -154,6 +156,7 @@ petra-consulting-ai/
     test_master_agent.py     Master Agent tests: status only, hand-offs to Leads, report marks by people only
     test_dashboard_agents.py Dashboard tests for the Lead and Master chats, playbook approvals, run requests, report marks
     test_onboarding_dashboard.py  Dashboard onboarding: Add client, the interview, draft, approve all, fake statements
+    test_ai_budget.py        AI off sends nothing to the AI; every agent's free path; the switch, cap, and ledger
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

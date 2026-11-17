@@ -14,6 +14,7 @@ show_help() {
   echo "  ./petra report CLIENT   Write the monthly report (add a month like 2026-09 for a specific one)"
   echo "  ./petra lead CLIENT     Talk to the client's Lead Agent"
   echo "  ./petra onboard CLIENT  Onboarding interview with the Lead Agent (new client: add --type restaurant)"
+  echo "  ./petra ai              Show or change the AI switch and monthly cap (AI is off and free by default)"
   echo "  ./petra master          Talk to the Master Agent about the whole firm"
   echo "  ./petra mark CLIENT YYYY-MM approved   (or sent) A person marks a monthly report"
   echo "  ./petra review CLIENT   Approve or fix the Needs Review items, one at a time"
@@ -58,6 +59,9 @@ case "$1" in
     need_client "$2" onboard
     python3 agents/lead-agent/onboarding.py "${@:2}"
     ;;
+  ai)
+    python3 tools/ai_budget.py "${@:2}"
+    ;;
   master)
     python3 agents/master-agent/master_agent.py
     ;;
@@ -73,7 +77,7 @@ case "$1" in
     python3 dashboard/server.py
     ;;
   safety)
-    python3 tests/test_safety.py && python3 tests/test_review_desk.py && python3 tests/test_bank_import.py && python3 tests/test_report_writer.py && python3 tests/test_dashboard.py && python3 tests/test_playbook.py && python3 tests/test_lead_agent.py && python3 tests/test_master_agent.py && python3 tests/test_dashboard_agents.py && python3 tests/test_onboarding_dashboard.py
+    python3 tests/test_safety.py && python3 tests/test_review_desk.py && python3 tests/test_bank_import.py && python3 tests/test_report_writer.py && python3 tests/test_dashboard.py && python3 tests/test_playbook.py && python3 tests/test_lead_agent.py && python3 tests/test_master_agent.py && python3 tests/test_dashboard_agents.py && python3 tests/test_onboarding_dashboard.py && python3 tests/test_ai_budget.py
     ;;
   import)
     need_client "$2" import

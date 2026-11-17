@@ -9,6 +9,7 @@ HOW TO RUN (from the petra-consulting-ai folder in Terminal):
     python3 tests/test_dashboard_agents.py
 """
 
+import os
 import shutil
 import sys
 import tempfile
@@ -16,6 +17,8 @@ import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# These tests use AI stand-ins (never the real AI). The AI gate honors this only inside a temporary test folder.
+os.environ["PETRA_TEST_AI"] = "1"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "dashboard"))
 sys.path.insert(0, str(ROOT / "tests"))

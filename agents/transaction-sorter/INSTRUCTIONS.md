@@ -1,7 +1,7 @@
 # Transaction Sorter: Instructions (SOP)
 
 **Status:** Approved by the owner. Built in `sorter.py`. Fake data only.
-**Version:** 1.5 (1.1 large purchase checks; 1.2 payment app rule and honest confidence from memory; 1.3 respects human decisions from the Review Desk; 1.4 keeps "asked the client" items open; 1.5 follows the client's approved playbook)
+**Version:** 1.5 (1.1 large purchase checks; 1.2 payment app rule and honest confidence from memory; 1.3 respects human decisions from the Review Desk; 1.4 keeps "asked the client" items open; 1.5 follows the client's approved playbook; 1.6 respects the firm's AI switch and monthly cap)
 
 ## Job
 
@@ -99,6 +99,10 @@ For each vendor, Claude must return:
 - **Personal:** yes or no (does this look like a personal purchase, not a business one)
 
 Code then checks every answer. If Claude returns a category that is not in the chart, or skips a vendor, or the answer cannot be read, that transaction gets **Uncategorized** with **low** confidence and goes to Needs Review. Code never guesses a category on Claude's behalf.
+
+### Step 6b: When AI is off or the monthly cap is reached
+
+Before any AI request, the Sorter asks the firm's AI gate (`tools/ai_budget.py`). If AI is off or the request could go over the monthly cap, no AI is used: every new vendor gets **Uncategorized**, low confidence, and goes to Needs Review with the note "New vendor, and AI is off. Pick the category and tick 'use for this vendor from now on' so it is sorted free next time." Everything else (tie-outs, transfers, playbook rules, vendor memory, problem checks) works exactly the same. Every AI request that does happen is written to the spending ledger with its cost.
 
 ### Step 7: Problem checks (code only)
 

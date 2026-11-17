@@ -23,6 +23,7 @@ from typing import List
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "tools"))
 
+import ai_budget  # noqa: E402
 from petra_common import (  # noqa: E402
     AuditLog, StopRun, client_folder, load_chart, load_client_info, load_env, no_em_dashes, pretty,
     read_all_statements, to_cents,
@@ -235,20 +236,26 @@ def ask_ai(facts, settings, log):
     )
     user = json.dumps(facts, indent=2)
     client = anthropic.Anthropic()
-    usage = {"input_tokens": 0, "output_tokens": 0}
+    usage = {"input_tokens": 0, "output_tokens": 0, "cost": 0.0}
     messages = [{"role": "user", "content": user}]
+    try:
+        model = ai_budget.check("Report Writer")  # the switch and the monthly cap, before every request
+    except ai_budget.AIOff as e:
+        log.write("AI not used", f"{e} Code-written sentences will be used.")
+        return None, usage
     log.write("Asked AI to write the report sentences", f"{len(facts['items'])} items, {len(facts['questions'])} questions")
     try:
         response = client.beta.messages.parse(
-            model=settings["model"], max_tokens=16000, system=system, messages=messages,
+            model=model, max_tokens=16000, system=system, messages=messages,
             output_config={"effort": settings.get("effort", "high")}, output_format=ReportText,
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            **ai_budget.request_options(model),
         )
     except anthropic.APIError as e:
         log.write("AI unavailable", f"{type(e).__name__}. Code-written sentences will be used.")
         return None, usage
     usage["input_tokens"] += response.usage.input_tokens
     usage["output_tokens"] += response.usage.output_tokens
+    usage["cost"] += ai_budget.record("Report Writer", model, response.usage)
     if response.stop_reason == "refusal" or response.parsed_output is None:
         log.write("AI did not return usable text", f"stop reason {response.stop_reason}")
         return None, usage
@@ -267,7 +274,7 @@ def write_sentences(summary_values, flags, questions, business_type, period, set
         "items": [{"id": f["id"], "what": f["kind"], "placeholders": f["values"]} for f in flags],
         "questions": [{"id": q["id"], "placeholders": q["values"]} for q in questions],
     }
-    ai, usage, attempts = None, {"input_tokens": 0, "output_tokens": 0}, 0
+    ai, usage, attempts = None, {"input_tokens": 0, "output_tokens": 0, "cost": 0.0}, 0
     result = {"summary": None, "items": {}, "questions": {}}
     rejected = []
     if use_ai and os.environ.get("ANTHROPIC_API_KEY"):
@@ -426,8 +433,7 @@ def run(slug, period=None, use_ai=True):
         "summary_text": sentences["summary"],
         "hours_saved_estimate": summary.get("hours_saved_estimate"),
         "sentences_by_ai": used_ai, "sentences_total": total_sentences, "ai_attempts": attempts,
-        "ai_cost_usd": round((usage["input_tokens"] * settings["price_per_million_input_tokens"]
-                              + usage["output_tokens"] * settings["price_per_million_output_tokens"]) / 1e6, 4),
+        "ai_cost_usd": round(usage.get("cost", 0.0), 4),  # from the spending ledger (tools/ai_budget.py)
         "note_amounts": "All amounts are in cents in this file.",
     }
     results = folder / "results"

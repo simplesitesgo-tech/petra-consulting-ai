@@ -24,6 +24,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents" / "lead-agent"))
 
+import ai_budget  # noqa: E402
 import client_status  # noqa: E402
 import lead_agent  # noqa: E402
 import petra_common  # noqa: E402
@@ -164,17 +165,19 @@ class MasterSession:
 
     def _call(self):
         import anthropic
+        model = ai_budget.check(AGENT)  # the switch and the monthly cap, before every request
         try:
             r = self.client().beta.messages.create(
-                model=self.model, max_tokens=16000, tools=TOOLS, messages=self.messages,
+                model=model, max_tokens=16000, tools=TOOLS, messages=self.messages,
                 system=SYSTEM.format(today=dt.date.today().isoformat()), output_config={"effort": "medium"},
-                betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+                **ai_budget.request_options(model))
         except anthropic.APIConnectionError:
             raise StopRun("Could not reach Anthropic. Check the internet connection and try again.")
         except anthropic.APIStatusError as e:
             raise StopRun(f"Anthropic returned an error (status {e.status_code}). Try again later.")
         self.usage["input_tokens"] += r.usage.input_tokens
         self.usage["output_tokens"] += r.usage.output_tokens
+        ai_budget.record(AGENT, model, r.usage)
         return r
 
     def _turn(self):
@@ -204,7 +207,15 @@ class MasterSession:
         self.handoffs = []
         self.messages.append({"role": "user", "content": text})
         self._save("person", text)
-        answer = self._turn()
+        try:
+            answer = self._turn()
+        except ai_budget.AIOff as e:  # free path: the briefing written by code
+            self.messages.pop()
+            answer = f"{e}\n\nWhere every client stands (from code), most urgent first:\n" + "\n".join(
+                f"- {line.strip()}" for line in code_briefing().splitlines())
+            self._save("master", answer)
+            self.log.write("Answered without AI", "AI is off or the monthly cap is reached")
+            return {"answer": answer, "warning": None, "handoffs": [], "ai_off": True}
         warning = None
         bad = unverified_numbers(answer, self.corpus)
         if bad:

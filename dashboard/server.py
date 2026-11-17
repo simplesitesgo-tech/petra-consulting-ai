@@ -37,6 +37,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents" / "lead-agent"))
 sys.path.insert(0, str(ROOT / "agents" / "master-agent"))
 
+import ai_budget  # noqa: E402
 import client_status  # noqa: E402
 import lead_agent  # noqa: E402
 import onboarding  # noqa: E402
@@ -343,7 +344,7 @@ def overview():
     master_says = ("No clients yet." if not first else
                    f"Start with {first['name']}: {first['stage'].lower()}" + (f", {first['blockers'][0]}." if first["blockers"] else "."))
     return {
-        "clients": clients, "master_says": master_says,
+        "clients": clients, "master_says": master_says, "ai": ai_budget.status(),
         "stages": [{"name": c["name"], "slug": c["slug"], "stage": c["stage"], "stage_number": c["stage_number"],
                     "blockers": c["blockers"]} for c in ranked],
         "totals": {
@@ -562,6 +563,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, (STATIC / name).read_bytes(), ctype)
             if path == "/api/overview":
                 return self.send(200, overview())
+            if path == "/api/ai":
+                return self.send(200, ai_budget.status())
             m = re.fullmatch(r"/api/clients/([a-z0-9-]+)", path)
             if m:
                 return self.send(200, client_data(m.group(1), detail=True))
@@ -603,6 +606,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, master_chat(body, new=path.endswith("-new")))
             if path == "/api/clients-new":
                 return self.send(200, create_client(body))
+            if path == "/api/ai":
+                return self.send(200, ai_budget.set_settings(body.get("mode"), body.get("cap"), body.get("reviewer", "")))
             m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/(review|safe-approve|run|lead|lead-new|playbook-decision|report-mark|onboarding|fake-data)", path)
             if not m:
                 return self.error(404, "Not found.")

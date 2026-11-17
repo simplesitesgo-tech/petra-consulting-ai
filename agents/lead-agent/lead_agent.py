@@ -26,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import ai_budget  # noqa: E402
 import client_status  # noqa: E402
 import playbook  # noqa: E402
 import review_core  # noqa: E402
@@ -299,11 +300,12 @@ class LeadSession:
 
     def _call(self):
         import anthropic
+        model = ai_budget.check(AGENT)  # the switch and the monthly cap, before every request
         try:
             r = self.client().beta.messages.create(
-                model=self.model, max_tokens=16000, tools=TOOLS, messages=self.messages,
+                model=model, max_tokens=16000, tools=TOOLS, messages=self.messages,
                 system=SYSTEM.format(business_type=self.business_type, today=dt.date.today().isoformat()),
-                output_config={"effort": "medium"}, betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+                output_config={"effort": "medium"}, **ai_budget.request_options(model))
         except anthropic.APIConnectionError:
             raise StopRun("Could not reach Anthropic. Check the internet connection and try again.")
         except anthropic.AuthenticationError:
@@ -312,7 +314,21 @@ class LeadSession:
             raise StopRun(f"Anthropic returned an error (status {e.status_code}). Try again later.")
         self.usage["input_tokens"] += r.usage.input_tokens
         self.usage["output_tokens"] += r.usage.output_tokens
+        ai_budget.record(AGENT, model, r.usage, self.slug)
         return r
+
+    def code_answer(self, why):
+        """The free answer when AI is off: where this client stands, written by code."""
+        s = client_status.status(self.folder)
+        pb = playbook.load(self.folder)
+        waiting = len(playbook.changes(self.folder, "waiting"))
+        lines = [f"{why}", "", f"Here is where this client stands (from code): stage {s['stage']}."]
+        lines += [f"- {b}" for b in s["blockers"]] or ["- Nothing is blocking this client."]
+        lines.append(f"- Playbook version {pb['version']}" + (f", {waiting} suggested change(s) waiting for you." if waiting else "."))
+        if s["report_months"]:
+            lines.append(f"- Latest monthly report: {s['report_months'][-1]} ({s['report_marks'].get(s['report_months'][-1], 'draft')}).")
+        lines.append("Everything else on this page (review, playbook approvals, running agents, reports) works without AI.")
+        return "\n".join(lines)
 
     def _turn(self):
         """Runs the tool loop until the Lead answers. Returns the answer text."""
@@ -345,7 +361,14 @@ class LeadSession:
         self.run_requests = []
         self.messages.append({"role": "user", "content": text})
         self._save("person", text)
-        answer = self._turn()
+        try:
+            answer = self._turn()
+        except ai_budget.AIOff as e:  # free path
+            self.messages.pop()
+            answer = self.code_answer(str(e))
+            self._save("lead", answer)
+            self.log.write("Answered without AI", "AI is off or the monthly cap is reached")
+            return {"answer": answer, "warning": None, "suggested": [], "run_requests": [], "ai_off": True}
         bad = unverified_numbers(answer, self.corpus)
         warning = None
         if bad:

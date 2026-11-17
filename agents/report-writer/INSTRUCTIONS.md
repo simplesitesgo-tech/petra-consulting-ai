@@ -1,7 +1,7 @@
 # Report Writer: Instructions (SOP)
 
 **Status:** Approved by the owner. Built in `report_writer.py`. Fake data only.
-**Version:** 1.1 (questions marked "Ask the client" come first)
+**Version:** 1.2 (1.1 questions marked "Ask the client" come first; 1.2 respects the firm's AI switch and monthly cap)
 
 ## Job
 
@@ -122,6 +122,7 @@ Every report says at the top: **"Draft for review by a Petra accountant. Not sen
 | Sorter tie-out failed, or the report tie-out fails | Stop. Do not write a report. |
 | Items still waiting for review | Write the report, mark it clearly, and list those items as questions. |
 | No prior month to compare | Leave out the comparison and say so. |
+| AI is off, or the monthly AI cap is reached | Use code-written sentences, free. Log it. |
 | AI unavailable or its text keeps failing checks | Use code-written sentences. Still produce the report. Log it. |
 | A ratio cannot be calculated (for example, no sales that month) | Show "not available" and explain why. |
 
