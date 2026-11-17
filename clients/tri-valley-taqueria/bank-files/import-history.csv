@@ -1,0 +1,3 @@
+imported_at,account,file,sha256,bank_format,first_date,last_date,transactions
+2026-11-16T20:07:57,checking,Chase_checking_FAKE_20260701_20260930.csv,b4bf009f85019ae6eac169bc69408fe0b66aa5bb7607f8d82804780947a1b4cb,chase_checking,2026-07-01,2026-09-30,163
+2026-11-16T20:07:57,card,Chase_credit-card_FAKE_20260701_20260930.csv,888bcddca251d3bb2401064462477313ff85bd695d2e12c4c714786cc2fe994e,chase_card,2026-07-01,2026-09-28,77

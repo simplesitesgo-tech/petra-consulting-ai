@@ -17,10 +17,11 @@ You only need to do this once each time you open Terminal.
 
 | What you want | Type this |
 |---|---|
+| Import bank downloads (Chase, Bank of America, Wells Fargo) | `./petra import marias-tacos` |
 | Sort a client's transactions | `./petra sort marias-tacos` |
 | Approve or fix the Needs Review items | `./petra review marias-tacos` |
 | Check the sorter's accuracy (fake clients only) | `./petra test marias-tacos` |
-| Run the safety tests (free, no AI) | `./petra safety` |
+| Run all safety, Review Desk, and bank import tests (free, no AI) | `./petra safety` |
 | Make a new fake test client | `./petra new-client` |
 | See all client folders | `./petra clients` |
 | Save or replace your Anthropic API key | `./petra set-key` |
@@ -28,7 +29,26 @@ You only need to do this once each time you open Terminal.
 
 Replace `marias-tacos` with any client folder name.
 
-## 3. What the sorter tells you
+## 3. Importing bank downloads
+
+Banks let you download transactions as a CSV file. Petra reads Chase, Bank of America, and Wells Fargo layouts.
+
+1. Download the transactions for the statement dates from the bank's website.
+2. Put checking downloads in `clients/CLIENT/bank-files/downloads/checking/` and credit card downloads in `clients/CLIENT/bank-files/downloads/credit-card/`.
+3. Open `clients/CLIENT/bank-files/statement-balances.csv` and add one line per monthly PDF statement:
+
+```
+account,statement_start,statement_end,beginning_balance,ending_balance
+checking,2026-08-01,2026-08-31,24815.42,33402.43
+credit-card,2026-07-23,2026-08-22,3412.55,9964.31
+```
+
+For a credit card, the balance is the amount owed (the "New Balance" on the statement).
+
+4. Run `./petra import CLIENT`. It ties every statement out to the PDF balances to the cent. If anything is off it stops, explains why, and imports nothing. The original downloads are kept unchanged in `bank-files/originals/`.
+5. Then run `./petra sort CLIENT`.
+
+## 4. What the sorter tells you
 
 | Line | Meaning |
 |---|---|
@@ -39,7 +59,7 @@ Replace `marias-tacos` with any client folder name.
 | Needs review | Items a human must look at. Open the review list (below). |
 | Estimated hours saved | Time by hand minus time to clear the review list. It is an estimate, based on the numbers in `agents/transaction-sorter/settings.json`. |
 
-## 4. Using the Review Desk
+## 5. Using the Review Desk
 
 `./petra review marias-tacos` shows each Needs Review item, one at a time. Type a letter and press Enter:
 
@@ -52,7 +72,7 @@ Replace `marias-tacos` with any client folder name.
 
 After each decision it asks if this category should be used for this vendor from now on. Only say Y if the vendor is ALWAYS that category (say N for Amazon, Costco, and other stores that sell everything). Then run `./petra sort` again to apply your decisions.
 
-## 5. What the test tells you
+## 6. What the test tells you
 
 | Line | Meaning |
 |---|---|
@@ -62,7 +82,7 @@ After each decision it asks if this category should be used for this vendor from
 | Planted problems caught | Duplicates, personal purchases, the odd vendor, the refund. Goal: all of them. |
 | Compared with the previous run | Shows how much faster and cheaper the run got as vendor memory grew. |
 
-## 6. Where to find things
+## 7. Where to find things
 
 Everything for a client is in `clients/CLIENT-NAME/`:
 
@@ -76,7 +96,7 @@ Everything for a client is in `clients/CLIENT-NAME/`:
 | Audit trail of every action | `logs/activity-log.csv` |
 | Vendors the sorter remembers | `vendor-memory.json` |
 
-## 7. If you see STOPPED
+## 8. If you see STOPPED
 
 The sorter stopped on purpose to protect the books. Nothing was marked final. Read the message on screen. Common ones:
 

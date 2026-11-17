@@ -288,6 +288,31 @@ def write_statement(path, client_name, account_label, mask, period_start, period
             f.write("\n\n")
 
 
+def write_bank_downloads(folder, bank, statements, seed):
+    """FAKE bank downloads (one file per account, all months) plus statement-balances.csv."""
+    from bank_formats import write_download
+    names = {"chase": "Chase", "bofa": "BankOfAmerica", "wellsfargo": "WellsFargo"}
+    rows = []
+    for acct, sub in (("checking", "checking"), ("card", "credit-card")):
+        stmts = [s for s in statements if s["account"] == acct]
+        txns = [t for s in stmts for t in s["txns"]]
+        first = dt.date.fromisoformat(stmts[0]["period"] + "-01")
+        y, m = (int(x) for x in stmts[-1]["period"].split("-"))
+        last = dt.date(y, m, last_day(y, m))
+        text = write_download(bank, acct, txns, stmts[0]["start"], stmts[-1]["end"], first, last, seed)
+        d = folder / "bank-files" / "downloads" / sub
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{names[bank]}_{sub}_FAKE_{first:%Y%m%d}_{last:%Y%m%d}.csv").write_text(text)
+        for s in stmts:
+            y, m = (int(x) for x in s["period"].split("-"))
+            rows.append([sub, f"{s['period']}-01", f"{s['period']}-{last_day(y, m):02d}", money(s["start"]), money(s["end"])])
+    with open(folder / "bank-files" / "statement-balances.csv", "w", newline="") as f:
+        f.write("# FAKE TEST DATA. In real use, copy these from each monthly PDF statement. Card balance = amount owed.\n")
+        w = csv.writer(f)
+        w.writerow(["account", "statement_start", "statement_end", "beginning_balance", "ending_balance"])
+        w.writerows(rows)
+
+
 # ----------------------------------------------------------------- main
 
 def ask(prompt, default):
@@ -306,6 +331,9 @@ def main():
     p.add_argument("--start", default="2026-08", help="First month, as YYYY-MM")
     p.add_argument("--seed", type=int, default=42, help="Same seed = same fake data every time")
     p.add_argument("--force", action="store_true", help="Replace this fake client's existing statements")
+    p.add_argument("--bank", choices=["chase", "bofa", "wellsfargo"],
+                   help="Instead of Petra's standard files, write FAKE bank downloads in this bank's real layout, "
+                        "plus statement-balances.csv, ready for ./petra import")
     p.add_argument("--messy", action="store_true", help="Write statements the messy way some banks do ($, commas, MM/DD/YYYY, blank lines)")
     args = p.parse_args()
 
@@ -418,7 +446,9 @@ def main():
         for old in list((folder / "bank-files").glob("*.csv")) + list((folder / "answer-key").glob("*.csv")):
             old.unlink()
 
-    for s in statements:
+    if args.bank:
+        write_bank_downloads(folder, args.bank, statements, args.seed)
+    for s in ([] if args.bank else statements):
         y, m = (int(x) for x in s["period"].split("-"))
         start, end = f"{s['period']}-01", f"{s['period']}-{last_day(y, m):02d}"
         if s["account"] == "checking":

@@ -102,7 +102,10 @@ petra-consulting-ai/
       client-info.json       Basic facts about the client (name, business type, location)
       chart-of-accounts.csv  The client's categories
       vendor-memory.json     Vendors this client has seen and their categories
-      bank-files/            Bank and credit card statements (CSV)
+      bank-files/            Standard monthly statements (checking_YYYY-MM.csv, credit-card_YYYY-MM.csv)
+        downloads/           Inbox for bank downloads (checking/, credit-card/)
+        statement-balances.csv  Beginning and ending balance from each PDF statement
+        originals/           Original downloads, kept unchanged after import
       results/               Agent output spreadsheets
       review/                Needs Review list, human decisions (decisions.csv), measured review time
       logs/                  Timestamped audit trail of every agent action
@@ -114,9 +117,13 @@ petra-consulting-ai/
     charts-of-accounts/      Master charts of accounts by business type (restaurant.csv, contractor.csv)
     set_api_key.py           Saves the Anthropic API key safely into .env
     review_desk.py           Review Desk: a human approves or fixes Needs Review items (./petra review CLIENT)
+    bank_formats.py          Reads Chase, Bank of America, and Wells Fargo download layouts (writes fake ones for tests)
+    import_bank_files.py     Bank import: downloads + PDF balances become standard monthly files (./petra import CLIENT)
   tests/                     Tests that compare agent results to answer keys
     test_sorter.py           Transaction Sorter accuracy test (the only code that reads answer keys)
     test_safety.py           Safety tests: stops on bad tie-outs, real-client lock, privacy (no AI, uses temp copies)
+    test_review_desk.py      Review Desk tests
+    test_bank_import.py      Bank import tests, including broken files
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

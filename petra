@@ -8,6 +8,7 @@ show_help() {
   echo ""
   echo "Petra Consulting AI commands"
   echo ""
+  echo "  ./petra import CLIENT   Import bank downloads (Chase, Bank of America, Wells Fargo)"
   echo "  ./petra sort CLIENT     Run the Transaction Sorter on a client"
   echo "  ./petra review CLIENT   Approve or fix the Needs Review items, one at a time"
   echo "  ./petra test CLIENT     Grade the latest sorter run against the answer key (fake clients only)"
@@ -44,7 +45,11 @@ case "$1" in
     python3 tools/review_desk.py "${@:2}"
     ;;
   safety)
-    python3 tests/test_safety.py && python3 tests/test_review_desk.py
+    python3 tests/test_safety.py && python3 tests/test_review_desk.py && python3 tests/test_bank_import.py
+    ;;
+  import)
+    need_client "$2" import
+    python3 tools/import_bank_files.py "${@:2}"
     ;;
   new-client)
     shift

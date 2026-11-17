@@ -146,7 +146,8 @@ def read_statement(path):
 
 
 def read_all_statements(folder):
-    files = sorted((folder / "bank-files").glob("*.csv"))
+    bank = folder / "bank-files"
+    files = sorted(list(bank.glob("checking_*.csv")) + list(bank.glob("credit-card_*.csv")))
     if not files:
         raise StopRun("No statement files found in bank-files/.")
     statements = [read_statement(p) for p in files]
