@@ -36,9 +36,11 @@ STATIC = Path(__file__).resolve().parent / "static"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents" / "lead-agent"))
 sys.path.insert(0, str(ROOT / "agents" / "master-agent"))
+sys.path.insert(0, str(ROOT / "agents" / "exporter"))
 
 import ai_budget  # noqa: E402
 import client_status  # noqa: E402
+import exporter  # noqa: E402
 import lead_agent  # noqa: E402
 import onboarding  # noqa: E402
 import master_agent  # noqa: E402
@@ -51,11 +53,13 @@ AGENT_COMMANDS = {
     "import": ["tools/import_bank_files.py"],
     "sort": ["agents/transaction-sorter/sorter.py"],
     "report": ["agents/report-writer/report_writer.py"],
+    "export": ["agents/exporter/exporter.py"],
 }
-AGENT_LOG_NAMES = {"import": "Bank Import", "sort": "Transaction Sorter", "report": "Report Writer"}
+AGENT_LOG_NAMES = {"import": "Bank Import", "sort": "Transaction Sorter", "report": "Report Writer", "export": "Exporter"}
 STATIC_FILES = {"/": ("index.html", "text/html; charset=utf-8"), "/app.css": ("app.css", "text/css; charset=utf-8"),
                 "/app.js": ("app.js", "application/javascript; charset=utf-8")}
 REPORT_NAME = re.compile(r"monthly-report_\d{4}-\d{2}_\d{8}-\d{6}\.html")
+EXPORT_NAME = re.compile(r"(petra-books_\d{4}-\d{2}_\d{8}-\d{6}\.xlsx|quickbooks-import_\d{4}-\d{2}_\d{8}-\d{6}\.csv)")
 RUNS = {}
 RUNS_LOCK = threading.Lock()
 SESSIONS = {}  # ongoing Lead and Master conversations, kept in memory while the dashboard runs
@@ -72,7 +76,8 @@ FRIENDLY = {
     "Results saved": "Saving results", "Run finished": "Finished",
     "Report started": "Starting the report", "Report tie-out passed": "Tying out the month",
     "Numbers calculated": "Calculating every number", "Asked AI to write the report sentences": "Asking AI to write the sentences",
-    "Sentences ready": "Checking every sentence", "Report saved": "Saving the report", "Report finished": "Finished",
+    "Sentences ready": "Checking every sentence",
+    "Export started": "Starting the export", "Export tie-out passed": "Tying out the month", "Export finished": "Finished", "Report saved": "Saving the report", "Report finished": "Finished",
     "Import started": "Starting the import", "Read download": "Reading bank downloads",
     "Import tie-out passed": "Tying out to the PDF balances", "Wrote statement file": "Writing statement files",
     "Kept original": "Keeping the originals", "Import finished": "Finished",
@@ -172,7 +177,7 @@ def step_text(slug, run):
         return "Starting up"
     r = recent[-1]
     text = FRIENDLY.get(r["action"], r["action"])
-    if r["action"] in ("Tie-out passed", "Import tie-out passed", "Report tie-out passed"):
+    if r["action"] in ("Tie-out passed", "Import tie-out passed", "Report tie-out passed", "Export tie-out passed"):
         text += " " + r["details"].split(":")[0]
     if r["action"] == "Asked AI to categorize new vendors":
         n = r["details"].split(" ")[0]
@@ -226,6 +231,7 @@ def client_data(slug, detail=False):
         } for r in open_rows]
         out["blocked"] = [r["why_it_needs_review"] for r in review_rows if not r.get("transaction_id")]
         out["reports"] = reports(folder)
+        out["exports"] = exporter.export_state(folder)
         out["log"] = log_rows(log)
         out["playbook"] = {"version": pb["version"], "approved_by": pb.get("approved_by"), "approved_at": pb.get("approved_at"),
                            "vendor_rules": [{"vendor": v, **r} for v, r in sorted(pb["vendor_rules"].items())],
@@ -292,6 +298,26 @@ def agent_cards(folder, c, log, summary, open_rows, asked):
     else:
         card("report", "Report Writer", "Writes the monthly report", "idle", "No report yet.", "report" if summary else None,
              "Write report" if summary else None)
+    exp = exporter.export_state(folder)
+    exl = last_run_of(log, "Exporter")
+    role = "Excel workbook and QuickBooks file"
+    if exl and exl["stopped"]:
+        card("export", "Exporter", role, "problem", "I stopped: " + exl["stopped"], "export", "Make files")
+    elif exp and exp[0].get("workbook"):
+        e = exp[0]
+        month = dt.date.fromisoformat(e["month"] + "-01").strftime("%B %Y")
+        if e.get("imported"):
+            card("export", "Exporter", role, "complete", f"{month} was imported into QuickBooks by {e['imported']['by']}.",
+                 "export", "Make files")
+        elif e.get("import_file"):
+            card("export", "Exporter", role, "review", f"The {month} QuickBooks file is ready for a person to import.",
+                 "export", "Make files")
+        else:
+            card("export", "Exporter", role, "idle", f"I made the {month} workbook. No QuickBooks file yet: "
+                 + (e["blockers"][0] if e.get("blockers") else ""), "export", "Make files")
+    else:
+        card("export", "Exporter", role, "idle", "No Excel or QuickBooks files yet.", "export" if summary else None,
+             "Make files" if summary else None)
     for key, name, role in (("sales", "Sales Matcher", "Matches deposits to sales reports"),
                             ("reconcile", "Reconciliation", "Reconciles every account"),
                             ("flagger", "Problem Flagger", "Finds problems across months")):
@@ -576,6 +602,23 @@ class Handler(BaseHTTPRequestHandler):
                 since = int(parse_qs(url.query).get("since", ["-1"])[0])
                 return self.send(200, {"log": log_rows(read_log(client_folder(m.group(1))), since),
                                        "running": running_state(m.group(1))})
+            m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/exports/([^/]+)", path)
+            if m:
+                folder = client_folder(m.group(1))
+                f = folder / "exports" / m.group(2)
+                if not EXPORT_NAME.fullmatch(m.group(2)) or not f.exists():
+                    return self.error(404, "File not found.")
+                ctype = "text/csv; charset=utf-8" if f.suffix == ".csv" else \
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                data = f.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Content-Disposition", f'attachment; filename="{f.name}"')
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.end_headers()
+                return self.wfile.write(data)
             m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/reports/([^/]+)", path)
             if m:
                 folder = client_folder(m.group(1))
@@ -608,7 +651,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, create_client(body))
             if path == "/api/ai":
                 return self.send(200, ai_budget.set_settings(body.get("mode"), body.get("cap"), body.get("reviewer", "")))
-            m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/(review|safe-approve|run|lead|lead-new|playbook-decision|report-mark|onboarding|fake-data)", path)
+            m = re.fullmatch(r"/api/clients/([a-z0-9-]+)/(review|safe-approve|run|lead|lead-new|playbook-decision|report-mark|export-mark|onboarding|fake-data)", path)
             if not m:
                 return self.error(404, "Not found.")
             slug, what = m.group(1), m.group(2)
@@ -642,6 +685,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, onboarding_step(folder, body))
             if what == "fake-data":
                 return self.send(200, make_fake_data(folder, body))
+            if what == "export-mark":
+                return self.send(200, exporter.mark_imported(folder, body.get("month", ""), body.get("reviewer", "")))
             if what == "report-mark":
                 client_status.mark_report(folder, body.get("month", ""), body.get("status", ""), body.get("reviewer", ""))
                 return self.send(200, {"marked": body.get("status"), "month": body.get("month")})

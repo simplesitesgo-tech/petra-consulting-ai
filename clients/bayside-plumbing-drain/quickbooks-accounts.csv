@@ -1,0 +1,20 @@
+petra_name,quickbooks_account,notes
+Checking account,Business Checking,FAKE test name
+Credit card account,Business Credit Card,FAKE test name
+Service Revenue,Service Revenue,FAKE test name
+Materials and Parts,Cost of Goods Sold:Materials and Parts,FAKE test name
+Subcontractors,Cost of Goods Sold:Subcontractors,FAKE test name
+Payroll,Payroll Expenses:Wages,FAKE test name
+Payroll Taxes,Payroll Expenses:Taxes,FAKE test name
+Vehicle and Fuel,Car & Truck,FAKE test name
+Tools and Equipment,Tools and Equipment,FAKE test name
+Insurance,Insurance,FAKE test name
+Rent,Rent & Lease,FAKE test name
+Utilities,Utilities,FAKE test name
+Phone and Software,Phone and Software,FAKE test name
+Licenses and Permits,Licenses and Permits,FAKE test name
+Advertising,Advertising,FAKE test name
+Repairs,Repairs & Maintenance,FAKE test name
+Office Supplies,Office Supplies,FAKE test name
+Bank and Card Fees,Bank Charges & Fees,FAKE test name
+Owner Personal (Not Business),Owner's Draw,FAKE test name

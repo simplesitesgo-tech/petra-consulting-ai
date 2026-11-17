@@ -92,8 +92,8 @@ def main():
         _, rows = review_core.read_csv(tmp / "marias-tacos" / "review" / "needs-review.csv")
         check("Client page shows every open review item", s == 200 and len(c["review"]) == len([r for r in rows if review_core.is_open(r)]))
         names = [a["name"] for a in c["agents"]]
-        check("Agents shown: the four working agents plus three coming soon",
-              names == ["Importer", "Sorter", "Reviewer", "Report Writer", "Sales Matcher", "Reconciliation", "Problem Flagger"])
+        check("Agents shown: the five working agents plus three coming soon",
+              names == ["Importer", "Sorter", "Reviewer", "Report Writer", "Exporter", "Sales Matcher", "Reconciliation", "Problem Flagger"])
 
         # ---- review actions
         item = next(r for r in c["review"] if r["suggested"] not in ("Uncategorized",) and not r["safe"])

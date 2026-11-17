@@ -1,7 +1,7 @@
 # Master Agent: Instructions (SOP)
 
 **Status:** Approved by the owner. Fake data only.
-**Version:** 1.0
+**Version:** 1.1 (1.1 the agenda includes months waiting to be imported into QuickBooks by a person)
 
 ## Job
 

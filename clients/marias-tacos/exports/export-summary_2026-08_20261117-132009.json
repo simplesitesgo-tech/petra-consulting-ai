@@ -1,0 +1,16 @@
+{
+  "client": "marias-tacos",
+  "month": "2026-08",
+  "workbook": "petra-books_2026-08_20261117-132009.xlsx",
+  "import_file": null,
+  "entries": 0,
+  "total_debits": "0.00",
+  "blockers": [
+    "7 items in August 2026 still waiting for review or the client."
+  ],
+  "warning": "",
+  "open_items": 7,
+  "seconds": 0.41,
+  "batch": "2026-08_20261117-132009",
+  "made_at": "2026-11-17T13:20:09"
+}

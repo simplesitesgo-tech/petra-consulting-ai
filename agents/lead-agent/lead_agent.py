@@ -37,8 +37,8 @@ from petra_common import (  # noqa: E402
 AGENT = "Lead Agent"
 MODEL = "claude-opus-5-5"
 AGENT_SCRIPTS = {"import": "tools/import_bank_files.py", "sort": "agents/transaction-sorter/sorter.py",
-                 "report": "agents/report-writer/report_writer.py"}
-AGENT_WORDS = {"import": "Importer", "sort": "Sorter", "report": "Report Writer"}
+                 "report": "agents/report-writer/report_writer.py", "export": "agents/exporter/exporter.py"}
+AGENT_WORDS = {"import": "Importer", "sort": "Sorter", "report": "Report Writer", "export": "Exporter"}
 UNVERIFIED_WARNING = "This answer contains a number Petra could not verify. Check it before relying on it."
 
 TOOLS = [
@@ -69,8 +69,8 @@ TOOLS = [
     {"name": "ask_client", "description": "Add a question for the client to one transaction on the Needs Review list (marks it 'waiting on client').",
      "input_schema": {"type": "object", "properties": {"transaction_id": {"type": "string"}, "question": {"type": "string"}},
                       "required": ["transaction_id", "question"]}},
-    {"name": "run_agent", "description": "Run the Importer, Sorter, or Report Writer for this client. The person is asked to confirm first. The Sorter and Report Writer cost a few cents of AI.",
-     "input_schema": {"type": "object", "properties": {"agent": {"type": "string", "enum": ["import", "sort", "report"]}},
+    {"name": "run_agent", "description": "Run the Importer, Sorter, Report Writer, or Exporter (Excel workbook and QuickBooks import file) for this client. The person is asked to confirm first. The Sorter and Report Writer may cost a few cents of AI; the Importer and Exporter are free. No agent ever touches QuickBooks: a person imports the Exporter's file.",
+     "input_schema": {"type": "object", "properties": {"agent": {"type": "string", "enum": ["import", "sort", "report", "export"]}},
                       "required": ["agent"]}},
 ]
 
@@ -258,7 +258,7 @@ class LeadSession:
         agent = a.get("agent")
         if agent not in AGENT_SCRIPTS:
             return {"refused": "Unknown agent."}
-        cost = "" if agent == "import" else " It costs a few cents of AI."
+        cost = "" if agent in ("import", "export") else " It may cost a few cents of AI."
         if self.defer_runs:
             self.run_requests.append(agent)
             self.log.write("Agent run requested", f"{AGENT_WORDS[agent]} (waiting for {self.person} to confirm with a button)")

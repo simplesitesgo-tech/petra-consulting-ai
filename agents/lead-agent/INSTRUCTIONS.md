@@ -1,7 +1,7 @@
 # Lead Agent: Instructions (SOP)
 
 **Status:** Approved by the owner. Fake data only.
-**Version:** 1.0
+**Version:** 1.1 (1.1 can run the Exporter, and status includes whether the month was imported into QuickBooks)
 
 ## Job
 
@@ -33,7 +33,7 @@ It never sees another client's files, the answer key, or anything in `.env`. It 
 | Look up transactions | Code searches by vendor, date, amount, or category and returns matches |
 | Suggest a playbook change | Writes a suggested change with a reason. Code checks it against the safety floor (see PLAYBOOK-FORMAT.md). A human approves or rejects it. |
 | Add a question for the client | Adds an "Ask the client" item to the Needs Review list, the same as the Review Desk |
-| Run an agent | Starts the Importer, Sorter, or Report Writer for its client, **after the person confirms** (each AI run costs a few cents). The agent runs with all its own rules. |
+| Run an agent | Starts the Importer, Sorter, Report Writer, or Exporter for its client, **after the person confirms** (an AI run may cost a few cents; the Importer and Exporter are free). The agent runs with all its own rules. The Lead never imports anything into QuickBooks; a person does. |
 
 ## What it can never do
 

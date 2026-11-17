@@ -1,0 +1,16 @@
+petra_name,quickbooks_account,notes
+Checking account,Business Checking,FAKE test name
+Credit card account,Business Credit Card,FAKE test name
+Sales,Sales,FAKE test name
+Delivery App Sales,Delivery App Sales,FAKE test name
+Food Costs,Cost of Goods Sold:Food Costs,FAKE test name
+Rent,Rent & Lease,FAKE test name
+Utilities,Utilities,FAKE test name
+Payroll,Payroll Expenses:Wages,FAKE test name
+Payroll Taxes,Payroll Expenses:Taxes,FAKE test name
+Equipment,Equipment,FAKE test name
+Insurance,Insurance,FAKE test name
+Bank and Card Fees,Bank Charges & Fees,FAKE test name
+Repairs,Repairs & Maintenance,FAKE test name
+Supplies,Supplies & Materials,FAKE test name
+Owner Personal (Not Business),Owner's Draw,FAKE test name

@@ -31,6 +31,8 @@ You only need to do this once each time you open Terminal.
 | Approve or fix the Needs Review items | `./petra review marias-tacos` |
 | Write the monthly report (latest month) | `./petra report marias-tacos` |
 | Write the report for a specific month | `./petra report marias-tacos 2026-09` |
+| Make the Excel workbook and QuickBooks import file (latest month) | `./petra export marias-tacos` (or a month: `./petra export marias-tacos 2026-09`) |
+| Mark a month imported into QuickBooks (a person, after importing it) | `./petra imported marias-tacos 2026-10` |
 | Check the sorter's accuracy (fake clients only) | `./petra test marias-tacos` |
 | Run every test: safety, Review Desk, bank import, Report Writer, dashboard (free, no AI) | `./petra safety` |
 | Make a new fake test client | `./petra new-client` |
@@ -100,6 +102,9 @@ Everything for a client is in `clients/CLIENT-NAME/`:
 | What | Where |
 |---|---|
 | Results spreadsheet (open in Excel or Numbers) | `results/transaction-sorter_DATE-TIME.xlsx` |
+| Excel workbook for review | `exports/petra-books_MONTH_DATE-TIME.xlsx` |
+| QuickBooks import file | `exports/quickbooks-import_MONTH_DATE-TIME.csv` |
+| QuickBooks account matching list (fill in once per client) | `quickbooks-accounts.csv` |
 | Monthly report (double-click to open in a web browser; print to PDF from there) | `results/monthly-report_MONTH_DATE-TIME.html` |
 | Accuracy report | `results/accuracy-report_DATE-TIME.md` |
 | Needs Review list | `review/needs-review.csv` |
@@ -107,6 +112,18 @@ Everything for a client is in `clients/CLIENT-NAME/`:
 | Review time (measured) | `review/review-sessions.csv` |
 | Audit trail of every action | `logs/activity-log.csv` |
 | Vendors the sorter remembers | `vendor-memory.json` |
+
+## 7b. Getting the books into QuickBooks (a person does this)
+
+1. In the dashboard, open the client and press **Make files** on the Exporter (or type `./petra export marias-tacos`).
+2. Download the **Excel workbook** and look it over. The top line says READY TO IMPORT or why not (usually items still waiting for review).
+3. The first time for a client, fill in `quickbooks-accounts.csv`: next to each Petra category, type that account's exact name in the client's QuickBooks. Sub-accounts are written `Parent:Sub`.
+4. In QuickBooks Online: turn off account numbers (Settings, Account and settings, Advanced, Chart of accounts). Leave "Warn if duplicate journal number is used" ON.
+5. Settings, Import data, **Journal entries**. Upload the **QuickBooks file**, match the columns (Journal No, Journal Date, Account Name, Debits, Credits, Description), and import.
+6. Compare QuickBooks' profit and loss for the month with the workbook's **Category totals** tab.
+7. Back in the dashboard, press **Mark imported into QuickBooks**. Petra then warns anyone who tries to import that month again.
+
+Careful: if the client's bank feed already downloads these transactions into QuickBooks, importing them again counts them twice. Ask Dad how he handles that first (it is in PILOT-PREP.md).
 
 ## 8. If you see STOPPED
 

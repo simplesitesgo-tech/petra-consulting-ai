@@ -38,6 +38,14 @@ Last updated: 2026-11-16
   - Answer:
 - [ ] How should Petra's results get into QuickBooks? (Petra never clicks in QuickBooks. Options to explore: a file QuickBooks can import, or bank rules.)
   - Answer:
+- [ ] Dad does the manual work in Excel and then imports it into QuickBooks. Can he share a BLANK copy of that Excel workbook (column headings only, no client data)? Petra's agents will fill in that exact layout.
+  - Answer:
+- [ ] Which QuickBooks import does he use for those Excel files: bank transactions, journal entries, or something else? Does he use QuickBooks' own import screen or an add-on (like SaasAnt or Transaction Pro)?
+  - Answer:
+- [ ] Are these clients' bank and card accounts connected to QuickBooks (bank feeds that download transactions automatically)? If yes, importing the same transactions as journal entries would count them TWICE. How does Dad handle that today: does he import from Excel instead of using the bank feed, exclude the downloaded ones, or use bank rules?
+  - Answer:
+- [ ] Which steps does he do in Excel by hand today (categorizing, reconciling, adjusting entries, payroll entries)? These are the hours Petra should save first.
+  - Answer:
 - [ ] Each client's real chart of accounts. Can Dad export it from QuickBooks? Petra's test charts are simplified.
   - Answer:
 - [ ] Who reviews the work today, and how long does a typical month of bookkeeping take for one of these clients?

@@ -193,9 +193,13 @@
     if (t.length > 1400) t = t.slice(0, 1400).replace(/[^.!?]*$/, '') + ' The rest is on the screen.';
     stopSpeaking();
     var u = new SpeechSynthesisUtterance(t);
-    u.lang = 'en-US'; u.rate = 1.03;
+    // A calm British male voice: Daniel (built into the Mac) first, then Chrome's UK male, then any UK voice
+    u.lang = 'en-GB'; u.rate = 0.94; u.pitch = 0.92;
     var voices = window.speechSynthesis.getVoices();
-    var pick = voices.find(function (v) { return /Samantha|Ava|Allison|Google US English/i.test(v.name); }) || voices.find(function (v) { return v.lang === 'en-US'; });
+    var prefer = [/^Daniel \((Premium|Enhanced)/i, /^Daniel\b/i, /Google UK English Male/i, /^(Arthur|Oliver|Reed)\b/i];
+    var pick = null;
+    prefer.some(function (re) { pick = voices.find(function (v) { return re.test(v.name); }); return !!pick; });
+    pick = pick || voices.find(function (v) { return /en[-_]GB/i.test(v.lang); });
     if (pick) u.voice = pick;
     var stop = document.getElementById('stop-speaking');
     u.onend = u.onerror = function () { stop.hidden = true; };
@@ -312,7 +316,7 @@
       });
     };
   }
-  function runLabel(a) { return { sort: 'Sorter', report: 'Report Writer', import: 'Importer' }[a] || a; }
+  function runLabel(a) { return { sort: 'Sorter', report: 'Report Writer', import: 'Importer', export: 'Exporter' }[a] || a; }
 
   // ---------- sidebar ----------
   function renderSidebar() {
@@ -419,12 +423,13 @@
         '<div class="card navy" id="agents"></div></section>' +
       '<section id="review-section"></section>' +
       '<section><div class="section-label">Client playbook</div><div class="card teal" id="playbook"></div></section>' +
+      '<section><div class="section-label">Excel and QuickBooks</div><div class="card navy" id="exports"></div></section>' +
       '<section class="grid-2">' +
         '<div><div class="section-label">Monthly reports</div><div class="card gold" id="reports"></div></div>' +
         '<div><div class="section-label">Activity log</div><div class="card teal"><ul class="log" id="log"></ul></div></div>' +
       '</section></div>';
     enter();
-    renderAgents(); renderReview(); renderReports(); renderLog(c.log, false); renderLeadSide(); renderPlaybook();
+    renderAgents(); renderReview(); renderReports(); renderExports(); renderLog(c.log, false); renderLeadSide(); renderPlaybook();
     wireChat('lead-' + c.slug, '/api/clients/' + c.slug + '/lead', '/api/clients/' + c.slug + '/lead-new',
       'Try: "What needs my attention first?" or "How much did we spend at Costco?"',
       function (phase) { renderLeadSide(phase === 'running' || phase === 'listening' ? phase : false); if (phase === 'done') refreshClient(); });
@@ -494,6 +499,7 @@
     var words = {
       sort: ['Run the Sorter?', 'The Sorter ties out every statement, then categorizes every transaction. ' + (aiOn() ? 'New vendors are sent to the AI, which costs a few cents (capped).' : 'AI is off, so this is free: new vendors go to review for you to categorize once.'), 'Run sorter'],
       report: ['Write the monthly report?', 'The Report Writer ties out the latest month and calculates every number. ' + (aiOn() ? 'The AI writes the sentences, which costs a few cents (capped).' : 'AI is off, so code writes the sentences. Free.') + ' The report is a draft for review.', 'Write report'],
+      export: ['Make the Excel and QuickBooks files?', 'The Exporter ties out the latest month and makes an Excel workbook to review. If nothing is waiting for review, it also makes a QuickBooks import file for a person to import. It never touches QuickBooks. No AI is used, so this is free.', 'Make files'],
       import: ['Import bank downloads?', 'The Importer reads the bank downloads and ties every statement out to the PDF balances. If anything is off, it stops and imports nothing. No AI is used.', 'Import'],
     }[agent];
     modal(words[0], '<p>' + esc(words[1]) + '</p>', words[2], function () {
@@ -624,6 +630,41 @@
       };
     });
   }
+  // ---------- Excel and QuickBooks ----------
+  function renderExports() {
+    var c = state.client, el = document.getElementById('exports'); if (!el) return;
+    var list = (c.exports || []).filter(function (e) { return e.workbook || e.imported; });
+    var intro = '<p class="muted" style="margin-bottom:12px">The Exporter makes an Excel workbook to review and, when the month is ready, a QuickBooks import file. ' +
+      'A person imports the file in QuickBooks (Settings, Import data, Journal entries). Petra never touches QuickBooks.</p>';
+    if (!list.length) { el.innerHTML = intro + '<p class="muted">No files yet. Use Make files on the Exporter.</p>'; return; }
+    var base = '/api/clients/' + encodeURIComponent(c.slug) + '/exports/';
+    el.innerHTML = intro + '<ul class="export-list">' + list.map(function (e) {
+      var month = new Date(e.month + '-01T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      var tag = e.imported ? '<span class="tag tag-teal">Imported by ' + esc(e.imported.by) + ' on ' + esc(e.imported.at.slice(0, 10)) + '</span>'
+        : e.import_file ? '<span class="tag tag-gold">Ready to import</span>' : '<span class="tag tag-red">Not ready to import</span>';
+      var links = (e.workbook ? '<a class="btn-outline btn-small" href="' + base + encodeURIComponent(e.workbook) + '" download>Excel workbook</a>' : '') +
+        (e.import_file ? '<a class="btn-outline btn-small" href="' + base + encodeURIComponent(e.import_file) + '" download>QuickBooks file</a>' : '');
+      var mark = (e.import_file && !e.imported) ? '<button type="button" class="btn-primary btn-small" data-imported="' + esc(e.month) + '">Mark imported into QuickBooks</button>' : '';
+      var why = (!e.import_file && e.blockers && e.blockers.length) ? '<p class="muted small">' + esc(e.blockers.join(' ')) + '</p>' : '';
+      var warn = (e.warning && !e.imported) ? '<p class="small" style="color:var(--status-problem)">' + esc(e.warning) + '</p>' : '';
+      var count = e.import_file ? '<span class="muted small">' + e.entries + ' journal entries, debits ' + money(amountToCents(e.total_debits)) + '</span>' : '';
+      return '<li><div class="mark-row"><strong>' + esc(month) + '</strong>' + tag + count + '</div>' +
+        '<div class="mark-row">' + links + mark + '</div>' + why + warn + '</li>';
+    }).join('') + '</ul>';
+    el.querySelectorAll('[data-imported]').forEach(function (b) {
+      b.onclick = function () {
+        var month = b.dataset.imported;
+        needName(function () {
+          modal('Mark ' + month + ' imported into QuickBooks?',
+            '<p>Only do this after you imported the QuickBooks file yourself. It records your name, and the Exporter will warn anyone who tries to import this month again, so it is not counted twice.</p>',
+            'Mark imported', function () {
+              api('/api/clients/' + c.slug + '/export-mark', { month: month, reviewer: reviewer() })
+                .then(function () { toast('Marked imported into QuickBooks.'); refreshClient(); }).catch(function (e) { toast(e.message, true); });
+            });
+        });
+      };
+    });
+  }
   function markRow(month) {
     var mark = (state.client.report_marks || {})[month];
     var tag = mark === 'sent' ? '<span class="tag tag-teal">Sent to client</span>' : mark === 'approved' ? '<span class="tag tag-teal">Approved by accountant</span>' : '<span class="tag tag-gold">Draft for review</span>';
@@ -691,7 +732,7 @@
     }).catch(function (e) { main.innerHTML = '<div class="page"><div class="banner">' + esc(e.message) + '</div></div>'; });
   }
   function patchClient() {
-    renderAgents(); renderReview(); renderReports(); renderLeadSide(); renderPlaybook();
+    renderAgents(); renderReview(); renderReports(); renderExports(); renderLeadSide(); renderPlaybook();
     var nums = main.querySelectorAll('.stats .stat-number');
     var c = state.client;
     rollTo(nums[2], c.open_review, 'int');

@@ -346,6 +346,10 @@ Each agent appears as a character: a glowing orb with soft eyes. The orb's color
 - While a Lead or the Master is answering, it uses the running look (swirl and focused eyes) and the chat shows "Thinking..." with the pulsing dot.
 - **Chat panels** sit in a card next to their orb: the person's messages on the right in a light blue tint, the agent's on the left on `--card-raised`, newest at the bottom. Suggested playbook changes and run requests appear inside the chat as small cards with their own buttons.
 
+## 14b. Excel and QuickBooks section
+
+On each client page, below the playbook: one row per month, newest first. Each row has the month in bold, a tag (gold "Ready to import", red "Not ready to import", teal "Imported by NAME on DATE"), the entry count and total debits in muted text, then outline buttons to download the Excel workbook and the QuickBooks file, and a primary "Mark imported into QuickBooks" button that always asks for confirmation. When a file is not ready, the reason shows underneath in small muted text.
+
 ## 15. Density
 
 One layout only. A Spacious/Compact switch was tried and removed because the difference was too small to matter.

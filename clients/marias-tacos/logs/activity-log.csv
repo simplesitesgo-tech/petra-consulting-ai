@@ -2219,3 +2219,9 @@ timestamp,agent,run_id,action,details
 2026-11-16T20:23:14,Report Writer,report-20261116-202300,Sentences ready,12 of 12 written by AI and checked; 0 written by code
 2026-11-16T20:23:14,Report Writer,report-20261116-202300,Report saved,monthly-report_2026-10_20261116-202314.html and monthly-report_2026-10_20261116-202314.json
 2026-11-16T20:23:14,Report Writer,report-20261116-202300,Report finished,14.1 seconds. 4 items still waiting for review. Not sent to the client.
+2026-11-17T13:18:51,Exporter,export-20261117-131851,Export started,client folder marias-tacos
+2026-11-17T13:18:51,Exporter,export-20261117-131851,Export tie-out passed,"2026-10: checking and card tie out, sorted totals match"
+2026-11-17T13:18:52,Exporter,export-20261117-131851,Export finished,petra-books_2026-10_20261117-131851.xlsx. No import file: 4 items in October 2026 still waiting for review or the client.. 0.58 seconds.
+2026-11-17T13:20:09,Exporter,export-20261117-132009,Export started,"client folder marias-tacos, month 2026-08"
+2026-11-17T13:20:09,Exporter,export-20261117-132009,Export tie-out passed,"2026-08: checking and card tie out, sorted totals match"
+2026-11-17T13:20:09,Exporter,export-20261117-132009,Export finished,petra-books_2026-08_20261117-132009.xlsx. No import file: 7 items in August 2026 still waiting for review or the client.. 0.41 seconds.

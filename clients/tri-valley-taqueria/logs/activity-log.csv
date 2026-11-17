@@ -300,3 +300,6 @@ timestamp,agent,run_id,action,details
 2026-11-16T20:24:10,Report Writer,report-20261116-202356,Sentences ready,12 of 12 written by AI and checked; 0 written by code
 2026-11-16T20:24:10,Report Writer,report-20261116-202356,Report saved,monthly-report_2026-09_20261116-202410.html and monthly-report_2026-09_20261116-202410.json
 2026-11-16T20:24:10,Report Writer,report-20261116-202356,Report finished,14.3 seconds. 4 items still waiting for review. Not sent to the client.
+2026-11-17T13:18:52,Exporter,export-20261117-131852,Export started,client folder tri-valley-taqueria
+2026-11-17T13:18:52,Exporter,export-20261117-131852,Export tie-out passed,"2026-09: checking and card tie out, sorted totals match"
+2026-11-17T13:18:52,Exporter,export-20261117-131852,Export finished,petra-books_2026-09_20261117-131852.xlsx. No import file: 4 items in September 2026 still waiting for review or the client.. 0.27 seconds.

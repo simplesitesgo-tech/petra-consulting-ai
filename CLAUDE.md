@@ -72,6 +72,7 @@ Agents planned:
 | Reconciliation | Reconcile books to bank and card statements | Later |
 | Problem Flagger | Find duplicates, personal spending, odd items | Later |
 | Report Writer | Write plain English monthly reports | Built and tested on fake data |
+| Exporter | Excel workbook for review and a QuickBooks import file (a person imports it) | Built and tested on fake data |
 
 ## 6. Vendor memory
 
@@ -108,6 +109,9 @@ petra-consulting-ai/
       onboarding.py          The onboarding interview (./petra onboard CLIENT)
       PLAYBOOK-FORMAT.md     What a client playbook holds, and the safety floor no playbook can change
       ONBOARDING-QUESTIONS.md  The 22 onboarding interview questions
+    exporter/
+      INSTRUCTIONS.md        The Exporter's SOP (approved): Excel workbook and QuickBooks Online import file, code only
+      exporter.py            The Exporter (./petra export CLIENT [YYYY-MM]; ./petra imported CLIENT YYYY-MM is a person's mark)
     master-agent/
       INSTRUCTIONS.md        The Master Agent's SOP (approved): oversees every client, status only
       master_agent.py        The Master Agent (./petra master): firm status, hands client details to Leads
@@ -123,6 +127,8 @@ petra-consulting-ai/
       playbook.md            The same playbook in plain English
       playbook-changes.csv   Every suggested playbook change and who approved or rejected it
       conversations/         Saved Lead Agent conversations and onboarding interviews
+      quickbooks-accounts.csv  Each Petra category and bank account, matched to its exact QuickBooks account name (filled in by a person)
+      exports/               The Exporter's Excel workbooks and QuickBooks import files, plus quickbooks-imports.csv (people's "imported" marks)
       bank-files/            Standard monthly statements (checking_YYYY-MM.csv, credit-card_YYYY-MM.csv)
         downloads/           Inbox for bank downloads (checking/, credit-card/)
         statement-balances.csv  Beginning and ending balance from each PDF statement
@@ -157,6 +163,7 @@ petra-consulting-ai/
     test_dashboard_agents.py Dashboard tests for the Lead and Master chats, playbook approvals, run requests, report marks
     test_onboarding_dashboard.py  Dashboard onboarding: Add client, the interview, draft, approve all, fake statements
     test_ai_budget.py        AI off sends nothing to the AI; every agent's free path; the switch, cap, and ledger
+    test_exporter.py         Exporter: balanced entries, ties to the statement, no double counting, blocked when not ready, imported mark
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

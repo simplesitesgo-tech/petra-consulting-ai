@@ -417,3 +417,9 @@ tr.item.fresh { animation: slideIn 0.5s var(--ease) both, rowGlow 1.6s ease; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Excel and QuickBooks ---------- */
+.export-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.export-list li { padding-bottom: 14px; border-bottom: 1px solid var(--glass-edge); }
+.export-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.export-list .mark-row { margin-bottom: 8px; }

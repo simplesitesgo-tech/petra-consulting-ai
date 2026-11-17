@@ -137,6 +137,13 @@ def status(folder):
     if stage == 6:
         blockers.append(f"The {latest} report is waiting for accountant review")
 
+    # QuickBooks: a person imports the Exporter's file and marks the month (agents never touch QuickBooks)
+    imported = {r["month"]: r for r in _csv(folder / "exports" / "quickbooks-imports.csv")}
+    ready_files = sorted((folder / "exports").glob(f"quickbooks-import_{latest}_*.csv")) if latest and (folder / "exports").exists() else []
+    if stage >= 6 and latest not in imported:
+        blockers.append(f"The {latest} QuickBooks file is ready for a person to import" if ready_files
+                        else f"No QuickBooks file yet for {latest} (run the Exporter)")
+
     log = _csv(folder / "logs" / "activity-log.csv")
     last_activity = log[-1]["timestamp"] if log else None
     days_quiet = (dt.datetime.now() - dt.datetime.fromisoformat(last_activity)).days if last_activity else None
@@ -153,6 +160,8 @@ def status(folder):
         "hours_saved_estimate": summary.get("hours_saved_estimate") if summary else None,
         "report_months": report_months,
         "report_marks": {m: v["status"] for m, v in marks.items()},
+        "quickbooks_imported_months": sorted(imported),
+        "quickbooks_file_ready": bool(ready_files) and latest not in imported,
     }
 
 
