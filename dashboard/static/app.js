@@ -650,7 +650,11 @@
 
   // ---------- data loading ----------
   function loadOverview() {
-    return api('/api/overview').then(function (o) { state.overview = o; state.ai = o.ai; renderSidebar(); renderAi(); return o; });
+    return api('/api/overview').then(function (o) {
+      if (!o.stages || !o.ai) {
+        throw new Error('This dashboard engine is an older copy that is still running. Close the Terminal window that started it (or press Control and C there), then type ./petra dashboard again.');
+      }
+      state.overview = o; state.ai = o.ai; renderSidebar(); renderAi(); return o; });
   }
   // ---------- AI switch and spending ----------
   function aiOn() { return state.ai && state.ai.mode !== 'off'; }
@@ -898,14 +902,7 @@
     window.scrollTo(0, 0);
   }
 
-  // ---------- density, name, menu ----------
-  function setDensity(d) {
-    document.body.classList.toggle('compact', d === 'compact');
-    document.querySelectorAll('.density-btn').forEach(function (b) { b.classList.toggle('on', b.dataset.density === d); b.setAttribute('aria-pressed', b.dataset.density === d); });
-    store('petra-density', d);
-  }
-  document.querySelectorAll('.density-btn').forEach(function (b) { b.onclick = function () { setDensity(b.dataset.density); }; });
-  setDensity(store('petra-density') || 'spacious');
+  // ---------- name, menu ----------
   document.getElementById('change-name').onclick = function () { askName(); };
   // Voice replies on or off (remembered in this browser), Stop speaking, and the M shortcut
   function renderVoiceToggle() {

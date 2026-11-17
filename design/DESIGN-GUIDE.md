@@ -37,7 +37,7 @@ Status colors, text colors, gold, teal, and blues are unchanged (section 3).
 
 **Glass panels (replaces solid cards):** `glass` fill, `backdrop-filter: blur(18px) saturate(140%)`, a 1 px `glass-edge` border, 16 px corners, `box-shadow: inset 0 1px 0 glass-shine, 0 24px 48px rgba(0,0,0,0.45)`. The colored top stripe becomes a **1 px glowing line**: a gradient of the stripe color that fades out at both ends, with a soft glow of the same color. Hover lift stays.
 
-**Sidebar:** 220 px wide. Each client is a small orb (18 px, no face) in its stage color, then the client's name with its stage in small muted text. The firm overview link has a small Master orb with a thin gold outline. The reviewer's name and the Spacious/Compact switch share one compact row at the bottom.
+**Sidebar:** 220 px wide. Each client is a small orb (18 px, no face) in its stage color, then the client's name with its stage in small muted text. The firm overview link has a small Master orb with a thin gold outline. The reviewer's name sits in a small row at the bottom.
 
 **Motion (adds to section 11):**
 
@@ -332,7 +332,7 @@ Each agent appears as a character: a glowing orb with soft eyes. The orb's color
 | Never run / idle | Dim gray, no glow | Closed lines (asleep) | Very slow breathing |
 | Coming soon (not built) | Dashed gray outline, no fill | None | None |
 
-- Orb: a circle (96 px spacious, 64 px compact) filled with a radial gradient (a soft white highlight at the top left, the status color, a darker edge) and a glow `box-shadow` in the status color at about 35% opacity.
+- Orb: a circle (96 px) filled with a radial gradient (a soft white highlight at the top left, the status color, a darker edge) and a glow `box-shadow` in the status color at about 35% opacity.
 - Eyes are drawn in white SVG on the orb. They never use another color.
 - Role names under each orb: Importer, Sorter, Reviewer, Report Writer, and the coming soon agents.
 - Each agent has a short first person speech bubble in plain English: "I sorted 240 transactions. 16 need you."
@@ -348,7 +348,7 @@ Each agent appears as a character: a glowing orb with soft eyes. The orb's color
 
 ## 15. Density
 
-A switch in the sidebar toggles **Spacious** (for demos, the default) and **Compact** (for daily work). Compact keeps every color, font, and shape, and only tightens spacing (section gaps 48 px to 24 px, card padding about half, smaller orbs and stat numbers).
+One layout only. A Spacious/Compact switch was tried and removed because the difference was too small to matter.
 
 ## 16. Ready-to-use color settings
 
