@@ -81,6 +81,8 @@ Last updated: 2026-11-16
   - Decision:
 - [ ] **Receipts.** Amazon and similar stores can't be categorized from a bank statement alone. Ask clients for receipts, or ask them about those purchases each month?
   - Decision:
+- [ ] **Voice before real clients.** The dashboard microphone uses Chrome's built-in speech recognition, which sends the audio to Google to turn it into text. Fine for fake data. Before any real client, switch to on-device speech (a Whisper model on the Mac) so spoken client details never leave the computer.
+  - Decision:
 - [ ] **Client names and the AI.** Should the Master Agent use real client names when talking to the AI, or short codes like "Client A"?
   - Decision:
 - [ ] **The final OK.** The written go-ahead to lift the "fake data only" lock, for named pilot clients only.

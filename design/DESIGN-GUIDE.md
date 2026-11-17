@@ -55,6 +55,8 @@ Status colors, text colors, gold, teal, and blues are unchanged (section 3).
 
 All motion turns off with the computer's "reduce motion" setting. Text contrast must stay readable on the near-black background.
 
+**Voice:** every chat with the Master or a Lead, and the onboarding answer box, has a round 40 px glass microphone button next to Send. While listening, the button turns soft red (`#f08a8a` tint) with an expanding ring, and the agent's gold ring turns soft red and spins faster, with "Listening..." in its speech bubble. Answers to spoken questions are read aloud by the computer's own voice; a "Stop speaking" pill (glass, gold edge) sits at the bottom right while it speaks. Shortcut: M starts listening, Escape stops speaking. A "Voice replies: on/off" switch sits in the sidebar.
+
 ## 1. Logo
 
 The logo is built in code, not an image file. Copy it exactly from `Header.css`.

@@ -22,6 +22,7 @@ You only need to do this once each time you open Terminal.
 | Sort a client's transactions | `./petra sort marias-tacos` |
 | See or change the AI switch and monthly cap (AI is off and free by default) | `./petra ai` |
 | Talk to the Master Agent about the whole firm | `./petra master` |
+| Talk to the Master or a Lead by voice | In the dashboard: click the microphone (or press **M**), then speak. Escape stops a spoken answer. |
 | Mark a monthly report approved, then sent (people only) | `./petra mark marias-tacos 2026-10 approved` |
 | Talk to a client's Lead Agent | `./petra lead marias-tacos` |
 | Add and onboard a new client | In the dashboard: **+ Add client** in the sidebar |

@@ -304,6 +304,23 @@ tr.item.fresh { animation: slideIn 0.5s var(--ease) both, rowGlow 1.6s ease; }
 .side-foot .density { grid-template-columns: auto auto; }
 .side-foot .density-btn { padding: 4px 8px; font-size: 0.72rem; }
 
+/* ---------- voice ---------- */
+.mic-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; cursor: pointer;
+  background: rgba(255,255,255,0.06); border: 1px solid var(--glass-edge); color: var(--white);
+  transition: background var(--speed-fast), transform var(--speed-button) var(--ease); position: relative; }
+.mic-btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+.mic-btn.listening { background: var(--status-problem-bg); color: var(--status-problem); border-color: rgba(240,138,138,0.5); }
+.mic-btn.listening::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--status-problem);
+  animation: ping 1.2s var(--ease) infinite; }
+.ringed.listening::after { border-color: rgba(240,138,138,0.75); border-top-color: transparent; animation-duration: 1.6s; }
+.ob-buttons { flex-direction: row; align-items: center; }
+.voice-toggle { font-size: 0.75rem; padding: 2px 4px; }
+.stop-speaking { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 55;
+  background: var(--glass-strong); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); color: var(--white);
+  border: 1px solid rgba(201,168,76,0.5); border-radius: 100px; padding: 10px 18px; font-weight: 600; font-size: 0.85rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+.stop-speaking::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); margin-right: 8px; }
+
 /* ---------- AI switch ---------- */
 .ai-pill { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; text-align: left; width: 100%;
   background: rgba(255,255,255,0.04); border: 1px solid var(--glass-edge); border-radius: 10px; padding: 8px 10px;

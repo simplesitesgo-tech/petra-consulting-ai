@@ -211,8 +211,9 @@ class MasterSession:
             answer = self._turn()
         except ai_budget.AIOff as e:  # free path: the briefing written by code
             self.messages.pop()
-            answer = f"{e}\n\nWhere every client stands (from code), most urgent first:\n" + "\n".join(
+            answer = ("Here is today's agenda, most urgent first:\n" + "\n".join(
                 f"- {line.strip()}" for line in code_briefing().splitlines())
+                + "\n\n(AI is off, so this was written by code, free.)")
             self._save("master", answer)
             self.log.write("Answered without AI", "AI is off or the monthly cap is reached")
             return {"answer": answer, "warning": None, "handoffs": [], "ai_off": True}
@@ -239,11 +240,12 @@ class MasterSession:
 def code_briefing():
     """A firm summary written entirely by code (no AI), shown when the Master opens."""
     order = {1: 5, 2: 1, 3: 3, 4: 0, 5: 4, 6: 2, 7: 6, 8: 7}
-    rows = sorted(firm_status(), key=lambda c: (0 if c["tie_out_passed"] is False else 1, order[c["stage_number"]]))
+    rows = sorted(firm_status(), key=lambda c: (0 if c["tie_out_passed"] is False else 1, order[c["stage_number"]],
+                                                -c["items_waiting_for_accountant"]))
     lines = []
     for c in rows:
         b = "; ".join(c["blockers"]) or "nothing blocking"
-        lines.append(f"  {c['name']:<28} {c['stage']:<24} {b}")
+        lines.append(f"  {c['name']}: {c['stage'].lower()}. {b[0].upper() + b[1:]}.")
     return "\n".join(lines)
 
 

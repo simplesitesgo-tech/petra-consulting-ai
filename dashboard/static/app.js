@@ -132,6 +132,81 @@
     return '<span class="tag ' + cls + '">' + statusWord(s) + '</span>';
   }
 
+  // ---------- voice: speak to the agents, hear the answers ----------
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var MIC_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>';
+  var listening = null;
+  function micHtml() {
+    return '<button type="button" class="mic-btn" data-mic aria-label="Speak your question (shortcut: M)" title="Click and talk (shortcut: M)">' + MIC_SVG + '</button>';
+  }
+  // "Hey Master Agent, what's on the agenda?" becomes "What's on the agenda?"
+  function stripWake(text) {
+    var t = String(text || '').replace(/^\s*(hey|hi|hello|ok|okay)?\s*,?\s*(petra|master|lead)(\s+agent)?\s*[,.!:]?\s*/i, '');
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+  }
+  function voiceRepliesOn() { return store('petra-voice') !== 'off'; }
+  // Click once to talk; your words appear as you speak; it sends when you stop. Click again to cancel.
+  function listen(btn, textarea, onFinal, onPhase, keepWords) {
+    if (listening) { listening.abort(); return; }
+    if (!SR) { toast('This browser cannot turn speech into text. Use Chrome, or type instead.', true); return; }
+    stopSpeaking();
+    var rec = new SR(), finalText = '';
+    rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    rec.onresult = function (e) {
+      var interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalText += e.results[i][0].transcript; else interim += e.results[i][0].transcript;
+      }
+      textarea.value = (finalText + interim).trim();
+    };
+    rec.onerror = function (e) {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Chrome blocked the microphone. Click the icon at the right of the address bar and allow the microphone.', true);
+      else if (e.error === 'no-speech') toast('I did not hear anything. Click the microphone and try again.', true);
+      else if (e.error !== 'aborted') toast('Speech stopped: ' + e.error + '. You can type instead.', true);
+    };
+    rec.onend = function () {
+      listening = null; btn.classList.remove('listening'); btn.setAttribute('aria-pressed', 'false');
+      onPhase && onPhase('done-listening');
+      var text = keepWords ? finalText.trim() : stripWake(finalText.trim());
+      if (text) { textarea.value = text; onFinal(text); }
+    };
+    listening = rec;
+    btn.classList.add('listening'); btn.setAttribute('aria-pressed', 'true');
+    onPhase && onPhase('listening');
+    try { rec.start(); } catch (err) { listening = null; btn.classList.remove('listening'); toast('Could not start the microphone.', true); }
+  }
+  // Read an answer aloud with the Mac's own voice (free, on this computer).
+  function speakable(text) {
+    return String(text || '')
+      .replace(/\*\*|`/g, '')
+      .replace(/\((\$[\d,]+\.\d\d)\)/g, '$1 out')
+      .replace(/\b(card|checking)-\d{4}-\d{2}-\d{3}\b/g, '')
+      .replace(/^\s*[-*]\s+/gm, '')
+      .replace(/\b(ID|DES):\S+/g, '')
+      .replace(/\(AI is off[^)]*\)/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+  function speak(text) {
+    if (!voiceRepliesOn() || !window.speechSynthesis) return;
+    var t = speakable(text);
+    if (t.length > 1400) t = t.slice(0, 1400).replace(/[^.!?]*$/, '') + ' The rest is on the screen.';
+    stopSpeaking();
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US'; u.rate = 1.03;
+    var voices = window.speechSynthesis.getVoices();
+    var pick = voices.find(function (v) { return /Samantha|Ava|Allison|Google US English/i.test(v.name); }) || voices.find(function (v) { return v.lang === 'en-US'; });
+    if (pick) u.voice = pick;
+    var stop = document.getElementById('stop-speaking');
+    u.onend = u.onerror = function () { stop.hidden = true; };
+    stop.hidden = false;
+    window.speechSynthesis.speak(u);
+  }
+  function stopSpeaking() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    var stop = document.getElementById('stop-speaking'); if (stop) stop.hidden = true;
+  }
+
   // ---------- Lead and Master ----------
   function bossStatus(stageNumber, tieOut) {
     if (tieOut === false) return 'problem';
@@ -160,7 +235,7 @@
       '<div class="chat-log" aria-live="polite"></div>' +
       '<form class="chat-form"><label class="sr" for="in-' + esc(key) + '" hidden>Message</label>' +
       '<textarea id="in-' + esc(key) + '" rows="1" placeholder="' + esc(placeholder) + '"></textarea>' +
-      '<button type="submit" class="btn-primary btn-small">Send</button></form></div>';
+      micHtml() + '<button type="submit" class="btn-primary btn-small">Send</button></form></div>';
   }
   function chatLog(key) { return main.querySelector('[data-chat="' + key + '"] .chat-log'); }
   function drawChat(key, empty) {
@@ -206,9 +281,14 @@
           .catch(function (e) { toast(e.message, true); });
       });
     };
+    var spoken = false;  // answers to spoken questions are read aloud
+    box.querySelector('[data-mic]').onclick = function () {
+      listen(this, ta, function () { spoken = true; form.requestSubmit(); }, onDone);
+    };
     form.onsubmit = function (e) {
       e.preventDefault();
       var text = ta.value.trim(); if (!text) return;
+      var readAloud = spoken; spoken = false;
       needName(function () {
         var items = state.chats[key] = state.chats[key] || [];
         items.push({ kind: 'me', text: text });
@@ -223,6 +303,7 @@
             (h.run_requests || []).forEach(function (a) { items.push({ kind: 'run', agent: a, label: runLabel(a), slug: h.client_folder }); });
           });
           items.push({ kind: 'agent', from: who, text: r.answer, warning: r.warning });
+          if (readAloud) speak([].concat((r.handoffs || []).map(function (h) { return h.client + ' Lead says: ' + h.answer; }), [r.answer]).join(' '));
           (r.suggested || []).forEach(function (s) { items.push({ kind: 'change', text: s.text, id: s.change_id, slug: state.slug }); });
           (r.run_requests || []).forEach(function (a) { items.push({ kind: 'run', agent: a, label: runLabel(a), slug: state.slug }); });
         }).catch(function (err) {
@@ -287,16 +368,17 @@
     enter();
     renderMasterSide();
     wireChat('master', '/api/master', '/api/master-new',
-      'Try: "Give me a firm briefing" or "Who is waiting on clients?"', function (phase) { renderMasterSide(phase === 'running'); });
+      'Try: "Give me a firm briefing" or click the microphone and say "Hey Master Agent, what is on the agenda today?"',
+      function (phase) { renderMasterSide(phase === 'running' || phase === 'listening' ? phase : false); });
     countUp(main);
   }
-  function renderMasterSide(thinking) {
+  function renderMasterSide(thinking) {  // thinking: false, 'running', or 'listening' 
     var el = document.getElementById('master-side'), o = state.overview; if (!el || !o) return;
     var worst = o.clients.some(function (c) { return c.tie_out_passed === false; }) ? 'problem'
       : o.clients.every(function (c) { return [1, 8].indexOf(c.stage_number) >= 0; }) ? 'complete' : 'review';
-    el.innerHTML = ringed(thinking ? 'running' : worst, 'master') +
+    el.innerHTML = ringed(thinking ? 'running' : worst, 'master' + (thinking === 'listening' ? ' listening' : '')) +
       '<div class="boss-name">Master Agent</div><div class="boss-role">Oversees every client</div>' +
-      '<div class="bubble">' + esc(thinking ? 'Thinking...' : o.master_says) + '</div>' +
+      '<div class="bubble">' + esc(thinking === 'listening' ? 'Listening...' : thinking ? 'Thinking...' : o.master_says) + '</div>' +
       '<ul class="stage-list">' + o.stages.map(function (s) {
         return '<li><a href="#client-' + esc(s.slug) + '">' + esc(s.name) + '</a>' + statusTag(bossStatus(s.stage_number)).replace(/>[^<]+</, '>' + esc(s.stage) + '<') + '</li>';
       }).join('') + '</ul>';
@@ -345,15 +427,15 @@
     renderAgents(); renderReview(); renderReports(); renderLog(c.log, false); renderLeadSide(); renderPlaybook();
     wireChat('lead-' + c.slug, '/api/clients/' + c.slug + '/lead', '/api/clients/' + c.slug + '/lead-new',
       'Try: "What needs my attention first?" or "How much did we spend at Costco?"',
-      function (phase) { renderLeadSide(phase === 'running'); if (phase === 'done') refreshClient(); });
+      function (phase) { renderLeadSide(phase === 'running' || phase === 'listening' ? phase : false); if (phase === 'done') refreshClient(); });
     countUp(main);
   }
 
   function renderLeadSide(thinking) {
     var c = state.client, el = document.getElementById('lead-side'); if (!el || !c) return;
     var status = thinking ? 'running' : bossStatus(c.stage_number, c.tie_out_passed);
-    var says = thinking ? 'Thinking...' : ('Stage: ' + c.stage + '.' + (c.blockers && c.blockers.length ? ' ' + c.blockers[0] + '.' : ' Nothing is blocking us.'));
-    el.innerHTML = ringed(status, 'lead') + '<div class="boss-name">Lead Agent</div><div class="boss-role">' + esc(c.name) + '</div>' +
+    var says = thinking === 'listening' ? 'Listening...' : thinking ? 'Thinking...' : ('Stage: ' + c.stage + '.' + (c.blockers && c.blockers.length ? ' ' + c.blockers[0] + '.' : ' Nothing is blocking us.'));
+    el.innerHTML = ringed(status, 'lead' + (thinking === 'listening' ? ' listening' : '')) + '<div class="boss-name">Lead Agent</div><div class="boss-role">' + esc(c.name) + '</div>' +
       '<div class="bubble">' + esc(says) + '</div>' + statusTag(status).replace(/>[^<]+</, '>' + esc(c.stage) + '<') +
       (c.changes_waiting ? '<a class="arrow-link" href="#playbook">' + c.changes_waiting + ' playbook change' + (c.changes_waiting === 1 ? '' : 's') + ' waiting</a>' : '');
   }
@@ -717,7 +799,7 @@
         '<span class="muted small">' + o.answered + ' of ' + o.total + ' answered</span></div>' +
         '<div class="chat-log ob-log">' + recent + (o.current.kind === 'question' ? '' : '') + '<div class="msg bot ob-q"><span class="from">' + esc(o.current.kind === 'follow_up' ? 'Lead, follow-up' : o.current.topic) + '</span>' + esc(o.current.text) + '</div></div>' +
         '<form class="chat-form" id="ob-form"><textarea id="ob-answer" rows="2" placeholder="Your answer..."></textarea>' +
-        '<div class="ob-buttons"><button type="submit" class="btn-primary btn-small">Next</button><button type="button" class="btn-outline btn-small" id="ob-skip">Skip</button></div></form>';
+        '<div class="ob-buttons">' + micHtml() + '<button type="submit" class="btn-primary btn-small">Next</button><button type="button" class="btn-outline btn-small" id="ob-skip">Skip</button></div></form>';
     } else if (!o.drafted) {
       panel = '<p>All ' + o.total + ' questions are answered. The Lead will turn your answers into suggested playbook changes. Nothing takes effect until you approve it.</p>' +
         '<button type="button" class="btn-primary" id="ob-draft">Draft the playbook</button>';
@@ -756,6 +838,10 @@
       ta.focus();
       ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('ob-form').requestSubmit(); } });
       document.getElementById('ob-form').onsubmit = function (e) { e.preventDefault(); if (ta.value.trim()) onboardStep(slug, { action: 'answer', text: ta.value }, 'Reading your answer...'); };
+      main.querySelector('#ob-form [data-mic]').onclick = function () {
+        // In the interview, spoken answers fill the box for a quick check before you press Next.
+        listen(this, ta, function () { ta.focus(); }, null, true);
+      };
       document.getElementById('ob-skip').onclick = function () { onboardStep(slug, { action: 'skip' }, 'Saving that as an open question...'); };
     }
     var b;
@@ -821,6 +907,26 @@
   document.querySelectorAll('.density-btn').forEach(function (b) { b.onclick = function () { setDensity(b.dataset.density); }; });
   setDensity(store('petra-density') || 'spacious');
   document.getElementById('change-name').onclick = function () { askName(); };
+  // Voice replies on or off (remembered in this browser), Stop speaking, and the M shortcut
+  function renderVoiceToggle() {
+    var b = document.getElementById('voice-toggle');
+    b.textContent = 'Voice replies: ' + (voiceRepliesOn() ? 'on' : 'off');
+    b.setAttribute('aria-pressed', voiceRepliesOn() ? 'true' : 'false');
+  }
+  document.getElementById('voice-toggle').onclick = function () {
+    store('petra-voice', voiceRepliesOn() ? 'off' : 'on'); if (!voiceRepliesOn()) stopSpeaking(); renderVoiceToggle();
+  };
+  renderVoiceToggle();
+  document.getElementById('stop-speaking').onclick = stopSpeaking;
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (e.key === 'Escape') stopSpeaking();
+    if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey && tag !== 'input' && tag !== 'textarea' && tag !== 'select'
+        && document.getElementById('modal').hidden) {
+      var mic = main.querySelector('[data-mic]');
+      if (mic) { e.preventDefault(); mic.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); mic.click(); }
+    }
+  });
   document.getElementById('menu-btn').onclick = function () {
     var s = document.getElementById('sidebar'); s.classList.toggle('open');
     this.setAttribute('aria-expanded', s.classList.contains('open'));

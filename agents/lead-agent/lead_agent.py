@@ -322,12 +322,13 @@ class LeadSession:
         s = client_status.status(self.folder)
         pb = playbook.load(self.folder)
         waiting = len(playbook.changes(self.folder, "waiting"))
-        lines = [f"{why}", "", f"Here is where this client stands (from code): stage {s['stage']}."]
+        lines = [f"Here is where this client stands: stage {s['stage']}."]
         lines += [f"- {b}" for b in s["blockers"]] or ["- Nothing is blocking this client."]
         lines.append(f"- Playbook version {pb['version']}" + (f", {waiting} suggested change(s) waiting for you." if waiting else "."))
         if s["report_months"]:
             lines.append(f"- Latest monthly report: {s['report_months'][-1]} ({s['report_marks'].get(s['report_months'][-1], 'draft')}).")
-        lines.append("Everything else on this page (review, playbook approvals, running agents, reports) works without AI.")
+        lines.append("")
+        lines.append("(AI is off, so this was written by code, free. Review, playbook approvals, running agents, and reports all work without AI.)")
         return "\n".join(lines)
 
     def _turn(self):

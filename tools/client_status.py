@@ -28,6 +28,11 @@ def _csv(path):
         return list(csv.DictReader(f))
 
 
+def _n(count, word):
+    """'1 item', '16 items': reads naturally on screen and out loud."""
+    return f"{count} {word}{'' if count == 1 else 's'}"
+
+
 def report_status(folder):
     """Latest human mark (approved or sent) for each report month."""
     out = {}
@@ -118,15 +123,15 @@ def status(folder):
         mark = marks.get(latest, {}).get("status")
         stage = 8 if mark == "sent" else 7 if mark == "approved" else 6
     if downloads:
-        blockers.append(f"{len(downloads)} bank download(s) waiting to be imported")
+        blockers.append(f"{_n(len(downloads), 'bank download')} waiting to be imported")
     if blocked:
         blockers.append("The last sorter run stopped on a failed tie-out")
     elif stage == 2:
         blockers.append(f"Statements through {latest} are ready for the Sorter")
     if stage == 4:
-        blockers.append(f"{len(open_items) - len(asked)} item(s) waiting for an accountant")
+        blockers.append(f"{_n(len(open_items) - len(asked), 'item')} waiting for an accountant")
     if asked:
-        blockers.append(f"{len(asked)} question(s) waiting on the client")
+        blockers.append(f"{_n(len(asked), 'question')} waiting on the client")
     if stage == 3:
         blockers.append(f"No report yet for {latest}")
     if stage == 6:
