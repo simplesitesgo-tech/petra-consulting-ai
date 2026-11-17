@@ -70,7 +70,7 @@ Agents planned:
 | Sales Matcher | Match sales deposits to sales reports | Later |
 | Reconciliation | Reconcile books to bank and card statements | Later |
 | Problem Flagger | Find duplicates, personal spending, odd items | Later |
-| Report Writer | Write plain English monthly reports | Later |
+| Report Writer | Write plain English monthly reports | Built and tested on fake data |
 
 ## 6. Vendor memory
 
@@ -94,10 +94,13 @@ petra-consulting-ai/
       INSTRUCTIONS.md        The agent's SOP (approved)
       sorter.py              The agent's code
       settings.json          AI model, time-saved assumptions, unusual-amount rule
-    sales-matcher/
-    reconciliation/
-    problem-flagger/
     report-writer/
+      INSTRUCTIONS.md        The agent's SOP (approved)
+      report_writer.py       The agent's code (./petra report CLIENT [YYYY-MM])
+      settings.json          AI model, ratios by business type, big change thresholds
+    sales-matcher/           (not built yet)
+    reconciliation/          (not built yet)
+    problem-flagger/         (not built yet)
   clients/                   One folder per client. Adding a client = adding a folder.
     marias-tacos/
       client-info.json       Basic facts about the client (name, business type, location)
@@ -125,6 +128,7 @@ petra-consulting-ai/
     test_safety.py           Safety tests: stops on bad tie-outs, real-client lock, privacy (no AI, uses temp copies)
     test_review_desk.py      Review Desk tests
     test_bank_import.py      Bank import tests, including broken files
+    test_report_writer.py    Report Writer tests (AI stand-ins that misbehave on purpose)
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

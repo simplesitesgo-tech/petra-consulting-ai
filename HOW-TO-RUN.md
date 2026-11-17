@@ -20,8 +20,10 @@ You only need to do this once each time you open Terminal.
 | Import bank downloads (Chase, Bank of America, Wells Fargo) | `./petra import marias-tacos` |
 | Sort a client's transactions | `./petra sort marias-tacos` |
 | Approve or fix the Needs Review items | `./petra review marias-tacos` |
+| Write the monthly report (latest month) | `./petra report marias-tacos` |
+| Write the report for a specific month | `./petra report marias-tacos 2026-09` |
 | Check the sorter's accuracy (fake clients only) | `./petra test marias-tacos` |
-| Run all safety, Review Desk, and bank import tests (free, no AI) | `./petra safety` |
+| Run every test: safety, Review Desk, bank import, Report Writer (free, no AI) | `./petra safety` |
 | Make a new fake test client | `./petra new-client` |
 | See all client folders | `./petra clients` |
 | Save or replace your Anthropic API key | `./petra set-key` |
@@ -89,6 +91,7 @@ Everything for a client is in `clients/CLIENT-NAME/`:
 | What | Where |
 |---|---|
 | Results spreadsheet (open in Excel or Numbers) | `results/transaction-sorter_DATE-TIME.xlsx` |
+| Monthly report (double-click to open in a web browser; print to PDF from there) | `results/monthly-report_MONTH_DATE-TIME.html` |
 | Accuracy report | `results/accuracy-report_DATE-TIME.md` |
 | Needs Review list | `review/needs-review.csv` |
 | Every human decision | `review/decisions.csv` |

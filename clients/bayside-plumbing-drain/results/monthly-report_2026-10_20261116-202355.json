@@ -1,0 +1,125 @@
+{
+  "run_id": "report-20261116-202341",
+  "client": "Bayside Plumbing & Drain",
+  "client_folder": "bayside-plumbing-drain",
+  "is_fake_test_client": true,
+  "status": "Draft for review by a Petra accountant. Not sent to the client.",
+  "month": "2026-10",
+  "basis": "cash",
+  "sorter_run": "run-20261116-185153",
+  "items_waiting_for_review": 3,
+  "money_in": 9315157,
+  "money_out": 7015822,
+  "net_profit": 2299335,
+  "owner_draws": 0,
+  "transfers_net": 0,
+  "income_by_category": {
+    "Service Revenue": 9315157
+  },
+  "money_out_by_category": {
+    "Vehicle and Fuel": 148901,
+    "Materials and Parts": 1053603,
+    "Phone and Software": 69180,
+    "Licenses and Permits": 59255,
+    "Office Supplies": 13668,
+    "Advertising": 118219,
+    "Uncategorized": 1543,
+    "Repairs": 23026,
+    "Rent": 485000,
+    "Insurance": 263655,
+    "Subcontractors": 344744,
+    "Payroll": 3513809,
+    "Payroll Taxes": 882123,
+    "Utilities": 36096,
+    "Bank and Card Fees": 3000
+  },
+  "prior_month": "2026-09",
+  "prior_money_out_by_category": {
+    "Vehicle and Fuel": 1621148,
+    "Materials and Parts": 1468447,
+    "Phone and Software": 69180,
+    "Advertising": 136210,
+    "Tools and Equipment": 31828,
+    "Uncategorized": 5644,
+    "Rent": 485000,
+    "Insurance": 263655,
+    "Subcontractors": 1210476,
+    "Payroll Taxes": 971213,
+    "Payroll": 3409118,
+    "Utilities": 41460,
+    "Bank and Card Fees": 3000
+  },
+  "prior_money_in": 8898736,
+  "prior_net_profit": -817643,
+  "ratios": {
+    "materials_pct": {
+      "label": "Materials and parts",
+      "value": 11.310630620611118
+    },
+    "subcontractor_pct": {
+      "label": "Subcontractors",
+      "value": 3.70089307136745
+    },
+    "payroll_pct": {
+      "label": "Payroll (with payroll taxes)",
+      "value": 47.191174555619405
+    },
+    "profit_margin": {
+      "label": "Profit margin",
+      "value": 24.6838029675721
+    }
+  },
+  "cash": {
+    "checking": {
+      "start": 8378029,
+      "end": 10312302
+    },
+    "card": {
+      "start": 1852457,
+      "end": 1487395
+    }
+  },
+  "cash_change": 2299335,
+  "flags": [
+    {
+      "kind": "big change",
+      "sentence": "Licenses and Permits came to $592.55 this month, compared with $0.00 last month, a change of $592.55."
+    },
+    {
+      "kind": "big change",
+      "sentence": "Materials and Parts went down by $4,148.44, or 28.3%, from $14,684.47 last month to $10,536.03 this month."
+    },
+    {
+      "kind": "big change",
+      "sentence": "Subcontractors went down by $8,657.32, or 71.5%, from $12,104.76 last month to $3,447.44 this month."
+    },
+    {
+      "kind": "big change",
+      "sentence": "Vehicle and Fuel went down by $14,722.47, or 90.8%, from $16,211.48 last month to $1,489.01 this month."
+    },
+    {
+      "kind": "waiting for review",
+      "sentence": "Transactions waiting for your review: 3, totaling $295.68."
+    },
+    {
+      "kind": "uncategorized",
+      "sentence": "Transactions that still need a category: One, totaling $15.43."
+    },
+    {
+      "kind": "possible duplicates",
+      "sentence": "Possible duplicate transactions we spotted: One, totaling $143.57, so we want to double check before counting it."
+    }
+  ],
+  "questions": [
+    "Could you tell us what the $136.68 charge on Oct 12 at STAPLES 7447165 was for, so we can categorize it correctly?",
+    "We noticed a $143.57 charge on Oct 16 at CHEVRON 6609 that may be a duplicate. Was this a separate purchase, or was it charged twice?",
+    "Could you let us know what the $15.43 purchase on Oct 21 from AMZN Mktp US*IS9Y093X was for, so we can put it in the right category?"
+  ],
+  "summary_text": "In October 2026, your business brought in $93,151.57 and spent $70,158.22, leaving a net profit of $22,993.35. That works out to a profit margin of 24.7%. For comparison, September 2026 brought in $88,987.36 with a net profit of ($8,176.43). Payroll made up 47.2% of revenue, materials 11.3%, and subcontractors 3.7%. Owner draws for the month were $0.00.",
+  "hours_saved_estimate": 14.86,
+  "sentences_by_ai": 11,
+  "sentences_total": 11,
+  "ai_attempts": 1,
+  "ai_cost_usd": 0.0318,
+  "note_amounts": "All amounts are in cents in this file."
+}

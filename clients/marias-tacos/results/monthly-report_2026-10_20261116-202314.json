@@ -1,0 +1,115 @@
+{
+  "run_id": "report-20261116-202300",
+  "client": "Maria's Tacos",
+  "client_folder": "marias-tacos",
+  "is_fake_test_client": true,
+  "status": "Draft for review by a Petra accountant. Not sent to the client.",
+  "month": "2026-10",
+  "basis": "cash",
+  "sorter_run": "run-20261116-200008",
+  "items_waiting_for_review": 4,
+  "money_in": 7547479,
+  "money_out": 6029227,
+  "net_profit": 1518252,
+  "owner_draws": 8742,
+  "transfers_net": 0,
+  "income_by_category": {
+    "Delivery App Sales": 1232562,
+    "Sales": 6314917
+  },
+  "money_out_by_category": {
+    "Food Costs": 2052857,
+    "Utilities": 247967,
+    "Supplies": 13568,
+    "Repairs": 64831,
+    "Rent": 650000,
+    "Insurance": 69858,
+    "Payroll": 2294279,
+    "Payroll Taxes": 633367,
+    "Bank and Card Fees": 2500
+  },
+  "prior_month": "2026-09",
+  "prior_money_out_by_category": {
+    "Food Costs": 2568982,
+    "Supplies": 88906,
+    "Repairs": 16128,
+    "Utilities": 218922,
+    "Equipment": 218000,
+    "Uncategorized": 124000,
+    "Rent": 650000,
+    "Insurance": 69858,
+    "Payroll": 2295057,
+    "Payroll Taxes": 622892,
+    "Bank and Card Fees": 2500
+  },
+  "prior_money_in": 7541191,
+  "prior_net_profit": 665946,
+  "ratios": {
+    "food_cost_pct": {
+      "label": "Food cost",
+      "value": 27.19924096509576
+    },
+    "payroll_pct": {
+      "label": "Payroll (with payroll taxes)",
+      "value": 38.78972038213025
+    },
+    "profit_margin": {
+      "label": "Profit margin",
+      "value": 20.1160148971597
+    }
+  },
+  "cash": {
+    "checking": {
+      "start": 4596975,
+      "end": 4889166
+    },
+    "card": {
+      "start": 1589516,
+      "end": 372197
+    }
+  },
+  "cash_change": 1509510,
+  "flags": [
+    {
+      "kind": "big change",
+      "sentence": "Equipment spending went down by $2,180.00, from $2,180.00 last month to $0.00 this month, a change of 100.0%."
+    },
+    {
+      "kind": "big change",
+      "sentence": "Food Costs went down by $5,161.25, from $25,689.82 last month to $20,528.57 this month, a change of 20.1%."
+    },
+    {
+      "kind": "big change",
+      "sentence": "Supplies spending went down by $753.38, from $889.06 last month to $135.68 this month, a change of 84.7%."
+    },
+    {
+      "kind": "waiting for review",
+      "sentence": "There are 4 transactions totaling $365.80 waiting for review."
+    },
+    {
+      "kind": "personal purchases",
+      "sentence": "One purchase totaling $87.42 looks personal and has been set aside as an owner draw."
+    },
+    {
+      "kind": "possible duplicates",
+      "sentence": "One charge totaling $31.89 may be a duplicate and needs a quick check."
+    },
+    {
+      "kind": "refunds",
+      "sentence": "One refund totaling $214.60 came back to the business this month."
+    }
+  ],
+  "questions": [
+    "We see a charge of $31.89 on Oct 10 from AMZN Mktp US*KZMPJRHT. Could you confirm this was a real purchase for the restaurant?",
+    "There is another charge of $31.89 on Oct 10 from AMZN Mktp US*KZMPJRHT. Was this a separate purchase, or was it charged twice by mistake?",
+    "We see $214.60 coming back on Oct 11 from SQ *SYSCO FOODS 8834 RETURN. Could you confirm this was a refund for returned food items?",
+    "Was the $87.42 purchase at TARGET 0001272 SLO on Oct 19 a personal purchase, or was it for the restaurant?"
+  ],
+  "summary_text": "In October 2026, the restaurant brought in $75,474.79 and spent $60,292.27, leaving a net profit of $15,182.52. That works out to a profit margin of 20.1%. Net profit was up from $6,659.46 in September 2026, while money in stayed close to last month's $75,411.91. Food costs came to 27.2% of sales and payroll came to 38.8%. Owner draws for the month totaled $87.42.",
+  "hours_saved_estimate": 6.97,
+  "sentences_by_ai": 12,
+  "sentences_total": 12,
+  "ai_attempts": 1,
+  "ai_cost_usd": 0.0343,
+  "note_amounts": "All amounts are in cents in this file."
+}

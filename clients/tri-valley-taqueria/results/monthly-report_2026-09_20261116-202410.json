@@ -1,0 +1,116 @@
+{
+  "run_id": "report-20261116-202356",
+  "client": "Tri-Valley Taqueria",
+  "client_folder": "tri-valley-taqueria",
+  "is_fake_test_client": true,
+  "status": "Draft for review by a Petra accountant. Not sent to the client.",
+  "month": "2026-09",
+  "basis": "cash",
+  "sorter_run": "run-20261116-200757",
+  "items_waiting_for_review": 4,
+  "money_in": 7646738,
+  "money_out": 6186832,
+  "net_profit": 1459906,
+  "owner_draws": 8742,
+  "transfers_net": 0,
+  "income_by_category": {
+    "Delivery App Sales": 1448406,
+    "Sales": 6198332
+  },
+  "money_out_by_category": {
+    "Food Costs": 2203186,
+    "Utilities": 210922,
+    "Repairs": 46401,
+    "Uncategorized": 11796,
+    "Supplies": 17220,
+    "Rent": 650000,
+    "Insurance": 69858,
+    "Payroll Taxes": 646193,
+    "Payroll": 2328756,
+    "Bank and Card Fees": 2500
+  },
+  "prior_month": "2026-08",
+  "prior_money_out_by_category": {
+    "Food Costs": 2991714,
+    "Supplies": 11903,
+    "Utilities": 212864,
+    "Repairs": 31994,
+    "Equipment": 218000,
+    "Uncategorized": 124000,
+    "Rent": 650000,
+    "Insurance": 69858,
+    "Payroll Taxes": 609322,
+    "Payroll": 2295108,
+    "Bank and Card Fees": 2500
+  },
+  "prior_money_in": 6872960,
+  "prior_net_profit": -344303,
+  "ratios": {
+    "food_cost_pct": {
+      "label": "Food cost",
+      "value": 28.81210262467473
+    },
+    "payroll_pct": {
+      "label": "Payroll (with payroll taxes)",
+      "value": 38.90481143724291
+    },
+    "profit_margin": {
+      "label": "Profit margin",
+      "value": 19.091879439311246
+    }
+  },
+  "cash": {
+    "checking": {
+      "start": 4815186,
+      "end": 5542335
+    },
+    "card": {
+      "start": 2034038,
+      "end": 1310023
+    }
+  },
+  "cash_change": 1451164,
+  "flags": [
+    {
+      "kind": "big change",
+      "sentence": "Equipment spending went down by $2,180.00, from $2,180.00 last month to $0.00 this month, a change of 100.0%."
+    },
+    {
+      "kind": "big change",
+      "sentence": "Food Costs went down by $7,885.28, from $29,917.14 last month to $22,031.86 this month, a change of 26.4%."
+    },
+    {
+      "kind": "waiting for review",
+      "sentence": "4 transactions totaling $419.98 are waiting for review."
+    },
+    {
+      "kind": "personal purchases",
+      "sentence": "One purchase totaling $87.42 looks personal and has been kept separate from business expenses."
+    },
+    {
+      "kind": "uncategorized",
+      "sentence": "2 transactions totaling $117.96 still need a category."
+    },
+    {
+      "kind": "possible duplicates",
+      "sentence": "One charge totaling $58.98 may be a duplicate and is worth a quick check."
+    },
+    {
+      "kind": "refunds",
+      "sentence": "One refund totaling $214.60 came back into the account this month."
+    }
+  ],
+  "questions": [
+    "We see a return of $214.60 from SQ *SYSCO FOODS 8834 RETURN on Sep 11. Could you confirm this was a refund for items sent back to the supplier?",
+    "Could you tell us what the $58.98 charge from AMZN Mktp US*T5HKXCT2 on Sep 15 was for?",
+    "We also see another $58.98 charge from AMZN Mktp US*T5HKXCT2 on Sep 15. Was this a separate purchase, or might it have been charged twice by mistake?",
+    "Was the $87.42 purchase at TARGET 0005125 PLEASANTON on Sep 19 a personal purchase, or was it for the restaurant?"
+  ],
+  "summary_text": "In September 2026, the restaurant brought in $76,467.38 and spent $61,868.32, leaving a net profit of $14,599.06, which is a profit margin of 19.1%. That compares with a net result of ($3,443.03) in August 2026, when money in was $68,729.60. Food costs came to 28.8% of sales and payroll came to 38.9% of sales. Owner draws for the month totaled $87.42.",
+  "hours_saved_estimate": 7.13,
+  "sentences_by_ai": 12,
+  "sentences_total": 12,
+  "ai_attempts": 1,
+  "ai_cost_usd": 0.0355,
+  "note_amounts": "All amounts are in cents in this file."
+}

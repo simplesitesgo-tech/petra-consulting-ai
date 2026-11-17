@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria&#x27;s Tacos October 2026 Report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root { --bg:#f7f8fb; --paper:#fff; --fg:#1d2433; --muted:#5b6475; --line:#dfe3ec; --navy:#1b3a6b; --gold:#c9a84c;
+  --warn-bg:#fbf3dd; --warn:#7a5a0e; --tag:#eef3fb; --tag-fg:#1e4a8a;
+  --serif:'Playfair Display', Georgia, serif; --sans:'Inter', system-ui, -apple-system, sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.55; }
+.page { max-width:820px; margin:24px auto; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:36px 32px; }
+.top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.logo { display:flex; gap:12px; align-items:center; }
+.mark { width:40px; height:40px; border-radius:8px; background:var(--navy); color:#fff; font-family:var(--serif); font-weight:700; font-size:1.4rem; display:grid; place-items:center; }
+.name { font-family:var(--serif); font-weight:700; font-size:1.1rem; line-height:1.1; }
+.sub { font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.draft { background:var(--warn-bg); color:var(--warn); font-weight:600; font-size:.85rem; padding:10px 14px; border-radius:8px; margin:22px 0 8px; }
+.warn { color:var(--warn); font-weight:600; margin:6px 0 0; font-size:.9rem; }
+.fake { background:var(--tag); color:var(--tag-fg); border-radius:100px; padding:3px 12px; font-size:.75rem; font-weight:600; }
+h1 { font-family:var(--serif); font-size:2rem; margin:18px 0 2px; line-height:1.2; }
+.basis { color:var(--muted); font-size:.88rem; margin:0; }
+h2 { display:flex; align-items:center; gap:8px; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); margin:34px 0 10px; }
+h2::before { content:""; width:18px; height:2px; background:var(--gold); border-radius:2px; }
+.summary { font-size:1.05rem; margin:0; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:18px; }
+.kpi { border:1px solid var(--line); border-top:4px solid var(--navy); border-radius:10px; padding:14px 16px; }
+.kpi:nth-child(2) { border-top-color:#0f766e; } .kpi:nth-child(3) { border-top-color:var(--gold); }
+.kpi b { display:block; font-family:var(--serif); font-size:1.45rem; font-variant-numeric:tabular-nums; }
+.kpi span, .ratio span { font-size:.8rem; color:var(--muted); }
+table { width:100%; border-collapse:collapse; font-size:.92rem; }
+th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); }
+th { font-size:.75rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.total td { font-weight:700; border-top:2px solid var(--fg); }
+.muted { color:var(--muted); } .small { font-size:.85rem; }
+.ratios { display:flex; flex-wrap:wrap; gap:12px 36px; }
+.ratio b { display:block; font-family:var(--serif); font-size:1.3rem; }
+ul.list { padding-left:0; list-style:none; margin:0; display:grid; gap:10px; }
+ul.list li { border:1px solid var(--line); border-radius:8px; padding:10px 14px; }
+ol.qs { margin:0; padding-left:22px; display:grid; gap:8px; }
+.tag { display:inline-block; background:var(--tag); color:var(--tag-fg); border-radius:100px; padding:1px 10px; font-size:.72rem; font-weight:600; margin-right:8px; text-transform:capitalize; }
+.table-wrap { overflow-x:auto; }
+footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; }
+@media (max-width:600px) { .page { padding:24px 18px; margin:0; border-radius:0; border:0; } }
+@media print { body { background:#fff; } .page { border:0; margin:0; padding:0; } }
+</style></head><body><div class="page">
+<div class="top"><div class="logo"><div class="mark">P</div><div><div class="name">Petra</div><div class="sub">Consulting &amp; Accounting</div></div></div><span class='fake'>Fake test client</span></div>
+<div class="draft">Draft for review by a Petra accountant. Not sent to the client.</div><p class='warn'>4 items are still waiting for review. Numbers may change.</p>
+<h1>Maria&#x27;s Tacos: October 2026</h1>
+<p class="basis">Monthly bookkeeping report, cash basis (money as it moved through the bank and credit card).</p>
+
+<h2>The month in brief</h2>
+<p class="summary">In October 2026, the restaurant brought in $75,474.79 and spent $60,292.27, leaving a net profit of $15,182.52. That works out to a profit margin of 20.1%. Net profit was up from $6,659.46 in September 2026, while money in stayed close to last month&#x27;s $75,411.91. Food costs came to 27.2% of sales and payroll came to 38.8%. Owner draws for the month totaled $87.42.</p>
+<div class="kpis">
+  <div class="kpi"><b>$75,474.79</b><span>Money in</span></div>
+  <div class="kpi"><b>$60,292.27</b><span>Money out</span></div>
+  <div class="kpi"><b>$15,182.52</b><span>Net profit</span></div>
+</div>
+
+<h2>Key ratios</h2><div class="ratios"><div class='ratio'><b>27.2%</b><span>Food cost</span></div><div class='ratio'><b>38.8%</b><span>Payroll (with payroll taxes)</span></div><div class='ratio'><b>20.1%</b><span>Profit margin</span></div></div>
+
+<h2>Money in</h2>
+<div class="table-wrap"><table><tr><th>Category</th><th class="n">October 2026</th></tr><tr><td>Sales</td><td class='n'>$63,149.17</td></tr><tr><td>Delivery App Sales</td><td class='n'>$12,325.62</td></tr>
+<tr class="total"><td>Total money in</td><td class="n">$75,474.79</td></tr></table></div>
+
+<h2>Money out</h2>
+<div class="table-wrap"><table><tr><th>Category</th><th class="n">Oct 2026</th><th class='n'>Sep 2026</th><th class='n'>Change</th><th class='n'>%</th></tr><tr><td>Payroll</td><td class='n'>$22,942.79</td><td class='n muted'>$22,950.57</td><td class='n muted'>($7.78)</td><td class='n muted'>-0.0%</td></tr><tr><td>Food Costs</td><td class='n'>$20,528.57</td><td class='n muted'>$25,689.82</td><td class='n muted'>($5,161.25)</td><td class='n muted'>-20.1%</td></tr><tr><td>Rent</td><td class='n'>$6,500.00</td><td class='n muted'>$6,500.00</td><td class='n muted'>$0.00</td><td class='n muted'>+0.0%</td></tr><tr><td>Payroll Taxes</td><td class='n'>$6,333.67</td><td class='n muted'>$6,228.92</td><td class='n muted'>$104.75</td><td class='n muted'>+1.7%</td></tr><tr><td>Utilities</td><td class='n'>$2,479.67</td><td class='n muted'>$2,189.22</td><td class='n muted'>$290.45</td><td class='n muted'>+13.3%</td></tr><tr><td>Insurance</td><td class='n'>$698.58</td><td class='n muted'>$698.58</td><td class='n muted'>$0.00</td><td class='n muted'>+0.0%</td></tr><tr><td>Repairs</td><td class='n'>$648.31</td><td class='n muted'>$161.28</td><td class='n muted'>$487.03</td><td class='n muted'>+302.0%</td></tr><tr><td>Supplies</td><td class='n'>$135.68</td><td class='n muted'>$889.06</td><td class='n muted'>($753.38)</td><td class='n muted'>-84.7%</td></tr><tr><td>Bank and Card Fees</td><td class='n'>$25.00</td><td class='n muted'>$25.00</td><td class='n muted'>$0.00</td><td class='n muted'>+0.0%</td></tr><tr><td>Equipment</td><td class='n'>$0.00</td><td class='n muted'>$2,180.00</td><td class='n muted'>($2,180.00)</td><td class='n muted'>-100.0%</td></tr><tr><td>Uncategorized</td><td class='n'>$0.00</td><td class='n muted'>$1,240.00</td><td class='n muted'>($1,240.00)</td><td class='n muted'>-100.0%</td></tr>
+<tr class="total"><td>Total money out</td><td class="n">$60,292.27</td><td class='n muted'>$68,752.45</td><td class='n muted'>($8,460.18)</td><td></td></tr></table></div>
+
+<h2>Cash</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th class="n">Start of month</th><th class="n">End of month</th></tr>
+<tr><td>Business checking</td><td class="n">$45,969.75</td><td class="n">$48,891.66</td></tr>
+<tr><td>Owed on business credit card</td><td class="n">$15,895.16</td><td class="n">$3,721.97</td></tr>
+</table></div>
+<p class="small">Change in cash after the card balance: <b>$15,095.10</b>. That equals net profit of $15,182.52, minus owner draws (personal purchases) of $87.42. Card payments from checking are transfers and are not counted as expenses.</p>
+
+<h2>Things to look into</h2><ul class="list"><li><span class='tag'>big change</span>Equipment spending went down by $2,180.00, from $2,180.00 last month to $0.00 this month, a change of 100.0%.</li><li><span class='tag'>big change</span>Food Costs went down by $5,161.25, from $25,689.82 last month to $20,528.57 this month, a change of 20.1%.</li><li><span class='tag'>big change</span>Supplies spending went down by $753.38, from $889.06 last month to $135.68 this month, a change of 84.7%.</li><li><span class='tag'>waiting for review</span>There are 4 transactions totaling $365.80 waiting for review.</li><li><span class='tag'>personal purchases</span>One purchase totaling $87.42 looks personal and has been set aside as an owner draw.</li><li><span class='tag'>possible duplicates</span>One charge totaling $31.89 may be a duplicate and needs a quick check.</li><li><span class='tag'>refunds</span>One refund totaling $214.60 came back to the business this month.</li></ul>
+
+<h2>Questions for the client</h2><ol class="qs"><li>We see a charge of $31.89 on Oct 10 from AMZN Mktp US*KZMPJRHT. Could you confirm this was a real purchase for the restaurant?</li><li>There is another charge of $31.89 on Oct 10 from AMZN Mktp US*KZMPJRHT. Was this a separate purchase, or was it charged twice by mistake?</li><li>We see $214.60 coming back on Oct 11 from SQ *SYSCO FOODS 8834 RETURN. Could you confirm this was a refund for returned food items?</li><li>Was the $87.42 purchase at TARGET 0001272 SLO on Oct 19 a personal purchase, or was it for the restaurant?</li></ol>
+
+<footer>Prepared by Petra Consulting AI from bank and credit card statements that tie out to the cent. Every number was calculated by code.
+Estimated bookkeeping time saved this run: 7.0 hours.
+Report report-20261116-202300, from sorter run run-20261116-200008.</footer>
+</div></body></html>
