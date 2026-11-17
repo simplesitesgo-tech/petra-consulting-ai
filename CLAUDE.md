@@ -103,6 +103,8 @@ petra-consulting-ai/
       settings.json          AI model, ratios by business type, big change thresholds
     lead-agent/
       INSTRUCTIONS.md        The Lead Agent's SOP (approved): one per client, the communication point for its team
+      lead_agent.py          The Lead Agent (./petra lead CLIENT): tools, numbers check, chat
+      onboarding.py          The onboarding interview (./petra onboard CLIENT)
       PLAYBOOK-FORMAT.md     What a client playbook holds, and the safety floor no playbook can change
       ONBOARDING-QUESTIONS.md  The 22 onboarding interview questions
     master-agent/
@@ -118,6 +120,7 @@ petra-consulting-ai/
       playbook.json          How this client runs its money and its special rules (approved changes only)
       playbook.md            The same playbook in plain English
       playbook-changes.csv   Every suggested playbook change and who approved or rejected it
+      conversations/         Saved Lead Agent conversations and onboarding interviews
       bank-files/            Standard monthly statements (checking_YYYY-MM.csv, credit-card_YYYY-MM.csv)
         downloads/           Inbox for bank downloads (checking/, credit-card/)
         statement-balances.csv  Beginning and ending balance from each PDF statement
@@ -135,6 +138,7 @@ petra-consulting-ai/
     review_desk.py           Review Desk: a human approves or fixes Needs Review items (./petra review CLIENT)
     review_core.py           The one set of review rules shared by the Review Desk and the dashboard
     playbook.py              Client playbooks: suggest, safety-floor check, human approval, apply
+    client_status.py         Each client's monthly stage and blockers, calculated by code (Leads, Master, dashboard)
     bank_formats.py          Reads Chase, Bank of America, and Wells Fargo download layouts (writes fake ones for tests)
     import_bank_files.py     Bank import: downloads + PDF balances become standard monthly files (./petra import CLIENT)
   tests/                     Tests that compare agent results to answer keys
@@ -145,6 +149,7 @@ petra-consulting-ai/
     test_report_writer.py    Report Writer tests (AI stand-ins that misbehave on purpose)
     test_dashboard.py        Dashboard tests, including its safety rules
     test_playbook.py         Playbook tests: every safety-floor rule, and agents following approved changes
+    test_lead_agent.py       Lead Agent tests: tools, numbers check, safety floor, confirm step, privacy, onboarding
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

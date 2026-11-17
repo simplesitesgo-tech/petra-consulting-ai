@@ -1,0 +1,258 @@
+"""
+Petra Consulting AI: onboarding interview (Lead Agent)
+
+The Lead Agent asks the questions in ONBOARDING-QUESTIONS.md one at a time. A
+Petra accountant answers. Then the Lead drafts the client's playbook as a list of
+suggested changes, and the accountant approves or rejects each one.
+
+HOW TO RUN (from the petra-consulting-ai folder in Terminal):
+    ./petra onboard marias-tacos                         an existing (fake) client
+    ./petra onboard "Sunrise Bakery" --type restaurant   a brand new fake client folder
+"""
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+from typing import List, Optional
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+import playbook  # noqa: E402
+import petra_common  # noqa: E402
+from petra_common import AuditLog, StopRun, load_chart, load_client_info, load_env, no_em_dashes  # noqa: E402
+
+AGENT = "Lead Agent"
+MODEL = "claude-opus-5-5"
+SKIP_WORDS = ("skip", "don't know", "dont know", "not sure", "unknown", "n/a", "later")
+
+
+def questions():
+    """Reads the approved question list straight from ONBOARDING-QUESTIONS.md, so there is one source of truth."""
+    out = []
+    topic = ""
+    for line in (HERE / "ONBOARDING-QUESTIONS.md").read_text().splitlines():
+        if line.startswith("## ") and line[3:].strip() != "After the interview":
+            topic = line[3:].strip()
+        m = re.match(r"\|\s*(\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", line)
+        if m and topic:
+            out.append({"n": int(m.group(1)), "topic": topic, "question": m.group(2), "fills": m.group(3)})
+    return out
+
+
+def sensitive_problem(text):
+    for pattern, what in playbook.SENSITIVE:
+        if pattern.search(text or ""):
+            return what
+    return None
+
+
+def new_client_folder(name, business_type):
+    """A brand new FAKE client folder from the template (no statements yet)."""
+    from make_fake_client import CHARTS, TEMPLATE, slugify
+    slug = slugify(name)
+    folder = petra_common.CLIENTS / slug
+    if folder.exists():
+        return folder
+    chart = CHARTS / f"{business_type}.csv"
+    if not chart.exists():
+        options = ", ".join(sorted(p.stem for p in CHARTS.glob("*.csv")))
+        raise StopRun(f"No chart of accounts for '{business_type}'. Available: {options}")
+    shutil.copytree(TEMPLATE, folder)
+    (folder / "README.md").unlink(missing_ok=True)
+    shutil.copyfile(chart, folder / "chart-of-accounts.csv")
+    label = {"restaurant": "Restaurant", "contractor": "Contractor"}.get(business_type, business_type.title())
+    (folder / "client-info.json").write_text(json.dumps({
+        "client_name": name, "business_type": label, "location": "", "employees": 0,
+        "is_fake_test_client": True, "notes": "Fake test client created by onboarding."}, indent=2) + "\n")
+    return folder
+
+
+class Onboarding:
+    def __init__(self, folder, person, ask, say, client=None, model=MODEL):
+        info = load_client_info(folder)
+        if info.get("is_fake_test_client") is not True:
+            raise StopRun("Onboarding only runs on fake test clients until the owner says otherwise in writing.")
+        if not (person or "").strip():
+            raise StopRun("Please enter your name first. It goes in the audit trail.")
+        self.folder, self.person, self.ask, self.say = folder, person.strip(), ask, say
+        self.business_type = info.get("business_type", "Small business")
+        self.model = model
+        self._client = client
+        self.run_id = "onboard-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+        self.log = AuditLog(folder, AGENT, self.run_id)
+        self.transcript = folder / "conversations" / f"{self.run_id}.jsonl"
+        self.transcript.parent.mkdir(exist_ok=True)
+        self.answers = []
+
+    def client(self):
+        if self._client is None:
+            import anthropic
+            load_env()
+            if not os.environ.get("ANTHROPIC_API_KEY"):
+                raise StopRun("No Anthropic API key found. Run: ./petra set-key")
+            self._client = anthropic.Anthropic()
+        return self._client
+
+    def _save(self, **row):
+        with open(self.transcript, "a") as f:
+            f.write(json.dumps({"at": dt.datetime.now().isoformat(timespec="seconds"), **row}) + "\n")
+
+    def _answer(self, prompt):
+        """Asks until the answer has no account numbers, tax IDs, or passwords (those never reach the AI)."""
+        while True:
+            a = no_em_dashes(self.ask(prompt).strip())
+            problem = sensitive_problem(a)
+            if not problem:
+                return a
+            self.say(f"  That looks like it contains {problem}. Playbooks never store those, so it was not saved "
+                     "or sent anywhere. Please answer without it.")
+
+    def _follow_up(self, q, answer):
+        from pydantic import BaseModel
+
+        class Check(BaseModel):
+            clear: bool
+            follow_up: str
+
+        r = self.client().beta.messages.parse(
+            model=self.model, max_tokens=2000, output_format=Check,
+            output_config={"effort": "low"}, betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            system=("You help a bookkeeper onboard a small business client. Decide if the answer to the onboarding "
+                    "question is clear and complete enough to write bookkeeping rules from. If not, write ONE short, "
+                    "friendly follow-up question. If it is clear, set clear to true and follow_up to an empty string. "
+                    "No em dashes."),
+            messages=[{"role": "user", "content": f"Business type: {self.business_type}\nQuestion: {q['question']}\nAnswer: {answer}"}])
+        if r.stop_reason == "refusal" or r.parsed_output is None:
+            return None
+        out = r.parsed_output
+        return None if out.clear or not out.follow_up.strip() else no_em_dashes(out.follow_up.strip())
+
+    def _draft(self):
+        from pydantic import BaseModel
+
+        class Change(BaseModel):
+            type: str
+            reason: str
+            section: Optional[str] = None
+            field: Optional[str] = None
+            value: Optional[str] = None
+            vendor: Optional[str] = None
+            category: Optional[str] = None
+            note: Optional[str] = None
+            agent: Optional[str] = None
+            on: Optional[bool] = None
+            category_type: Optional[str] = None
+            description: Optional[str] = None
+            rename_from: Optional[str] = None
+            rename_to: Optional[str] = None
+            text: Optional[str] = None
+
+        class Draft(BaseModel):
+            changes: List[Change]
+
+        fields = {k: v for k, v in playbook.TEXT_SECTIONS.items()}
+        system = (
+            "You are the Lead Agent drafting a client's bookkeeping playbook from an onboarding interview. "
+            "Turn the answers into a list of separate changes. Only use what the answers say; never invent facts. "
+            "Change types: set_text (section and field from the allowed list, value = a short plain English summary); "
+            "set_threshold (field large_purchase_amount or large_new_vendor_amount, value = whole dollars, between 1000 and 50000, "
+            "new vendor amount never above the large purchase amount); add_vendor_rule (vendor = how it appears on statements, "
+            "category = exactly one from the chart, note); set_team (agent importer, sorter, or report_writer; on true or false; "
+            "never turn the sorter off); add_category (category, category_type Income, Cost of Goods Sold, Expense, or Equity, "
+            "description); rename_category (rename_from, rename_to; never Owner Personal (Not Business), Credit Card Payment "
+            "(Transfer), or Uncategorized); add_open_question (text) for every skipped or unclear answer. "
+            "Never put account numbers, tax IDs, or passwords in any change. Never make a vendor rule for payment apps "
+            "(Venmo, Zelle, PayPal, Cash App, Apple Cash). Give each change a one-sentence reason that cites the answer. No em dashes.")
+        user = json.dumps({"business_type": self.business_type, "allowed_text_fields": fields,
+                           "chart_of_accounts": list(load_chart(self.folder)), "answers": self.answers}, indent=1)
+        r = self.client().beta.messages.parse(
+            model=self.model, max_tokens=16000, output_format=Draft, output_config={"effort": "high"},
+            betas=["server-side-fallback-2026-07-01"], fallbacks="default", system=system,
+            messages=[{"role": "user", "content": user}])
+        if r.stop_reason == "refusal" or r.parsed_output is None:
+            raise StopRun("The AI could not draft the playbook. The answers are saved; try again later.")
+        out = []
+        for c in r.parsed_output.changes:
+            d = {k: v for k, v in c.model_dump().items() if v is not None and k != "reason"}
+            if "rename_from" in d:
+                d["from"] = d.pop("rename_from")
+            if "rename_to" in d:
+                d["to"] = d.pop("rename_to")
+            out.append((d, c.reason))
+        return out
+
+    def run(self):
+        qs = questions()
+        self.log.write("Onboarding started", f"{len(qs)} questions, answered by {self.person}")
+        self.say(f"\nOnboarding interview: {len(qs)} questions. Type 'skip' or 'don't know' for anything not known yet.\n")
+        for q in qs:
+            self.say(f"[{q['topic']}] Question {q['n']} of {len(qs)}")
+            a = self._answer(f"{q['question']}\n> ")
+            entry = {"n": q["n"], "topic": q["topic"], "question": q["question"], "answer": a}
+            if a and not a.lower().startswith(SKIP_WORDS):
+                follow = self._follow_up(q, a)
+                if follow:
+                    entry["follow_up"] = follow
+                    entry["follow_up_answer"] = self._answer(f"  Lead: {follow}\n> ")
+            else:
+                entry["answer"] = "(skipped, not known yet)"
+            self.answers.append(entry)
+            self._save(**entry)
+        self.log.write("Interview finished", f"{len(self.answers)} answers saved in {self.transcript.name}")
+
+        self.say("\nDrafting the playbook from your answers...")
+        draft = self._draft()
+        suggested, refused = [], []
+        for change, reason in draft:
+            try:
+                suggested.append(playbook.suggest(self.folder, change, reason, f"Lead Agent (onboarding with {self.person})", log=self.log))
+            except StopRun as e:
+                refused.append((change, str(e)))
+        for change, why in refused:
+            self.log.write("Draft change refused by the safety floor", f"{json.dumps(change)[:200]} | {why}")
+        self.say(f"\nThe Lead drafted {len(suggested)} playbook changes." +
+                 (f" Code refused {len(refused)} that broke the safety floor." if refused else ""))
+        approved = 0
+        for s in suggested:
+            yes = self.ask(f"\n  {s['text']}\n  Approve? [Y/N, or L for later]: ").strip().upper()
+            if yes in ("Y", "N"):
+                res = playbook.decide(self.folder, s["change_id"], yes == "Y", self.person, agent=AGENT, log=self.log)
+                approved += res["status"] == "approved"
+        pb = playbook.load(self.folder)
+        self.log.write("Onboarding finished", f"{approved} changes approved, playbook version {pb['version']}")
+        self.say(f"\nDone. {approved} changes approved. The playbook is now version {pb['version']}. "
+                 f"Read it in {self.folder.name}/playbook.md.")
+        return {"suggested": suggested, "refused": refused, "approved": approved, "version": pb["version"]}
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Onboard a (fake) client with the Lead Agent.")
+    ap.add_argument("client", help="A client folder name, or a new client's name in quotes")
+    ap.add_argument("--type", default=None, help="For a new client: restaurant or contractor")
+    args = ap.parse_args()
+    try:
+        folder = petra_common.CLIENTS / args.client
+        if not folder.exists():
+            if not args.type:
+                raise StopRun("That client does not exist yet. Add --type restaurant or --type contractor to create it.")
+            folder = new_client_folder(args.client, args.type)
+            print(f"Created a new FAKE client folder: clients/{folder.name}")
+        person = input("Your name (for the audit trail): ").strip()
+        Onboarding(folder, person, ask=input, say=print).run()
+    except StopRun as e:
+        print(f"\nSTOPPED: {e}")
+        sys.exit(1)
+    except KeyboardInterrupt:
+        print("\nStopped. Answers so far are saved in the client's conversations folder.")
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "tools"))
+    main()
