@@ -1,0 +1,417 @@
+/* Petra Consulting AI dashboard. Plain JavaScript, no build step. */
+(function () {
+  'use strict';
+
+  var state = { overview: null, client: null, slug: null, logSince: -1, poll: null, lastDecisionAt: Date.now(), editing: null, report: null };
+  var main = document.getElementById('main');
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- small helpers ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function money(cents) {
+    var neg = cents < 0, a = Math.abs(Math.round(cents));
+    var s = '$' + Math.floor(a / 100).toLocaleString('en-US') + '.' + String(a % 100).padStart(2, '0');
+    return neg ? '(' + s + ')' : s;
+  }
+  function amountToCents(text) { return Math.round(parseFloat(String(text).replace(/[$,]/g, '')) * 100); }
+  function niceDate(iso) { var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function time(iso) { return (iso || '').slice(11, 16); }
+  function api(path, body) {
+    var opts = body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Petra-Request': '1' }, body: JSON.stringify(body) } : {};
+    return fetch(path, opts).then(function (r) {
+      return r.json().then(function (data) { if (!r.ok) throw new Error(data.error || 'Something went wrong.'); return data; });
+    });
+  }
+  function toast(msg, bad) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast' + (bad ? ' bad' : ''); t.hidden = false;
+    clearTimeout(toast.timer); toast.timer = setTimeout(function () { t.hidden = true; }, 4200);
+  }
+
+  // ---------- modal ----------
+  function modal(title, bodyHtml, okLabel, onOk, cancelLabel) {
+    var m = document.getElementById('modal');
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').innerHTML = bodyHtml;
+    var ok = document.getElementById('modal-ok'), cancel = document.getElementById('modal-cancel');
+    ok.textContent = okLabel || 'OK'; cancel.textContent = cancelLabel || 'Cancel';
+    m.hidden = false;
+    var input = m.querySelector('input'); (input || ok).focus();
+    function close() { m.hidden = true; ok.onclick = null; cancel.onclick = null; document.removeEventListener('keydown', key); }
+    function key(e) { if (e.key === 'Escape') close(); if (e.key === 'Enter' && input) ok.click(); }
+    document.addEventListener('keydown', key);
+    cancel.onclick = close;
+    ok.onclick = function () { if (onOk(m) !== false) close(); };
+  }
+
+  // ---------- reviewer name ----------
+  function reviewer() { return store('petra-reviewer') || ''; }
+  function showReviewer() { document.getElementById('reviewer-name').textContent = reviewer() || 'not set'; }
+  function askName(then) {
+    modal('Who is reviewing?', '<p>Your name goes in the audit trail next to every decision.</p><input type="text" id="name-input" autocomplete="name" value="' + esc(reviewer()) + '">',
+      'Save name', function (m) {
+        var v = m.querySelector('#name-input').value.trim();
+        if (!v) { toast('Please type your name.', true); return false; }
+        store('petra-reviewer', v); showReviewer(); if (then) then(); return true;
+      });
+  }
+  function needName(then) { if (reviewer()) then(); else askName(then); }
+
+  // ---------- count up ----------
+  function countUp(root) {
+    root.querySelectorAll('[data-count]').forEach(function (el) {
+      var end = parseFloat(el.dataset.count), kind = el.dataset.kind;
+      var fmt = function (v) {
+        if (kind === 'money') return money(v);
+        if (kind === 'pct') return v.toFixed(1) + '%';
+        if (kind === 'hours') return v.toFixed(1);
+        if (kind === 'sec') return v.toFixed(1) + 's';
+        return Math.round(v).toLocaleString('en-US');
+      };
+      if (REDUCED || !isFinite(end)) { el.textContent = fmt(end); return; }
+      var t0 = performance.now(), dur = 1200;
+      (function step(t) {
+        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+        el.textContent = fmt(end * e);
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+    requestAnimationFrame(function () {
+      root.querySelectorAll('.bar-fill[data-w]').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
+    });
+  }
+
+  // ---------- orbs ----------
+  function eyes(status) {
+    if (status === 'complete') return '<path class="eye" d="M28 50 q8 -9 16 0"/><path class="eye" d="M56 50 q8 -9 16 0"/>';
+    if (status === 'running') return '<circle class="eye-dot" cx="38" cy="47" r="5"/><circle class="eye-dot" cx="62" cy="47" r="5"/><path class="eye" d="M30 37 l14 3"/><path class="eye" d="M70 37 l-14 3"/>';
+    if (status === 'review') return '<circle class="eye-dot" cx="40" cy="52" r="5.5"/><circle class="eye-dot" cx="64" cy="52" r="5.5"/>';
+    if (status === 'problem') return '<circle class="eye-dot" cx="38" cy="50" r="5"/><circle class="eye-dot" cx="62" cy="50" r="5"/><path class="eye" d="M28 36 l14 -5"/><path class="eye" d="M72 36 l-14 -5"/><path class="eye" d="M42 68 q8 -6 16 0"/>';
+    if (status === 'soon') return '';
+    return '<path class="eye" d="M29 50 q7 5 14 0"/><path class="eye" d="M57 50 q7 5 14 0"/>';
+  }
+  function orb(status, extra) {
+    return '<div class="orb s-' + status + (extra ? ' ' + extra : '') + '" role="img" aria-label="' + statusWord(status) + '"><div class="swirl"></div><svg viewBox="0 0 100 100" aria-hidden="true">' + eyes(status) + '</svg></div>';
+  }
+  function statusWord(s) { return { complete: 'Complete', running: 'Running', review: 'Needs review', problem: 'Problem', idle: 'Not run yet', soon: 'Coming soon' }[s] || s; }
+  function statusTag(s) {
+    var cls = { complete: 'tag-teal', running: 'tag-blue', review: 'tag-gold', problem: 'tag-red' }[s] || '';
+    return '<span class="tag ' + cls + '">' + statusWord(s) + '</span>';
+  }
+
+  // ---------- sidebar ----------
+  function renderSidebar() {
+    var o = state.overview; if (!o) return;
+    document.getElementById('client-list').innerHTML = o.clients.map(function (c) {
+      var dots = c.agents.filter(function (a) { return a.status !== 'soon'; }).map(function (a) { return '<span class="mini-orb s-' + a.status + '" title="' + esc(a.name + ': ' + statusWord(a.status)) + '"></span>'; }).join('');
+      return '<a class="client-link' + (state.slug === c.slug ? ' active' : '') + '" href="#client-' + esc(c.slug) + '"><span>' + esc(c.name) + '</span><span class="mini-orbs">' + dots + '</span></a>';
+    }).join('');
+    document.getElementById('nav-overview').classList.toggle('active', !state.slug);
+  }
+
+  // ---------- firm overview ----------
+  function renderOverview() {
+    var o = state.overview, t = o.totals;
+    var ran = o.clients.filter(function (c) { return c.has_run; });
+    var a = t.assumptions || {};
+    var assume = 'Estimate: ' + (a.minutes_per_transaction_by_hand || '?') + ' min per transaction and ' + (a.minutes_per_statement_tie_out_by_hand || '?') + ' min per statement tie-out by hand, minus time to review flagged items. Switches to measured once real review times exist.';
+    var maxHours = Math.max.apply(null, ran.map(function (c) { return c.hours_saved || 0; }).concat([1]));
+    var hoursBars = ran.map(function (c) {
+      return '<div class="bar-row"><span class="bar-name">' + esc(c.name) + '</span><div class="bar-track"><div class="bar-fill" style="--fill: var(--status-complete)" data-w="' + (100 * (c.hours_saved || 0) / maxHours).toFixed(1) + '"></div></div><span class="bar-val">' + (c.hours_saved || 0).toFixed(1) + ' h</span></div>';
+    }).join('');
+    var accBars = ran.map(function (c) {
+      var v = c.accuracy ? c.accuracy.accuracy : null;
+      return '<div class="bar-row"><span class="bar-name">' + esc(c.name) + '</span><div class="bar-track"><div class="bar-fill" style="--fill: var(--gold)" data-w="' + (v == null ? 0 : v) + '"></div></div><span class="bar-val">' + (v == null ? 'not tested' : v.toFixed(1) + '%') + '</span></div>';
+    }).join('');
+    var p = t.problems || {};
+    var pc = function (k) { return p[k] || { count: 0, cents: 0 }; };
+    main.innerHTML =
+      '<div class="page fade-in">' +
+      '<section><div class="section-label">Firm overview</div><h1 class="page-title">Petra Consulting AI</h1>' +
+      '<p class="lede">Bookkeeping agents with a human review step. Every statement ties out to the cent, code does all the math, and anything uncertain comes to a person.</p>' +
+      '<div class="tags"><span class="tag">All clients shown are fake test clients</span></div></section>' +
+      '<section class="stats" aria-label="Firm results">' +
+        '<div class="stat hero"><span class="stat-number" data-count="' + t.hours_saved + '" data-kind="hours">0</span><span class="stat-label">Hours saved <span class="tag tag-gold badge" title="' + esc(assume) + '">' + t.hours_basis + '</span></span></div><div class="stat-divider"></div>' +
+        '<div class="stat"><span class="stat-number" ' + (t.accuracy == null ? '>not tested' : 'data-count="' + t.accuracy + '" data-kind="pct">0') + '</span><span class="stat-label">Categories correct (' + (t.graded_transactions || 0).toLocaleString() + ' graded), ' + t.dangerous + ' dangerous misses</span></div><div class="stat-divider"></div>' +
+        '<div class="stat"><span class="stat-number" data-count="' + t.problems_cents + '" data-kind="money">0</span><span class="stat-label">Problems caught: ' + pc('duplicates').count + ' duplicates, ' + pc('personal').count + ' personal, ' + pc('refunds').count + ' refunds</span></div><div class="stat-divider"></div>' +
+        '<div class="stat"><span class="stat-number" ' + (t.seconds_per_month == null ? '>none yet' : 'data-count="' + t.seconds_per_month + '" data-kind="sec">0') + '</span><span class="stat-label">To sort one month of books</span></div>' +
+      '</section>' +
+      '<section class="grid-2">' +
+        '<div class="card teal"><div class="chart-title">Hours saved by client <span class="tag tag-gold badge" title="' + esc(assume) + '">' + t.hours_basis + '</span></div><div class="bars">' + (hoursBars || '<p class="muted">No sorter runs yet.</p>') + '</div><p class="chart-note">By hand: about ' + t.manual_hours.toFixed(1) + ' hours. With Petra AI: the review list only.</p></div>' +
+        '<div class="card gold"><div class="chart-title">Accuracy by client</div><div class="bars">' + (accBars || '<p class="muted">No graded runs yet.</p>') + '</div><p class="chart-note">Graded against answer keys for fake test clients. Every wrong answer so far was sent to a person.</p></div>' +
+      '</section>' +
+      '<section><div class="section-label">Clients</div><div class="grid-3">' + o.clients.map(clientCard).join('') + '</div></section>' +
+      '</div>';
+    countUp(main);
+  }
+  function clientCard(c) {
+    var orbs = c.agents.filter(function (a) { return a.status !== 'soon'; }).map(function (a) { return '<span title="' + esc(a.name + ': ' + statusWord(a.status)) + '">' + orb(a.status, 'mini') + '</span>'; }).join('');
+    return '<a class="card navy lift client-card" href="#client-' + esc(c.slug) + '"><h3>' + esc(c.name) + '</h3><div class="meta">' + esc(c.business_type) + ', ' + esc(c.location) + '</div>' +
+      '<div class="orb-row">' + orbs + '</div><div class="kv">' +
+      '<span>Hours saved</span><b>' + (c.hours_saved == null ? 'none yet' : c.hours_saved.toFixed(1)) + '</b>' +
+      '<span>Transactions</span><b>' + (c.transactions || 0).toLocaleString() + '</b>' +
+      '<span>Waiting for review</span><b>' + c.open_review + '</b>' +
+      '<span>Accuracy</span><b>' + (c.accuracy ? c.accuracy.accuracy.toFixed(1) + '%' : 'not tested') + '</b></div>' +
+      '<span class="arrow-link">Open client <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>';
+  }
+
+  // ---------- client page ----------
+  function renderClient() {
+    var c = state.client;
+    var a = c.assumptions || {};
+    var assume = 'Estimate: ' + (a.minutes_per_transaction_by_hand || '?') + ' min per transaction, ' + (a.minutes_per_statement_tie_out_by_hand || '?') + ' min per statement tie-out by hand, and ' + (c.review_minutes_per_item || '?') + ' min per review item.';
+    main.innerHTML =
+      '<div class="page fade-in">' +
+      '<section><div class="section-label">Client</div><h1 class="page-title">' + esc(c.name) + '</h1>' +
+      '<div class="tags">' + (c.fake ? '<span class="tag">Fake test client</span>' : '') + '<span class="tag">' + esc(c.business_type) + '</span><span class="tag">' + esc(c.location) + '</span></div></section>' +
+      (c.blocked && c.blocked.length ? '<div class="banner"><b>The last sorter run stopped.</b> ' + esc(c.blocked.join(' ')) + '</div>' : '') +
+      '<section class="stats" aria-label="Client results">' +
+        '<div class="stat hero"><span class="stat-number" ' + (c.hours_saved == null ? '>none yet' : 'data-count="' + c.hours_saved + '" data-kind="hours">0') + '</span><span class="stat-label">Hours saved <span class="tag tag-gold badge" title="' + esc(assume) + '">' + c.hours_basis + '</span></span></div><div class="stat-divider"></div>' +
+        '<div class="stat"><span class="stat-number" data-count="' + (c.transactions || 0) + '" data-kind="int">0</span><span class="stat-label">Transactions sorted</span></div><div class="stat-divider"></div>' +
+        '<div class="stat"><span class="stat-number" data-count="' + c.open_review + '" data-kind="int">0</span><span class="stat-label">Waiting for review' + (c.asked_client ? ' (' + c.asked_client + ' on the client)' : '') + '</span></div><div class="stat-divider"></div>' +
+        '<div class="stat"><span class="stat-number">' + (c.tie_out_passed === true ? 'Passed' : c.tie_out_passed === false ? 'Failed' : 'Not run') + '</span><span class="stat-label">Tie-out to the cent</span></div><div class="stat-divider"></div>' +
+        '<div class="stat"><span class="stat-number" ' + (c.accuracy ? 'data-count="' + c.accuracy.accuracy + '" data-kind="pct">0' : '>not tested') + '</span><span class="stat-label">Accuracy on test data' + (c.accuracy && !c.accuracy.is_latest_run ? ' (earlier run)' : '') + '</span></div>' +
+      '</section>' +
+      '<section><div class="head-row"><div><div class="section-label">Agents</div><h2 class="section-title">The team on this client</h2></div></div>' +
+        '<div class="card navy" id="agents"></div></section>' +
+      '<section id="review-section"></section>' +
+      '<section class="grid-2">' +
+        '<div><div class="section-label">Monthly reports</div><div class="card gold" id="reports"></div></div>' +
+        '<div><div class="section-label">Activity log</div><div class="card teal"><ul class="log" id="log"></ul></div></div>' +
+      '</section></div>';
+    renderAgents(); renderReview(); renderReports(); renderLog(c.log, false);
+    countUp(main);
+  }
+
+  function renderAgents() {
+    var c = state.client, el = document.getElementById('agents'); if (!el) return;
+    var core = c.agents.filter(function (a) { return a.status !== 'soon'; });
+    var soon = c.agents.filter(function (a) { return a.status === 'soon'; });
+    var busy = c.agents.some(function (a) { return a.status === 'running'; });
+    el.innerHTML = '<div class="pipeline">' + core.map(function (a) {
+      var btn = a.action ? '<button type="button" class="btn-outline btn-small" data-run="' + a.action + '"' + (busy ? ' disabled' : '') + '>' + esc(a.action_label) + '</button>' : (a.key === 'review' && c.open_review ? '<a class="btn-outline btn-small" href="#review-section">Review now</a>' : '');
+      return '<div class="agent' + (a.status === 'running' ? ' flow-in' : '') + '">' + orb(a.status) +
+        '<div class="agent-name">' + esc(a.name) + '</div><div class="agent-role">' + esc(a.role) + '</div>' +
+        '<div class="bubble">' + esc(a.says) + '</div>' +
+        (a.status === 'running' ? '<div class="step"><span class="pulse"></span>' + esc(a.step || 'Working') + '</div>' : statusTag(a.status)) +
+        (a.detail ? '<div class="detail">' + esc(a.detail) + '</div>' : '') + btn + '</div>';
+    }).join('') + '</div>' +
+    '<div class="soon-row">' + soon.map(function (a) { return '<div class="soon">' + orb('soon', 'mini') + '<span><b>' + esc(a.name) + '</b>' + esc(a.role) + '. Coming soon.</span></div>'; }).join('') + '</div>';
+    el.querySelectorAll('[data-run]').forEach(function (b) { b.onclick = function () { confirmRun(b.dataset.run); }; });
+  }
+
+  function confirmRun(agent) {
+    var words = {
+      sort: ['Run the Sorter?', 'The Sorter ties out every statement, then categorizes every transaction. New vendors are sent to the AI, which costs a few cents.', 'Run sorter'],
+      report: ['Write the monthly report?', 'The Report Writer ties out the latest month, calculates every number, and asks the AI to write the sentences. It costs a few cents. The report is a draft for review.', 'Write report'],
+      import: ['Import bank downloads?', 'The Importer reads the bank downloads and ties every statement out to the PDF balances. If anything is off, it stops and imports nothing. No AI is used.', 'Import'],
+    }[agent];
+    modal(words[0], '<p>' + esc(words[1]) + '</p>', words[2], function () {
+      api('/api/clients/' + state.slug + '/run', { agent: agent }).then(function () { toast('Started. Watch the agent work.'); refreshClient(); }).catch(function (e) { toast(e.message, true); });
+    });
+  }
+
+  // ---------- review table ----------
+  function renderReview() {
+    var c = state.client, el = document.getElementById('review-section'); if (!el) return;
+    var items = c.review || [];
+    var safe = items.filter(function (r) { return r.safe; });
+    var head = '<div class="head-row"><div><div class="section-label">Needs review</div><h2 class="section-title">' +
+      (items.length ? items.length + ' item' + (items.length === 1 ? '' : 's') + ' need a person' : 'All caught up') + '</h2></div>' +
+      (safe.length ? '<button type="button" class="btn-primary btn-small" id="safe-btn">Approve all safe ones (' + safe.length + ')</button>' : '') + '</div>';
+    if (!items.length) {
+      el.innerHTML = head + '<div class="card teal empty">Nothing is waiting. Run the Sorter again after new statements arrive.</div>';
+      return;
+    }
+    el.innerHTML = head + '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th class="amt">Amount</th><th>Suggested</th><th></th></tr></thead><tbody>' +
+      items.map(function (r) {
+        var cents = amountToCents(r.amount);
+        var editing = state.editing === r.id;
+        var row = '<tr class="item" data-id="' + esc(r.id) + '"><td class="muted small">' + esc(niceDate(r.date)) + '<br>' + esc(r.account === 'card' ? 'Card' : 'Checking') + '</td>' +
+          '<td><div class="desc">' + esc(r.description) + '</div><div class="why">' + esc(r.why) + '</div>' +
+          (r.asked ? '<span class="tag tag-blue" style="margin-top:6px">Waiting on client' + (r.asked_note ? ': ' + esc(r.asked_note) : '') + '</span>' : '') + '</td>' +
+          '<td class="amt">' + money(cents) + '</td>' +
+          '<td>' + esc(r.suggested) + '<div class="muted small">' + esc(r.confidence) + ' confidence</div></td>' +
+          '<td><div class="actions">' +
+            '<button type="button" class="btn-primary btn-small" data-act="approve"' + (r.suggested === 'Uncategorized' ? ' disabled title="Pick a category with Edit"' : '') + '>Approve</button>' +
+            '<button type="button" class="btn-outline btn-small" data-act="edit">' + (editing ? 'Close' : 'Edit') + '</button>' +
+            (r.asked ? '' : '<button type="button" class="btn-outline btn-small" data-act="ask">Ask client</button>') +
+          '</div></td></tr>';
+        if (editing) {
+          row += '<tr class="edit-row"><td colspan="5"><div class="edit-form">' +
+            '<label for="cat-' + esc(r.id) + '">Category<select id="cat-' + esc(r.id) + '">' + c.categories.map(function (k) { return '<option' + (k === r.suggested ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></label>' +
+            '<label for="note-' + esc(r.id) + '">Note (optional)<input type="text" id="note-' + esc(r.id) + '" maxlength="300" placeholder="For example: walk-in cooler repair, per the owner"></label>' +
+            '<div class="full"><label class="check"><input type="checkbox" id="rem-' + esc(r.id) + '"> Use this category for this vendor from now on (only if the vendor is always this category)</label>' +
+            '<button type="button" class="btn-primary btn-small" data-act="save">Save category</button></div></div></td></tr>';
+        }
+        return row;
+      }).join('') + '</tbody></table></div>';
+    el.querySelectorAll('tr.item').forEach(function (tr) {
+      var id = tr.dataset.id;
+      tr.querySelectorAll('[data-act]').forEach(function (b) {
+        b.onclick = function () {
+          var act = b.dataset.act;
+          if (act === 'edit') { state.editing = state.editing === id ? null : id; renderReview(); return; }
+          if (act === 'approve') return decide(id, { action: 'approve' });
+          if (act === 'ask') return askClient(id);
+        };
+      });
+    });
+    var save = el.querySelector('[data-act="save"]');
+    if (save) save.onclick = function () {
+      var id = state.editing;
+      decide(id, { action: 'edit', category: document.getElementById('cat-' + id).value,
+        note: document.getElementById('note-' + id).value, remember: document.getElementById('rem-' + id).checked });
+    };
+    var sb = document.getElementById('safe-btn');
+    if (sb) sb.onclick = function () { approveSafe(safe); };
+  }
+
+  function decide(id, body) {
+    needName(function () {
+      var seconds = (Date.now() - state.lastDecisionAt) / 1000;
+      body.id = id; body.reviewer = reviewer(); body.seconds = Math.min(seconds, 600);
+      api('/api/clients/' + state.slug + '/review', body).then(function (r) {
+        state.lastDecisionAt = Date.now(); state.editing = null;
+        toast(r.decision === 'asked client' ? 'Saved as a question for the client.' : 'Saved: ' + r.category + (r.remembered === 'yes' ? ', remembered for this vendor.' : '.'));
+        var tr = main.querySelector('tr.item[data-id="' + id + '"]');
+        if (tr && !REDUCED) { tr.classList.add('fade-out'); setTimeout(refreshClient, 350); } else refreshClient();
+      }).catch(function (e) { toast(e.message, true); });
+    });
+  }
+
+  function askClient(id) {
+    var r = state.client.review.find(function (x) { return x.id === id; });
+    needName(function () {
+      modal('Ask the client', '<p>What should we ask about the ' + esc(money(Math.abs(amountToCents(r.amount)))) + ' on ' + esc(niceDate(r.date)) + ' at ' + esc(r.description) + '? It stays on the list, marked as waiting on the client, and goes first in the monthly report.</p><input type="text" id="ask-input" maxlength="300" placeholder="For example: What was this purchase for?">',
+        'Save question', function (m) { decide(id, { action: 'ask', note: m.querySelector('#ask-input').value }); return true; });
+    });
+  }
+
+  function approveSafe(safe) {
+    needName(function () {
+      var list = '<ul class="modal-list">' + safe.map(function (r) { return '<li><span>' + esc(r.description) + '<br><span class="muted small">' + esc(r.suggested) + '</span></span><b>' + money(amountToCents(r.amount)) + '</b></li>'; }).join('') + '</ul>';
+      modal('Approve ' + safe.length + ' safe item' + (safe.length === 1 ? '' : 's') + '?',
+        '<p>Each of these was flagged only for low confidence on a real category. None is a possible duplicate, refund, personal purchase, payment app, or large purchase. Check the list before approving.</p>' + list,
+        'Approve these ' + safe.length, function () {
+          var seconds = Math.min((Date.now() - state.lastDecisionAt) / 1000, 600);
+          api('/api/clients/' + state.slug + '/safe-approve', { ids: safe.map(function (r) { return r.id; }), reviewer: reviewer(), seconds: seconds })
+            .then(function (r) { state.lastDecisionAt = Date.now(); toast('Approved ' + r.approved + ' items.'); refreshClient(); })
+            .catch(function (e) { toast(e.message, true); });
+        });
+    });
+  }
+
+  // ---------- reports ----------
+  function renderReports() {
+    var c = state.client, el = document.getElementById('reports'); if (!el) return;
+    if (!c.reports.length) { el.innerHTML = '<p class="muted">No monthly report yet. Use Write report on the Report Writer.</p>'; return; }
+    if (!state.report || !c.reports.some(function (r) { return r.file === state.report; })) state.report = c.reports[0].file;
+    var cur = c.reports.find(function (r) { return r.file === state.report; });
+    var src = '/api/clients/' + encodeURIComponent(c.slug) + '/reports/' + encodeURIComponent(cur.file);
+    var seen = {};
+    el.innerHTML = '<div class="head-row" style="margin-bottom:10px"><div class="report-tabs">' + c.reports.filter(function (r) { if (seen[r.month]) return false; seen[r.month] = 1; return true; }).map(function (r) {
+      var d = new Date(r.month + '-01T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+      return '<button type="button" class="report-tab' + (r.file === cur.file ? ' on' : '') + '" data-file="' + esc(r.file) + '">' + esc(d) + '</button>';
+    }).join('') + '</div><a class="btn-outline btn-small" href="' + src + '" target="_blank" rel="noopener">Open in new tab</a></div>' +
+      '<iframe class="report-frame" title="Monthly report" src="' + src + '"></iframe>';
+    el.querySelectorAll('.report-tab').forEach(function (b) { b.onclick = function () { state.report = b.dataset.file; renderReports(); }; });
+  }
+
+  // ---------- activity log ----------
+  function renderLog(rows, append) {
+    var el = document.getElementById('log'); if (!el) return;
+    if (!append) el.innerHTML = '';
+    rows.forEach(function (r) {
+      state.logSince = Math.max(state.logSince, r.n);
+      var li = document.createElement('li');
+      if (r.action === 'STOPPED' || r.action === 'TIE-OUT FAILED') li.className = 'stop';
+      if (append) li.classList.add('new');
+      li.innerHTML = '<span class="t">' + esc(time(r.time)) + '<br>' + esc(r.time.slice(5, 10)) + '</span><span><span class="who">' + esc(r.agent) + '</span><span class="a">' + esc(r.action) + '</span><div class="d">' + esc(r.details) + '</div></span>';
+      el.insertBefore(li, el.firstChild);
+    });
+    if (!el.children.length) el.innerHTML = '<li><span></span><span class="muted">No activity yet.</span></li>';
+  }
+
+  // ---------- data loading ----------
+  function loadOverview() {
+    return api('/api/overview').then(function (o) { state.overview = o; renderSidebar(); return o; });
+  }
+  function refreshClient() {
+    var slug = state.slug;
+    return api('/api/clients/' + slug).then(function (c) {
+      if (state.slug !== slug) return;
+      var first = !state.client || state.client.slug !== slug;
+      state.client = c;
+      if (first) { state.logSince = -1; renderClient(); }
+      else { patchClient(c); }
+      loadOverview();
+    }).catch(function (e) { main.innerHTML = '<div class="page"><div class="banner">' + esc(e.message) + '</div></div>'; });
+  }
+  function patchClient() {
+    renderAgents(); renderReview(); renderReports();
+    var nums = main.querySelectorAll('.stats .stat-number');
+    var c = state.client;
+    if (nums[2]) nums[2].textContent = String(c.open_review);
+    if (nums[1]) nums[1].textContent = (c.transactions || 0).toLocaleString('en-US');
+    if (nums[0] && c.hours_saved != null) nums[0].textContent = c.hours_saved.toFixed(1);
+  }
+  function pollClient() {
+    if (!state.slug) return;
+    var wasRunning = state.client && state.client.agents.some(function (a) { return a.status === 'running'; });
+    api('/api/clients/' + state.slug + '/log?since=' + state.logSince).then(function (r) {
+      if (r.log.length) renderLog(r.log, true);
+      var running = r.running && r.running.status === 'running';
+      if (running && state.client) {
+        var a = state.client.agents.find(function (x) { return x.action === r.running.agent || x.key === r.running.agent; });
+        if (a) {
+          var changed = a.status !== 'running' || a.step !== r.running.step;
+          a.status = 'running'; a.step = r.running.step; a.says = 'Working on it...';
+          if (changed) renderAgents();
+        }
+      } else if (wasRunning) {
+        refreshClient().then(function () {
+          var out = r.running && r.running.output || '';
+          if (r.running && r.running.exit) toast('Stopped safely: ' + (out.split('STOPPED:')[1] || 'see the activity log').split('\n')[0].trim(), true);
+          else toast('Finished.');
+        });
+      }
+    }).catch(function () {});
+  }
+
+  // ---------- routing ----------
+  function route() {
+    var h = location.hash.replace('#', '');
+    document.getElementById('sidebar').classList.remove('open');
+    if (h.indexOf('client-') === 0) {
+      state.slug = h.slice(7); state.client = null; state.editing = null; state.report = null; state.lastDecisionAt = Date.now();
+      main.innerHTML = '<div class="loading">Opening the client...</div>';
+      refreshClient();
+    } else {
+      state.slug = null; state.client = null;
+      loadOverview().then(renderOverview).catch(function (e) { main.innerHTML = '<div class="page"><div class="banner">' + esc(e.message) + '</div></div>'; });
+    }
+    renderSidebar();
+    main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- density, name, menu ----------
+  function setDensity(d) {
+    document.body.classList.toggle('compact', d === 'compact');
+    document.querySelectorAll('.density-btn').forEach(function (b) { b.classList.toggle('on', b.dataset.density === d); b.setAttribute('aria-pressed', b.dataset.density === d); });
+    store('petra-density', d);
+  }
+  document.querySelectorAll('.density-btn').forEach(function (b) { b.onclick = function () { setDensity(b.dataset.density); }; });
+  setDensity(store('petra-density') || 'spacious');
+  document.getElementById('change-name').onclick = function () { askName(); };
+  document.getElementById('menu-btn').onclick = function () {
+    var s = document.getElementById('sidebar'); s.classList.toggle('open');
+    this.setAttribute('aria-expanded', s.classList.contains('open'));
+  };
+  showReviewer();
+  window.addEventListener('hashchange', route);
+  route();
+  state.poll = setInterval(pollClient, 2500);
+})();

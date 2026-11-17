@@ -245,6 +245,10 @@ def run(slug):
         d = human.get(t["id"])
         if not d:
             continue
+        if d["human_decision"] == "asked client":  # SOP v1.4: still open, waiting on the client
+            if d["description"] == t["description"] and d["amount"] == money(t["cents"]):
+                t["asked"] = {"by": d["reviewed_by"], "at": d["decided_at"], "note": d.get("human_note", "")}
+            continue
         if (d["description"] != t["description"] or d["amount"] != money(t["cents"])
                 or d["date"] != t["date"].isoformat() or d["human_category"] not in chart):
             log.write("Human decision not applied", f"{t['id']}: the statement no longer matches the decision, so it goes back to review")
@@ -367,6 +371,10 @@ def run(slug):
                 t["reasons"].append("Possible personal purchase. " + reason)
         if t["category"] == UNCATEGORIZED and not t["reasons"]:
             t["reasons"].append("Could not be categorized.")
+        if t.get("asked"):
+            a = t["asked"]
+            t["reasons"].insert(0, f"Waiting on the client (asked by {a['by']} on {a['at'][:10]})"
+                                   + (f": {a['note']}" if a["note"] else "") + ".")
         if t.get("source") == "human decision":
             t["reasons"] = [t["human_note"]]  # a human already looked at this exact transaction
             t["needs_review"] = False
@@ -495,9 +503,14 @@ def write_review(folder, run_id, items):
     review_dir.mkdir(exist_ok=True)
     header = ["run_id", "transaction_id", "account", "date", "description", "amount", "suggested_category",
               "confidence", "why_it_needs_review", "human_decision", "human_category", "human_note"]
-    rows = [[run_id, t["id"], t["account"], t["date"].isoformat() if t["date"] else "", t["description"],
-             money(t["cents"]), t["category"], t["confidence"], no_em_dashes(" ".join(t["reasons"])), "", "", ""]
-            for t in items]
+    header += ["reviewed_by", "reviewed_at"]
+    rows = []
+    for t in items:
+        a = t.get("asked") or {}
+        rows.append([run_id, t["id"], t["account"], t["date"].isoformat() if t["date"] else "", t["description"],
+                     money(t["cents"]), t["category"], t["confidence"], no_em_dashes(" ".join(t["reasons"])),
+                     "asked client" if a else "", t["category"] if a else "", a.get("note", ""),
+                     a.get("by", ""), a.get("at", "")])
     for name in ("needs-review.csv", f"needs-review_{run_id.replace('run-', '')}.csv"):
         with open(review_dir / name, "w", newline="") as f:
             w = csv.writer(f)

@@ -152,7 +152,8 @@ def find_flags(rows, nums, prior, settings):
 
 def client_questions(rows):
     qs = []
-    for r in rows:
+    waiting_first = sorted(rows, key=lambda r: 0 if r["reason"].startswith("Waiting on the client") else 1)
+    for r in waiting_first:
         if r["needs_review"] != "yes":
             continue
         reason = r["reason"]

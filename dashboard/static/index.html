@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petra Consulting AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="logo" href="#overview" aria-label="Petra Consulting AI home">
+      <span class="logo-mark">P</span>
+      <span class="logo-text"><span class="logo-name">Petra</span><span class="logo-sub">Consulting &amp; Accounting</span></span>
+      <span class="tag tag-gold ai-tag">AI</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="#overview" id="nav-overview">Firm overview</a>
+      <div class="section-label side-label">Clients</div>
+      <div id="client-list" class="client-list"></div>
+    </nav>
+    <div class="side-foot">
+      <div class="density" role="group" aria-label="Layout density">
+        <button type="button" class="density-btn" data-density="spacious">Spacious</button>
+        <button type="button" class="density-btn" data-density="compact">Compact</button>
+      </div>
+      <button type="button" class="link-btn" id="change-name">Reviewer: <span id="reviewer-name">not set</span></button>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <a class="logo" href="#overview"><span class="logo-mark">P</span><span class="logo-name">Petra</span></a>
+    <button type="button" class="btn-outline btn-small" id="menu-btn" aria-expanded="false" aria-controls="sidebar">Clients</button>
+  </header>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="loading">Loading the firm...</div>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-outline" id="modal-cancel">Cancel</button>
+      <button type="button" class="btn-primary" id="modal-ok">OK</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

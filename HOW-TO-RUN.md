@@ -17,13 +17,14 @@ You only need to do this once each time you open Terminal.
 
 | What you want | Type this |
 |---|---|
+| Open the dashboard (only this computer can see it) | `./petra dashboard` |
 | Import bank downloads (Chase, Bank of America, Wells Fargo) | `./petra import marias-tacos` |
 | Sort a client's transactions | `./petra sort marias-tacos` |
 | Approve or fix the Needs Review items | `./petra review marias-tacos` |
 | Write the monthly report (latest month) | `./petra report marias-tacos` |
 | Write the report for a specific month | `./petra report marias-tacos 2026-09` |
 | Check the sorter's accuracy (fake clients only) | `./petra test marias-tacos` |
-| Run every test: safety, Review Desk, bank import, Report Writer (free, no AI) | `./petra safety` |
+| Run every test: safety, Review Desk, bank import, Report Writer, dashboard (free, no AI) | `./petra safety` |
 | Make a new fake test client | `./petra new-client` |
 | See all client folders | `./petra clients` |
 | Save or replace your Anthropic API key | `./petra set-key` |

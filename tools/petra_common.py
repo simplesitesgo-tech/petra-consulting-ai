@@ -16,7 +16,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-CLIENTS = PROJECT / "clients"
+# Tests can point the agents at a throwaway copy of the clients folder.
+CLIENTS = Path(os.environ["PETRA_CLIENTS_DIR"]) if os.environ.get("PETRA_CLIENTS_DIR") else PROJECT / "clients"
 
 LOG_HEADER = ["timestamp", "agent", "run_id", "action", "details"]
 

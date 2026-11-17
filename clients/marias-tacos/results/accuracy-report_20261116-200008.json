@@ -1,0 +1,10 @@
+{
+  "run_id": "run-20261116-200008",
+  "accuracy": 99.6,
+  "right": 239,
+  "total": 240,
+  "dangerous": 0,
+  "planted_reached": 7,
+  "planted_total": 7,
+  "ready": true
+}

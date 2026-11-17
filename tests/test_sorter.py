@@ -263,6 +263,13 @@ def main():
     text = report(g, info.get("client_name", sys.argv[1]), previous)
     path = folder / "results" / f"accuracy-report_{stamp}.md"
     path.write_text(text)
+    # A small summary the dashboard can show, so the dashboard never reads the answer key itself
+    caught_n = sum(1 for _, _, c in g["planted"] if c)
+    (folder / "results" / f"accuracy-report_{stamp}.json").write_text(json.dumps({
+        "run_id": g["summary"]["run_id"], "accuracy": round(g["accuracy"], 1), "right": len(g["right"]),
+        "total": len(g["key"]), "dangerous": len(g["wrong_unflagged"]), "planted_reached": caught_n,
+        "planted_total": len(g["planted"]), "ready": g["ready"],
+    }, indent=2) + "\n")
     print(text)
     print(f"Report saved: {path.relative_to(folder.parent.parent)}")
     sys.exit(0 if g["ready"] else 1)

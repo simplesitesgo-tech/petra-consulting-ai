@@ -277,7 +277,31 @@ All animations turn off when the computer's "reduce motion" setting is on.
 - Buttons say exactly what they do: "Approve", "Edit category", "Run sorter".
 - Fake test clients always show the "Fake test client" tag.
 
-## 14. Ready-to-use color settings
+## 14. Agent characters (orbs)
+
+Each agent appears as a character: a glowing orb with soft eyes. The orb's color always means its status (section 3), never decoration.
+
+| Status | Orb | Eyes | Motion |
+|---|---|---|---|
+| Complete | Teal `#2dd4bf` glow | Happy arcs | Slow breathing (4s, up and down 3 px, glow brightens) |
+| Running | Light blue `#6aaad8` with a soft swirl | Focused dots | Swirl turns, pulsing dot (the website's `scrollPulse`), live step text under it |
+| Needs review | Gold `#c9a84c` | Dots looking down toward the review table | Slow breathing |
+| Problem (stopped) | Soft red `#f08a8a` | Worried, slanted brows | Slow breathing, a little faster |
+| Never run / idle | Dim gray, no glow | Closed lines (asleep) | Very slow breathing |
+| Coming soon (not built) | Dashed gray outline, no fill | None | None |
+
+- Orb: a circle (96 px spacious, 64 px compact) filled with a radial gradient (a soft white highlight at the top left, the status color, a darker edge) and a glow `box-shadow` in the status color at about 35% opacity.
+- Eyes are drawn in white SVG on the orb. They never use another color.
+- Role names under each orb: Importer, Sorter, Reviewer, Report Writer, and the coming soon agents.
+- Each agent has a short first person speech bubble in plain English: "I sorted 240 transactions. 16 need you."
+- Agents sit in a row in the order they work, joined by a thin line. While one runs, a light travels along the line into it.
+- With reduced motion turned on, orbs stay still and only color and eyes show status.
+
+## 15. Density
+
+A switch in the sidebar toggles **Spacious** (for demos, the default) and **Compact** (for daily work). Compact keeps every color, font, and shape, and only tightens spacing (section gaps 48 px to 24 px, card padding about half, smaller orbs and stat numbers).
+
+## 16. Ready-to-use color settings
 
 Copy this block into the top of any future screen's style file.
 

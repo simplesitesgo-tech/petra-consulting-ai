@@ -8,6 +8,7 @@ show_help() {
   echo ""
   echo "Petra Consulting AI commands"
   echo ""
+  echo "  ./petra dashboard       Open the dashboard in your browser (only this computer can see it)"
   echo "  ./petra import CLIENT   Import bank downloads (Chase, Bank of America, Wells Fargo)"
   echo "  ./petra sort CLIENT     Run the Transaction Sorter on a client"
   echo "  ./petra report CLIENT   Write the monthly report (add a month like 2026-09 for a specific one)"
@@ -49,8 +50,11 @@ case "$1" in
     need_client "$2" review
     python3 tools/review_desk.py "${@:2}"
     ;;
+  dashboard)
+    python3 dashboard/server.py
+    ;;
   safety)
-    python3 tests/test_safety.py && python3 tests/test_review_desk.py && python3 tests/test_bank_import.py && python3 tests/test_report_writer.py
+    python3 tests/test_safety.py && python3 tests/test_review_desk.py && python3 tests/test_bank_import.py && python3 tests/test_report_writer.py && python3 tests/test_dashboard.py
     ;;
   import)
     need_client "$2" import

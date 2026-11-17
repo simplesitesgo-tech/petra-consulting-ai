@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "petra-dashboard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "dashboard/server.py",
+        "--no-open",
+        "--port",
+        "8765"
+      ],
+      "port": 8765
+    }
+  ]
+}

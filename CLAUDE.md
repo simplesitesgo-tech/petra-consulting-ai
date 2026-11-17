@@ -88,6 +88,9 @@ petra-consulting-ai/
   HOW-TO-RUN.md              Plain English guide to running everything
   PILOT-PREP.md              Open questions for Dad and decisions before any real client. Read it every session and keep it current.
   petra                      The one short command: ./petra sort CLIENT, ./petra test CLIENT, ./petra help
+  dashboard/                 The dashboard (./petra dashboard). Runs only on this computer.
+    server.py                Reads client folders, records review decisions, starts agents
+    static/                  The page itself: index.html, app.css, app.js (follows design/DESIGN-GUIDE.md)
   .env                       Secret settings, like the Anthropic API key. Private. Never shared or uploaded.
   agents/                    One folder per agent
     transaction-sorter/
@@ -121,6 +124,7 @@ petra-consulting-ai/
     charts-of-accounts/      Master charts of accounts by business type (restaurant.csv, contractor.csv)
     set_api_key.py           Saves the Anthropic API key safely into .env
     review_desk.py           Review Desk: a human approves or fixes Needs Review items (./petra review CLIENT)
+    review_core.py           The one set of review rules shared by the Review Desk and the dashboard
     bank_formats.py          Reads Chase, Bank of America, and Wells Fargo download layouts (writes fake ones for tests)
     import_bank_files.py     Bank import: downloads + PDF balances become standard monthly files (./petra import CLIENT)
   tests/                     Tests that compare agent results to answer keys
@@ -129,6 +133,7 @@ petra-consulting-ai/
     test_review_desk.py      Review Desk tests
     test_bank_import.py      Bank import tests, including broken files
     test_report_writer.py    Report Writer tests (AI stand-ins that misbehave on purpose)
+    test_dashboard.py        Dashboard tests, including its safety rules
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```

@@ -1,7 +1,7 @@
 # Transaction Sorter: Instructions (SOP)
 
 **Status:** Approved by the owner. Built in `sorter.py`. Fake data only.
-**Version:** 1.3 (1.1 large purchase checks; 1.2 payment app rule and honest confidence from memory; 1.3 respects human decisions from the Review Desk)
+**Version:** 1.4 (1.1 large purchase checks; 1.2 payment app rule and honest confidence from memory; 1.3 respects human decisions from the Review Desk; 1.4 keeps "asked the client" items open)
 
 ## Job
 
@@ -63,6 +63,8 @@ Bank descriptions contain random codes. Code removes them to get a clean vendor 
 ### Step 5a: Apply human decisions
 
 If a person already decided this exact transaction at the Review Desk (`review/decisions.csv`), use the human's category. It does not go back to Needs Review. The decision is only used if the transaction still matches exactly (same ID, date, description, and amount). If anything differs, the decision is ignored, the mismatch is logged, and the transaction is treated normally.
+
+If the decision is "asked client", the transaction stays on Needs Review with the reason "Waiting on the client (asked by NAME on DATE)" until a person approves or edits it.
 
 A human decision covers that one transaction only. New transactions from the same vendor still get every problem check (duplicates, refunds, large purchases, payment apps, always review).
 

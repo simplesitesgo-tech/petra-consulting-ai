@@ -1,7 +1,7 @@
 # Report Writer: Instructions (SOP)
 
 **Status:** Approved by the owner. Built in `report_writer.py`. Fake data only.
-**Version:** 1.0
+**Version:** 1.1 (questions marked "Ask the client" come first)
 
 ## Job
 
@@ -72,7 +72,7 @@ All money is in exact cents.
 
 ### Step 5: Questions for the client (code only)
 
-One question per item that only the client can answer, built from the Needs Review list. Example: "What was the $1,240.00 charge on Sep 21 to POS 4471 JMK ENT LLC?"
+One question per item that only the client can answer, built from the Needs Review list. Items a reviewer marked "Ask the client" come first. Example: "What was the $1,240.00 charge on Sep 21 to POS 4471 JMK ENT LLC?"
 
 ### Step 6: AI writes the sentences, never the numbers
 
