@@ -1,0 +1,645 @@
+<title>Learn Petra AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: Petra "after dark". A slim lesson rail on the left (top bar on phones), one lesson at a time on glass. */
+:root {
+  --ink: #05080f; --ink-2: #0a1222; --glass: rgba(16,26,46,0.6); --edge: rgba(255,255,255,0.08);
+  --text: #e8edf5; --muted: #9aa8bd; --gold: #c9a84c; --gold-soft: rgba(201,168,76,0.14);
+  --teal: #2dd4bf; --teal-soft: rgba(45,212,191,0.13); --red: #f08a8a; --red-soft: rgba(240,138,138,0.13);
+  --navy: #1b3a6b; --chip: rgba(255,255,255,0.06);
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --ink: #f4f6fa; --ink-2: #e9eef6; --glass: rgba(255,255,255,0.86); --edge: rgba(15,30,60,0.12);
+  --text: #0f1b2e; --muted: #556479; --gold: #8a6d1f; --gold-soft: rgba(138,109,31,0.12);
+  --teal: #0f7f71; --teal-soft: rgba(15,127,113,0.11); --red: #b3372f; --red-soft: rgba(179,55,47,0.1);
+  --navy: #1b3a6b; --chip: rgba(15,30,60,0.06); color-scheme: light; } }
+:root[data-theme="light"] {
+  --ink: #f4f6fa; --ink-2: #e9eef6; --glass: rgba(255,255,255,0.86); --edge: rgba(15,30,60,0.12);
+  --text: #0f1b2e; --muted: #556479; --gold: #8a6d1f; --gold-soft: rgba(138,109,31,0.12);
+  --teal: #0f7f71; --teal-soft: rgba(15,127,113,0.11); --red: #b3372f; --red-soft: rgba(179,55,47,0.1);
+  --navy: #1b3a6b; --chip: rgba(15,30,60,0.06); color-scheme: light; }
+
+* { box-sizing: border-box; }
+body { background: var(--ink); background-image: radial-gradient(900px 500px at 0% 0%, rgba(27,58,107,0.35), transparent 60%), radial-gradient(700px 500px at 100% 100%, var(--gold-soft), transparent 60%); background-attachment: fixed;
+  color: var(--text); font-family: var(--body); font-size: 15.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+a { color: var(--gold); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0; max-width: 68ch; }
+.app { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+.rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 14px 24px max(16px, env(safe-area-inset-left, 0px)); border-right: 1px solid var(--edge); background: var(--ink-2); display: flex; flex-direction: column; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+.logo { width: 36px; height: 36px; border-radius: 8px; background: var(--navy); color: #fff; font-family: var(--display); font-weight: 700; display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0; }
+.brand b { font-family: var(--display); font-size: 1.05rem; display: block; }
+.brand small { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.progress { padding: 0 6px; }
+.bar { height: 6px; border-radius: 99px; background: var(--chip); overflow: hidden; margin-top: 6px; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--teal)); transition: width .5s ease; }
+.progress span { font-size: 0.78rem; color: var(--muted); }
+.nav { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.nav button { width: 100%; text-align: left; background: none; border: 0; color: var(--text); font: inherit; font-size: 0.9rem; padding: 8px 10px; border-radius: 8px; cursor: pointer; display: flex; gap: 10px; align-items: center; }
+.nav button:hover { background: var(--chip); }
+.nav button.on { background: var(--gold-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--gold-soft); }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--edge); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+.nav .done .dot { background: var(--teal); border-color: var(--teal); color: var(--ink); }
+.main { min-width: 0; padding-block: 36px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 22px; }
+.eyebrow { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--gold); }
+.lede { color: var(--muted); font-size: 1.05rem; }
+.card { background: var(--glass); border: 1px solid var(--edge); border-radius: 16px; padding: 22px; display: grid; gap: 12px; backdrop-filter: blur(14px); min-width: 0; }
+.card.gold { box-shadow: inset 0 1px 0 var(--gold-soft); border-top-color: var(--gold); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+ul.clean { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.k { font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 99px; background: var(--chip); color: var(--muted); border: 1px solid var(--edge); white-space: nowrap; }
+.pill.code { background: var(--teal-soft); color: var(--teal); }
+.pill.ai { background: var(--gold-soft); color: var(--gold); }
+.pill.human { background: var(--red-soft); color: var(--red); }
+.pill.soon { opacity: .8; }
+.btn { font: inherit; font-weight: 600; font-size: 0.9rem; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--edge); background: var(--chip); color: var(--text); cursor: pointer; }
+.btn:hover { border-color: var(--gold); }
+.btn.primary { background: var(--gold); color: #12100a; border-color: var(--gold); }
+.btn:focus-visible, .nav button:focus-visible, .opt:focus-visible, .flip:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.between { justify-content: space-between; }
+.callout { border-left: 3px solid var(--gold); padding: 10px 14px; background: var(--gold-soft); border-radius: 0 10px 10px 0; }
+.callout.teal { border-color: var(--teal); background: var(--teal-soft); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+
+/* the month timeline */
+.timeline { display: grid; gap: 0; }
+.step { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 14px; }
+.step .n { width: 34px; height: 34px; border-radius: 50%; background: var(--chip); border: 1.5px solid var(--gold); display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; color: var(--gold); }
+.step .line { grid-column: 1; justify-self: center; width: 2px; background: linear-gradient(var(--gold), transparent); min-height: 18px; }
+.step .body { padding-bottom: 18px; display: grid; gap: 6px; }
+.step.dim { opacity: .35; }
+.step.dim .n { border-color: var(--edge); color: var(--muted); }
+
+/* agent flip cards */
+.flip { perspective: 1000px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 270px; }
+.flip-in { position: relative; width: 100%; height: 100%; min-height: 270px; transition: transform .6s; transform-style: preserve-3d; }
+.flip.on .flip-in { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--glass); border: 1px solid var(--edge); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+.back { transform: rotateY(180deg); font-size: 0.86rem; }
+.orb { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.75), var(--c, var(--gold)) 42%, rgba(0,0,0,0.5) 100%); box-shadow: 0 0 22px var(--c, var(--gold)); position: relative; flex-shrink: 0; }
+.orb::before, .orb::after { content: ""; position: absolute; top: 40%; width: 6px; height: 8px; border-radius: 50%; background: #0b1020; }
+.orb::before { left: 34%; } .orb::after { right: 34%; }
+.orb.ring { outline: 2px solid var(--gold); outline-offset: 4px; }
+.face .tap { margin-top: auto; font-size: 0.75rem; color: var(--muted); }
+
+/* quizzes and games */
+.q { display: grid; gap: 10px; }
+.q-text { font-weight: 600; }
+.opts { display: grid; gap: 8px; }
+.opts.inline { display: flex; flex-wrap: wrap; }
+.opt { font: inherit; text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--edge); background: var(--chip); color: var(--text); cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--gold); }
+.opt.right { background: var(--teal-soft); border-color: var(--teal); }
+.opt.wrong { background: var(--red-soft); border-color: var(--red); }
+.opt:disabled { cursor: default; }
+.feedback { font-size: 0.9rem; padding: 10px 14px; border-radius: 10px; background: var(--chip); }
+.feedback.good { background: var(--teal-soft); }
+.feedback.bad { background: var(--red-soft); }
+.score { font-family: var(--display); font-size: 1.6rem; }
+.order-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.order-done { display: grid; gap: 6px; counter-reset: s; }
+.order-done div { counter-increment: s; padding: 8px 12px; border-radius: 10px; background: var(--chip); border: 1px solid var(--edge); }
+.order-done div::before { content: counter(s) ". "; color: var(--gold); font-weight: 700; }
+.order-done div.right { border-color: var(--teal); }
+.order-done div.wrong { border-color: var(--red); }
+.flags { display: flex; flex-wrap: wrap; gap: 6px; }
+.flags label { font-size: 0.78rem; display: inline-flex; gap: 5px; align-items: center; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--edge); cursor: pointer; background: var(--chip); }
+.flags input { accent-color: var(--gold); }
+.txn { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--edge); }
+.txn-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.txn-top code { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; }
+.txn .verdict { font-size: 0.85rem; }
+.ledger { font-family: ui-monospace, Menlo, monospace; font-size: 0.86rem; }
+
+/* backend map */
+.map { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; position: relative; }
+.box { border: 1px solid var(--edge); border-radius: 12px; padding: 12px; background: var(--chip); display: grid; gap: 4px; font-size: 0.86rem; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.box b { font-size: 0.92rem; }
+.box.on { border-color: var(--gold); background: var(--gold-soft); }
+.box small { color: var(--muted); }
+.arrow { text-align: center; color: var(--gold); font-size: 1.2rem; }
+
+.script { white-space: pre-wrap; font-size: 0.93rem; background: var(--chip); border-radius: 12px; padding: 14px; border: 1px solid var(--edge); }
+.badge { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; text-align: center; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.5), var(--gold) 45%, #6b5414 100%); box-shadow: 0 0 40px var(--gold-soft); color: #14100a; font-family: var(--display); font-weight: 700; line-height: 1.15; padding: 14px; }
+.nextbar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lesson { display: grid; gap: 22px; animation: rise .45s ease both; }
+@keyframes rise { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lesson { animation: none; } .flip-in { transition: none; } .bar i { transition: none; } }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0,1fr); }
+  .rail { position: sticky; top: env(safe-area-inset-top, 0px); height: auto; z-index: 5; flex-direction: row; align-items: center; gap: 10px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-right: 0; border-bottom: 1px solid var(--edge); overflow-x: auto; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink-2); }
+  .brand small, .progress, .rail .muted.small { display: none; }
+  .nav { display: flex; gap: 4px; }
+  .nav button { white-space: nowrap; padding: 6px 8px; }
+  .nav button .lbl { display: none; }
+  .nav button.on .lbl { display: inline; }
+  .grid-2, .grid-3, .map { grid-template-columns: minmax(0,1fr); }
+  .main { padding-block: 22px 60px; }
+}
+</style>
+
+<div class="app">
+  <aside class="rail" aria-label="Lessons">
+    <div class="brand"><div class="logo">P</div><div><b>Learn Petra AI</b><small>Owner's training</small></div></div>
+    <div class="progress"><span id="prog-text">0 of 9 done</span><div class="bar"><i id="prog-bar"></i></div></div>
+    <ul class="nav" id="nav"></ul>
+    <p class="muted small" style="padding:0 6px">Everything here describes what is built today on fake test clients. Things not built yet are marked "later".</p>
+  </aside>
+  <main class="main"><div class="wrap" id="view"></div></main>
+</div>
+
+<script>
+(function () {
+  var LESSONS = [
+    { id: 'big-picture', short: 'Big picture', title: 'What Petra AI is' },
+    { id: 'one-month', short: 'One month', title: 'One month, start to finish' },
+    { id: 'the-team', short: 'The team', title: 'Meet the team' },
+    { id: 'code-or-ai', short: 'Code or AI', title: 'Code or AI?' },
+    { id: 'trust', short: 'Trust', title: 'Trust and safety' },
+    { id: 'under-the-hood', short: 'Under the hood', title: 'Under the hood' },
+    { id: 'spot-it', short: 'Spot it', title: 'Spot the problem' },
+    { id: 'explain-it', short: 'Explain it', title: 'Explaining it to others' },
+    { id: 'final-exam', short: 'Final exam', title: 'Final exam' }
+  ];
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem('learn-petra-done') || '{}') || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem('learn-petra-done', JSON.stringify(done)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function markDone(id) { done[id] = true; save(); drawNav(); }
+
+  function drawNav() {
+    var cur = current();
+    document.getElementById('nav').innerHTML = LESSONS.map(function (l, i) {
+      return '<li class="' + (done[l.id] ? 'done' : '') + '"><button type="button" data-go="' + l.id + '" class="' + (l.id === cur ? 'on' : '') + '">' +
+        '<span class="dot">' + (done[l.id] ? '&#10003;' : (i === 8 ? '&#9733;' : i + 1)) + '</span><span class="lbl">' + esc(l.short) + '</span></button></li>';
+    }).join('');
+    var n = LESSONS.filter(function (l) { return done[l.id]; }).length;
+    document.getElementById('prog-text').textContent = n + ' of ' + LESSONS.length + ' done';
+    document.getElementById('prog-bar').style.width = (n / LESSONS.length * 100) + '%';
+    document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { location.hash = b.dataset.go; }; });
+  }
+  function current() { var h = location.hash.replace('#', ''); return LESSONS.some(function (l) { return l.id === h; }) ? h : 'big-picture'; }
+
+  // ---------- reusable quiz: questions [{q, options, answer index, why}]
+  function quiz(el, questions, onFinish) {
+    var i = 0, right = 0;
+    function show() {
+      if (i >= questions.length) {
+        el.innerHTML = '<div class="row between"><div><div class="score">' + right + ' of ' + questions.length + '</div><p class="muted small">' +
+          (right === questions.length ? 'Perfect.' : right >= questions.length * 0.7 ? 'Solid. Review the ones you missed and try again any time.' : 'Worth another pass. The explanations are the lesson.') +
+          '</p></div><button class="btn" type="button" data-again>Try again</button></div>';
+        el.querySelector('[data-again]').onclick = function () { i = 0; right = 0; questions = shuffle(questions); show(); };
+        if (onFinish) onFinish(right, questions.length);
+        return;
+      }
+      var q = questions[i];
+      el.innerHTML = '<div class="q"><div class="muted small">Question ' + (i + 1) + ' of ' + questions.length + '</div><div class="q-text">' + esc(q.q) + '</div>' +
+        '<div class="opts' + (q.inline ? ' inline' : '') + '">' + q.options.map(function (o, k) { return '<button type="button" class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div><div data-fb></div></div>';
+      el.querySelectorAll('.opt').forEach(function (b) {
+        b.onclick = function () {
+          var k = +b.dataset.k, ok = k === q.answer;
+          if (ok) right++;
+          el.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; if (+x.dataset.k === q.answer) x.classList.add('right'); });
+          if (!ok) b.classList.add('wrong');
+          el.querySelector('[data-fb]').innerHTML = '<div class="feedback ' + (ok ? 'good' : 'bad') + '">' + (ok ? 'Right. ' : 'Not quite. ') + esc(q.why) +
+            '</div><div class="row" style="margin-top:10px"><button type="button" class="btn primary" data-next>' + (i + 1 < questions.length ? 'Next question' : 'See my score') + '</button></div>';
+          el.querySelector('[data-next]').onclick = function () { i++; show(); };
+          el.querySelector('[data-next]').focus();
+        };
+      });
+    }
+    show();
+  }
+
+  function nextBar(id) {
+    var i = LESSONS.findIndex(function (l) { return l.id === id; });
+    var prev = LESSONS[i - 1], next = LESSONS[i + 1];
+    return '<div class="nextbar">' + (prev ? '<button class="btn" type="button" data-go="' + prev.id + '">&larr; ' + esc(prev.short) + '</button>' : '<span></span>') +
+      (next ? '<button class="btn primary" type="button" data-go="' + next.id + '" data-finish="' + id + '">Mark done, next: ' + esc(next.short) + ' &rarr;</button>' : '') + '</div>';
+  }
+  function head(i, title, lede) {
+    return '<div style="display:grid;gap:10px"><div class="eyebrow">Lesson ' + (i + 1) + ' of 8</div><h1>' + title + '</h1>' + (lede ? '<p class="lede">' + lede + '</p>' : '') + '</div>';
+  }
+
+  // ======================================================================= lessons
+  var VIEWS = {};
+
+  // ---------- 1. big picture
+  VIEWS['big-picture'] = function () {
+    return '<section class="lesson">' + head(0, 'What Petra AI is', 'Petra AI is a team of bookkeeping agents that does the repetitive monthly work for Petra Consulting & Accounting Group, with a Petra accountant reviewing everything that matters.') +
+    '<div class="card gold"><h2>The one-sentence version</h2><p style="font-size:1.1rem">Petra AI takes a client\'s bank and credit card statements, sorts every transaction into the right category, catches problems, writes the monthly report, and prepares the file for QuickBooks, while a person makes every final call.</p></div>' +
+    '<div class="grid-2">' +
+      '<div class="card"><h3>The problem it solves</h3><ul class="clean"><li>Monthly bookkeeping is mostly typing and sorting: the same vendors, the same categories, every month.</li><li>Most of the firm\'s manual work happens in Excel before it goes into QuickBooks.</li><li>That time limits how many clients the firm can take on.</li></ul></div>' +
+      '<div class="card"><h3>What changes with Petra AI</h3><ul class="clean"><li>The agents do the sorting, matching, and math in seconds.</li><li>The accountant only looks at the short list of items that need judgment (the Needs Review list).</li><li>Every number ties out to the bank statement to the cent, and every step is logged.</li></ul></div>' +
+    '</div>' +
+    '<div class="card"><h2>The business plan</h2><p class="muted">Every feature was built to move the firm along these five steps, in order.</p>' +
+      '<div class="timeline">' + [
+        ['Build on fake data', 'Every agent is built and tested on made-up clients (Maria\'s Tacos, Bayside Plumbing & Drain, Tri-Valley Taqueria). <b>This is where we are now.</b>'],
+        ['Pilot with Dad', 'Run it on a few of the firm\'s existing clients, with Dad reviewing every result.'],
+        ['Track the proof', 'Measure hours saved and accuracy on real work. The system already measures both.'],
+        ['Win new clients', 'Use that proof to bring in new monthly bookkeeping clients under Petra.'],
+        ['Grow into tax and advisory', 'Later: tax prep support and an "AI CFO" that answers client questions from clean books.']
+      ].map(function (s, k) { return '<div class="step' + (k > 0 ? ' dim' : '') + '"><div class="n">' + (k + 1) + '</div><div class="body"><b>' + s[0] + '</b><p class="muted small">' + s[1] + '</p></div></div>'; }).join('') + '</div></div>' +
+    '<div class="card"><h2>The priorities, in order</h2><p>When two choices compete, the higher one wins. Speed never beats the first four.</p>' +
+      '<div class="row">' + ['1. Accuracy', '2. Trust (every number traces to its source)', '3. Security and client privacy', '4. Easy to grow', '5. Speed'].map(function (p) { return '<span class="pill">' + p + '</span>'; }).join('') + '</div></div>' +
+    '<div class="card gold"><h2>Practice your pitch</h2><div class="grid-2">' +
+      '<div><div class="eyebrow">30 seconds</div><p class="script">Petra AI is our firm\'s bookkeeping team that never gets tired. It reads your bank and card statements, sorts every transaction, catches things like duplicate charges and personal spending, and prepares your monthly report and the QuickBooks entries. Then one of our accountants reviews anything uncertain before anything is final. You get clean books faster, and a person still signs off.</p></div>' +
+      '<div><div class="eyebrow">2 minutes</div><p class="script">Most bookkeeping is repetitive: the same vendors, the same categories, every month. Petra AI handles that part. First it checks that your statements tie out to the cent. Then it sorts every transaction using your own history and rules, and flags anything unusual: duplicates, refunds, personal charges, big purchases, payment apps like Venmo. Anything it is not sure about goes to a short review list for our accountant. It writes a plain-English monthly report with questions for you, and it prepares the file we import into QuickBooks. Code does all the math, so numbers are exact. Every action is logged with a time stamp, so we can show you exactly where any number came from. And your data stays in your own folder, never mixed with another client\'s.</p></div>' +
+    '</div></div>' +
+    '<div class="card"><h2>Check yourself</h2><div id="q1"></div></div>' + nextBar('big-picture') + '</section>';
+  };
+  VIEWS['big-picture'].after = function () {
+    quiz(document.getElementById('q1'), [
+      { q: 'Where is Petra AI in the business plan right now?', options: ['Piloting on Dad\'s clients', 'Building and testing on fake data', 'Winning new clients', 'Doing tax prep'], answer: 1, why: 'Everything so far runs on three made-up clients. Real client data is not used until the owner says so in writing.' },
+      { q: 'Which priority comes first when two choices compete?', options: ['Speed', 'Ease of growth', 'Accuracy', 'Cost'], answer: 2, why: 'Accuracy, then trust, then security and privacy, then ease of growth, then speed.' },
+      { q: 'Who makes the final call on anything uncertain?', options: ['The AI', 'The Master Agent', 'A person, from the Needs Review list', 'QuickBooks'], answer: 2, why: 'Anything uncertain goes to the Needs Review list for a human. The agents never mark anything final.' }
+    ]);
+  };
+
+  // ---------- 2. one month
+  var MONTH = [
+    ['Bank files arrive', 'Importer', 'code', 'The bank downloads (Chase, Bank of America, or Wells Fargo) go into the client\'s downloads inbox. The Importer converts them into one standard monthly file per account and checks them against the beginning and ending balances on the PDF statement. If anything is off, it imports nothing.'],
+    ['Tie-out first', 'Sorter', 'code', 'Before sorting anything, the Sorter proves the math: beginning balance plus every transaction equals the ending balance, to the cent. If it fails, the run stops. No books are built on numbers that do not tie out.'],
+    ['Match the transfers', 'Sorter', 'code', 'A credit card payment shows up twice: money out of checking and a payment on the card. Code pairs them so they are not counted as an expense.'],
+    ['Sort every transaction', 'Sorter', 'code + AI', 'In this order: past human decisions, then the client\'s playbook rules, then vendor memory (vendors seen before), and only then the AI for brand-new vendors. With AI off, new vendors go to review instead.'],
+    ['Flag the problems', 'Sorter', 'code + AI', 'Code checks for duplicates, refunds, personal spending, unusual amounts, large purchases, large first-time vendors, payment apps, and income that looks like money out. Anything flagged goes to the Needs Review list.'],
+    ['A person reviews', 'You', 'human', 'The accountant works the Needs Review list in the dashboard: approve, change the category, or ask the client. Ticking "use for this vendor from now on" teaches vendor memory, so it is automatic next month.'],
+    ['Write the monthly report', 'Report Writer', 'code + AI', 'Code ties out again and calculates every number: money in, money out, profit, cash, ratios, and changes from last month. The AI may write the sentences, but it cannot write a single digit. The report is a draft.'],
+    ['Accountant approves, then sends', 'You', 'human', 'A person marks the report "approved", and only after that "sent". Petra AI never sends anything to a client.'],
+    ['Excel and QuickBooks files', 'Exporter', 'code', 'The Exporter makes an Excel workbook to review and, when nothing is waiting, a QuickBooks import file of balanced journal entries. A person imports it and marks the month "imported".']
+  ];
+  VIEWS['one-month'] = function () {
+    return '<section class="lesson">' + head(1, 'One month, start to finish', 'Follow one month of Maria\'s Tacos, a fake restaurant, from the bank download to QuickBooks. Tap Next step to walk through it.') +
+    '<div class="card"><div class="row between"><h2>October at Maria\'s Tacos</h2><div class="row"><button class="btn" type="button" id="m-reset">Start over</button><button class="btn primary" type="button" id="m-next">Next step</button></div></div><div class="timeline" id="m-steps"></div></div>' +
+    '<div class="card"><h3>The 8 stages the Master Agent tracks</h3><p class="muted small">Code works out each client\'s stage from its files, so the dashboard, the Leads, and the Master always agree.</p><div class="row">' +
+      ['1 Waiting on statements', '2 Imported', '3 Sorted', '4 In review', '5 Waiting on client', '6 Report drafted', '7 Approved by accountant', '8 Sent to client'].map(function (s) { return '<span class="pill">' + s + '</span>'; }).join('') + '</div>' +
+      '<p class="small muted">After stage 6, the agenda also reminds you when a month is waiting to be imported into QuickBooks.</p></div>' +
+    '<div class="card gold"><h2>Game: put the month in order</h2><p class="muted">Tap the steps in the order they happen.</p><div id="order"></div></div>' + nextBar('one-month') + '</section>';
+  };
+  VIEWS['one-month'].after = function () {
+    var shown = 1;
+    function draw() {
+      document.getElementById('m-steps').innerHTML = MONTH.map(function (s, k) {
+        var tag = s[2] === 'human' ? 'human' : s[2] === 'code' ? 'code' : 'ai';
+        return '<div class="step' + (k >= shown ? ' dim' : '') + '"><div class="n">' + (k + 1) + '</div><div class="body"><div class="row"><b>' + esc(s[0]) + '</b><span class="pill">' + esc(s[1]) + '</span><span class="pill ' + tag + '">' + esc(s[2]) + '</span></div>' +
+          (k < shown ? '<p class="small">' + esc(s[3]) + '</p>' : '') + '</div></div>';
+      }).join('');
+      document.getElementById('m-next').disabled = shown >= MONTH.length;
+      document.getElementById('m-next').textContent = shown >= MONTH.length ? 'Month finished' : 'Next step';
+    }
+    document.getElementById('m-next').onclick = function () { shown = Math.min(MONTH.length, shown + 1); draw(); };
+    document.getElementById('m-reset').onclick = function () { shown = 1; draw(); };
+    draw();
+    orderGame(document.getElementById('order'), MONTH.map(function (s) { return s[0]; }));
+  };
+  function orderGame(el, correct) {
+    var picked = [];
+    function draw() {
+      var left = shuffleOnce.filter(function (s) { return picked.indexOf(s) < 0; });
+      var finished = picked.length === correct.length;
+      var right = picked.filter(function (s, k) { return s === correct[k]; }).length;
+      el.innerHTML = '<div class="order-done">' + picked.map(function (s, k) { return '<div class="' + (finished ? (s === correct[k] ? 'right' : 'wrong') : '') + '">' + esc(s) + '</div>'; }).join('') + '</div>' +
+        (finished ? '<div class="feedback ' + (right === correct.length ? 'good' : 'bad') + '" style="margin-top:10px">' + right + ' of ' + correct.length + ' in the right spot. ' +
+          (right === correct.length ? 'You know the month.' : 'The red ones are out of place. Walk through the steps above and try again.') + '</div><div class="row" style="margin-top:10px"><button class="btn" type="button" data-again>Play again</button></div>'
+          : '<div class="order-pick" style="margin-top:10px">' + left.map(function (s) { return '<button type="button" class="opt" data-s="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>');
+      el.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { picked.push(b.dataset.s); draw(); }; });
+      var again = el.querySelector('[data-again]'); if (again) again.onclick = function () { picked = []; shuffleOnce = shuffle(correct); draw(); };
+    }
+    var shuffleOnce = shuffle(correct);
+    draw();
+  }
+
+  // ---------- 3. the team
+  var AGENTS = [
+    { name: 'Importer', c: '#2dd4bf', kind: 'code', role: 'Reads bank downloads', does: 'Turns Chase, Bank of America, and Wells Fargo downloads into one standard monthly file per account, then ties each one out to the beginning and ending balances on the PDF statement. Keeps the original downloads unchanged.', reads: 'Bank downloads and the PDF balances', writes: 'Standard monthly statement files', biz: 'No more retyping or reformatting bank exports. If a download is incomplete, it stops instead of guessing.' },
+    { name: 'Sorter', c: '#c9a84c', kind: 'code + AI', role: 'Categorizes every transaction', does: 'Ties out, matches card payments, cleans vendor names, then sorts each transaction: human decisions first, then the playbook, then vendor memory, then AI for new vendors only. Runs every problem check and sends anything uncertain to Needs Review.', reads: 'Statements, chart of accounts, vendor memory, playbook, past decisions', writes: 'Results spreadsheet, Needs Review list, updated vendor memory', biz: 'On the fake test clients it scored 97.5% to 99.6% correct, with 0 dangerous misses. It gets faster and cheaper each month as vendor memory grows.' },
+    { name: 'Reviewer (you)', c: '#f08a8a', kind: 'human', role: 'Makes the final calls', does: 'Works the Needs Review list: approve, change the category, or ask the client. "Approve all safe ones" handles the easy items at once but never includes duplicates or personal charges. Uncategorized can never be approved.', reads: 'The Needs Review list', writes: 'Decisions, with your name and time spent', biz: 'Review time is measured, so the hours-saved number is real, not a guess. This is the proof for the business plan.' },
+    { name: 'Report Writer', c: '#7aa2f7', kind: 'code + AI', role: 'Writes the monthly report', does: 'Ties out the month again, then code calculates every number: money in, money out, profit, cash, ratios, and changes from last month. It adds flags and questions for the client. The AI may write sentences but never digits; if it breaks that rule, code writes the sentence.', reads: 'Sorter results, statements, decisions', writes: 'A plain-English monthly report (a draft)', biz: 'A clear report every month is something clients can actually read, and it gives the firm a reason to talk to them.' },
+    { name: 'Exporter', c: '#9ece6a', kind: 'code', role: 'Excel and QuickBooks files', does: 'Makes an Excel workbook (Transactions, Tie-out, Category totals, Needs Review, QuickBooks entries) and, only when the month is ready, a QuickBooks Online import file with one balanced journal entry per bank or card line.', reads: 'Sorter results, decisions, the QuickBooks account matching list', writes: 'Excel workbook and QuickBooks import file', biz: 'Fits the way the firm already works: Excel to review, QuickBooks as the official books. A person always does the import.' },
+    { name: 'Lead Agent', c: '#c9a84c', ring: true, kind: 'code + AI', role: 'One per client', does: 'The point of contact for one client\'s team. Answers questions about that client, runs the onboarding interview (22 questions), suggests playbook changes, and can run an agent after you confirm. Every number it says is checked by code against real data.', reads: 'Only its own client\'s files', writes: 'Suggestions for a person to approve, saved conversations', biz: 'Every client is different. The Lead learns how this client runs its money and keeps the team following those rules.' },
+    { name: 'Master Agent', c: '#c9a84c', ring: true, kind: 'code + AI', role: 'Oversees the whole firm', does: 'Gives the daily agenda: which clients are stuck, what is waiting, and what is most urgent. It knows status only. For details about a client it hands you to that client\'s Lead, so it never sees client transactions.', reads: 'Each client\'s status (stage and blockers)', writes: 'Nothing about clients; it only reports', biz: 'One place to ask "what needs doing today?" across every client, by typing or by voice.' },
+    { name: 'Coming later', c: '#556479', kind: 'later', role: 'Sales Matcher, Reconciliation, Problem Flagger', does: 'Sales Matcher: match sales deposits to sales reports. Reconciliation: reconcile the books to bank and card statements. Problem Flagger: find problems across months. Shown as "coming soon" in the dashboard.', reads: 'Not built yet', writes: 'Not built yet', biz: 'Each one will take another manual task off the accountant\'s plate.' }
+  ];
+  VIEWS['the-team'] = function () {
+    return '<section class="lesson">' + head(2, 'Meet the team', 'Each agent has one job and its own written instructions (an SOP), approved before it was built. Tap a card to flip it.') +
+    '<div class="grid-3">' + AGENTS.map(function (a, k) {
+      var tag = a.kind === 'human' ? 'human' : a.kind === 'code' ? 'code' : a.kind === 'later' ? 'soon' : 'ai';
+      return '<button type="button" class="flip" data-flip aria-label="' + esc(a.name) + ', tap to flip"><div class="flip-in">' +
+        '<div class="face"><div class="row"><div class="orb' + (a.ring ? ' ring' : '') + '" style="--c:' + a.c + '"></div><div><h3>' + esc(a.name) + '</h3><span class="muted small">' + esc(a.role) + '</span></div></div>' +
+        '<span class="pill ' + tag + '" style="align-self:flex-start">' + esc(a.kind) + '</span><p class="small">' + esc(a.does) + '</p><span class="tap">Tap for inputs, outputs, and why it matters</span></div>' +
+        '<div class="face back"><b>Reads</b><span>' + esc(a.reads) + '</span><b>Writes</b><span>' + esc(a.writes) + '</span><b>Why it matters to the business</b><span>' + esc(a.biz) + '</span><span class="tap">Tap to flip back</span></div>' +
+        '</div></button>';
+    }).join('') + '</div>' +
+    '<div class="card"><h3>How they talk to each other</h3><p>The agents never talk to each other directly. Each one reads files and writes files in the client\'s folder, like staff passing paperwork through a shared filing cabinet. The Lead and the Master only <i>read</i> status and can <i>ask</i> you to run an agent. You press the button.</p></div>' +
+    '<div class="card gold"><h2>Game: who does this job?</h2><div id="q3"></div></div>' + nextBar('the-team') + '</section>';
+  };
+  VIEWS['the-team'].after = function () {
+    document.querySelectorAll('[data-flip]').forEach(function (b) { b.onclick = function () { b.classList.toggle('on'); }; });
+    var names = ['Importer', 'Sorter', 'You', 'Report Writer', 'Exporter', 'Lead Agent', 'Master Agent'];
+    var jobs = [
+      ['Turns a Wells Fargo download into a standard monthly file', 0, 'The Importer reads bank downloads and ties them to the PDF balances.'],
+      ['Decides that "SQ *SYSCO FOODS" is Food Costs', 1, 'The Sorter categorizes every transaction.'],
+      ['Approves a $62 Amazon charge as Supplies', 2, 'Only a person approves items on the Needs Review list.'],
+      ['Calculates food cost as a percent of sales', 3, 'The Report Writer\'s code calculates every number and ratio.'],
+      ['Makes the QuickBooks import file', 4, 'The Exporter makes the Excel workbook and the QuickBooks file.'],
+      ['Imports the file into QuickBooks', 2, 'A person always imports into QuickBooks. No agent ever touches QuickBooks.'],
+      ['Runs the 22-question onboarding interview for a new client', 5, 'Each client\'s Lead Agent runs onboarding and drafts the playbook.'],
+      ['Tells you which client is most behind today', 6, 'The Master Agent gives the firm-wide agenda, status only.'],
+      ['Marks the October report "sent to client"', 2, 'Only a person marks a report approved or sent. Petra AI never sends anything.'],
+      ['Pairs a credit card payment with the matching checking withdrawal', 1, 'The Sorter matches transfers by code so they are not counted twice.']
+    ];
+    quiz(document.getElementById('q3'), shuffle(jobs).map(function (j) { return { q: j[0], options: names, answer: j[1], why: j[2], inline: true }; }));
+  };
+
+  // ---------- 4. code or AI
+  VIEWS['code-or-ai'] = function () {
+    return '<section class="lesson">' + head(3, 'Code or AI?', 'This is the most important idea in the whole system. Code does all the math, matching, and reconciliation. AI only makes judgment calls.') +
+    '<div class="grid-2"><div class="card"><div class="row"><span class="pill code">Code</span><h3>Exact, repeatable, free</h3></div><p>Code is a written set of instructions the computer follows the same way every time. It never guesses. Two plus two is always four, to the cent.</p><ul class="clean small"><li>Every total, balance, and ratio</li><li>Tie-outs and transfer matching</li><li>Duplicate, refund, and large-purchase checks</li><li>The Excel and QuickBooks files</li><li>Vendor memory and playbook rules</li></ul></div>' +
+    '<div class="card"><div class="row"><span class="pill ai">AI</span><h3>Judgment, like a smart junior</h3></div><p>AI (Anthropic\'s Claude) reads a description like "JMK ENT LLC" and makes a best guess, the way a new staff accountant would. It is good at judgment and bad at being exact, so it never does math.</p><ul class="clean small"><li>Choosing a category for a brand-new vendor</li><li>Writing report sentences (with no digits)</li><li>Chatting as the Lead and Master</li><li>Follow-up questions in onboarding</li></ul></div></div>' +
+    '<div class="card"><h3>Guardrails on the AI</h3><ul class="clean"><li><b>The numbers check.</b> Every number in a Lead or Master answer must appear in the real data. If not, the agent is asked to fix it, and if it still cannot, the answer carries a warning.</li><li><b>No digits in reports.</b> The AI writes sentences with blanks, and code fills in the numbers. If it sneaks in a number, its sentence is thrown out and code writes one instead.</li><li><b>Never final.</b> An AI guess with low confidence goes to the Needs Review list.</li><li><b>Only what it needs.</b> The AI gets the description, amount, and date. Never account numbers.</li></ul></div>' +
+    '<div class="card"><h3>The AI switch and the monthly cap</h3><div class="scroll"><table><tr><th>Mode</th><th>What runs</th><th>Cost</th></tr>' +
+      '<tr><td><b>Off</b></td><td>Everything runs on code. New vendors go to review. Reports and agenda are written by code.</td><td>Free</td></tr>' +
+      '<tr><td><b>Economy</b></td><td>Claude Haiku, a smaller, cheaper model</td><td>Fractions of a cent per question</td></tr>' +
+      '<tr><td><b>Best</b></td><td>Claude Opus, the most capable model (what the agents were built and tested with)</td><td>More per call, still small</td></tr></table></div>' +
+      '<p class="small">Every AI call first asks a gate for permission. If AI is off, or the call could go over the monthly cap (at most $100), it is refused and the agent uses its free path. Every call that happens is written to a spending ledger. During the beta, AI is off by default with a $0 cap, and only the owner turns it on.</p></div>' +
+    '<div class="card gold"><h2>Game: code or AI?</h2><div id="q4"></div></div>' + nextBar('code-or-ai') + '</section>';
+  };
+  VIEWS['code-or-ai'].after = function () {
+    var items = [
+      ['Adding up October\'s food costs', 0, 'Totals are math. Code does all math, to the cent.'],
+      ['Guessing what "POS JMK ENT LLC" is', 1, 'A brand-new vendor needs judgment. With AI off, it goes to a person instead.'],
+      ['Checking that the ending balance matches the statement', 0, 'The tie-out is pure math, so it is code.'],
+      ['Spotting two identical $87.42 charges on the same day', 0, 'The duplicate check is a code rule.'],
+      ['Writing "Food costs rose this month" in the report', 1, 'The AI may write the sentence, but the number next to it comes from code.'],
+      ['Flagging every Venmo or Zelle payment', 0, 'Payment apps are a fixed code rule, so they always go to review.'],
+      ['Answering "what needs my attention first?" in friendly words', 1, 'The Lead uses AI to talk, but the facts come from code tools, and the numbers are checked.'],
+      ['Making sure each QuickBooks journal entry balances', 0, 'Debits equal credits is math, checked by code.'],
+      ['Sorting a vendor already in vendor memory', 0, 'Vendor memory is a lookup, so it is code and free. No AI needed.']
+    ];
+    quiz(document.getElementById('q4'), shuffle(items).map(function (j) { return { q: j[0], options: ['Code', 'AI'], answer: j[1], why: j[2], inline: true }; }));
+  };
+
+  // ---------- 5. trust
+  var RULES = [
+    ['Plan first', 'Every multi-step task starts with a written plan the owner approves.', 'How we work together: you approve every plan and every SOP before anything is built.'],
+    ['Ask, do not guess', 'Unclear? Ask instead of guessing.', 'The Exporter refuses to guess a QuickBooks account name and asks a person to fill it in.'],
+    ['Code does the math', 'AI only makes judgment calls.', 'Exact-cent math everywhere; the numbers check; no digits from the AI in reports.'],
+    ['Never invent anything', 'No made-up numbers, vendors, or evidence.', 'The numbers check catches any number not found in the real data.'],
+    ['Humans make final calls', 'Never approve payments or mark anything final.', 'The Needs Review list; "approved", "sent", and "imported" marks are people only.'],
+    ['Every run must tie out', 'If the books do not match the bank, stop and flag it.', 'The Importer, Sorter, Report Writer, and Exporter all tie out and stop on a failure.'],
+    ['Audit trail', 'A time-stamped log of every action, only ever added to.', 'Each client\'s activity log, plus the decisions file with names and times.'],
+    ['Fake data only', 'Until the owner says otherwise in writing.', 'Every agent and dashboard change checks that the client is marked fake.'],
+    ['No browser clicking', 'Agents never click around in websites, banking, or QuickBooks.', 'Agents only read and write files. A person imports into QuickBooks.'],
+    ['Client privacy', 'Each client\'s data stays private and separate.', 'One folder per client; vendor memory is never shared; the Master sees status only.'],
+    ['AI spending', 'AI is off with a $0 cap during the beta unless the owner turns it on.', 'The AI gate, the monthly cap, and the spending ledger.']
+  ];
+  VIEWS['trust'] = function () {
+    return '<section class="lesson">' + head(4, 'Trust and safety', 'A client trusts the firm with their money. These 11 firm rules are written in the project\'s rule book (CLAUDE.md), and each one is enforced by a real feature, not just a promise.') +
+    '<div class="card"><div class="scroll"><table><tr><th>Rule</th><th>What it means</th><th>The feature that enforces it</th></tr>' +
+      RULES.map(function (r, k) { return '<tr><td><b>' + (k + 1) + '. ' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td class="small">' + esc(r[2]) + '</td></tr>'; }).join('') + '</table></div></div>' +
+    '<div class="card"><h2>What a tie-out is</h2><p>The same thing you would do by hand: start with the beginning balance, add every deposit, subtract every withdrawal, and you must land exactly on the ending balance printed on the statement. For a credit card, the balance is what is owed, so charges raise it and payments lower it.</p>' +
+      '<div class="callout teal small">Petra stores money as whole cents (like 4596975 instead of $45,969.75), so there are never rounding errors. Off by one cent is still off.</div></div>' +
+    '<div class="card gold"><h2>Game: tie it out</h2><p class="muted">This fake checking statement does not tie out. Find out why.</p><div id="tie"></div></div>' +
+    '<div class="card"><h2>Playbooks have a safety floor</h2><p>Each client has a playbook: how they run their money and their special rules, like "Costco is always Food Costs." The Lead can suggest changes, but a person approves each one, and some things no playbook can ever change:</p><ul class="clean small"><li>Large purchase limits stay between $1,000 and $50,000.</li><li>Payment apps like Venmo always go to review.</li><li>Owner Personal, Transfers, and Uncategorized cannot be removed or renamed.</li><li>The Sorter can never be turned off.</li><li>No account numbers, passwords, or tax IDs are ever stored in a playbook.</li></ul></div>' +
+    '<div class="card gold"><h2>Check yourself</h2><div id="q5"></div></div>' + nextBar('trust') + '</section>';
+  };
+  VIEWS['trust'].after = function () {
+    var lines = [['10/01', 'BEGINNING BALANCE', null], ['10/03', 'SQUARE DEPOSIT', 2140.55], ['10/05', 'SYSCO FOODS', -1310.20], ['10/09', 'PG&E UTILITY', -412.18], ['10/12', 'SQUARE DEPOSIT', 1987.40], ['10/15', 'GUSTO PAYROLL', -3015.00], ['10/22', 'CARD SERVICES AUTOPAY', -1200.00]];
+    var start = 8000.00, activity = lines.reduce(function (s, l) { return s + (l[2] || 0); }, 0);
+    var stmtEnd = start + activity - 87.42;
+    function m(x) { var neg = x < 0; var s = '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return neg ? '(' + s + ')' : s; }
+    var el = document.getElementById('tie');
+    el.innerHTML = '<div class="scroll"><table class="ledger"><tr><th>Date</th><th>Description</th><th class="num">Amount</th></tr>' +
+      '<tr><td>10/01</td><td>BEGINNING BALANCE</td><td class="num">' + m(start) + '</td></tr>' +
+      lines.slice(1).map(function (l) { return '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td class="num">' + m(l[2]) + '</td></tr>'; }).join('') +
+      '<tr><td>10/31</td><td><b>ENDING BALANCE (statement)</b></td><td class="num"><b>' + m(stmtEnd) + '</b></td></tr></table></div>' +
+      '<div class="q" style="margin-top:12px"><div class="q-text">Step 1: what should the ending balance be, by the math?</div><div class="opts inline">' +
+      [start + activity, stmtEnd, start + activity + 87.42].sort(function (a, b) { return a - b; }).map(function (v) { return '<button type="button" class="opt" data-v="' + v.toFixed(2) + '">' + m(v) + '</button>'; }).join('') + '</div><div data-fb1></div></div>';
+    el.querySelectorAll('[data-v]').forEach(function (b) {
+      b.onclick = function () {
+        var ok = Math.abs(+b.dataset.v - (start + activity)) < 0.001;
+        el.querySelectorAll('[data-v]').forEach(function (x) { x.disabled = true; if (Math.abs(+x.dataset.v - (start + activity)) < 0.001) x.classList.add('right'); });
+        if (!ok) b.classList.add('wrong');
+        el.querySelector('[data-fb1]').innerHTML = '<div class="feedback ' + (ok ? 'good' : 'bad') + '">' + (ok ? 'Right. ' : 'Not quite. ') + 'Beginning ' + m(start) + ' plus all the activity (' + m(activity) + ') is ' + m(start + activity) + '. The statement says ' + m(stmtEnd) + ', so the books are off by $87.42.</div>' +
+          '<div class="q" style="margin-top:12px"><div class="q-text">Step 2: what is the most likely reason, and what does Petra do?</div><div class="opts">' +
+          ['A transaction of $87.42 is missing from the file, so Petra stops and flags it', 'A rounding difference, so Petra ignores it', 'The AI picked the wrong category, so Petra re-sorts it'].map(function (o, k) { return '<button type="button" class="opt" data-r="' + k + '">' + o + '</button>'; }).join('') + '</div><div data-fb2></div></div>';
+        el.querySelectorAll('[data-r]').forEach(function (r) {
+          r.onclick = function () {
+            var good = r.dataset.r === '0';
+            el.querySelectorAll('[data-r]').forEach(function (x) { x.disabled = true; if (x.dataset.r === '0') x.classList.add('right'); });
+            if (!good) r.classList.add('wrong');
+            el.querySelector('[data-fb2]').innerHTML = '<div class="feedback ' + (good ? 'good' : 'bad') + '">' + (good ? 'Exactly. ' : 'Not quite. ') + 'A difference of an exact amount usually means a missing or extra line. Categories never change a balance, and Petra never ignores a difference, even one cent. The run stops and nothing is built on numbers that do not tie out.</div>';
+          };
+        });
+      };
+    });
+    quiz(document.getElementById('q5'), [
+      { q: 'The Sorter finds the checking statement is off by $0.01. What happens?', options: ['It rounds and continues', 'It stops and flags it', 'It asks the AI to fix it'], answer: 1, why: 'Every run must tie out exactly. A failed tie-out stops the run.' },
+      { q: 'Can the Lead Agent change a client\'s playbook by itself?', options: ['Yes, if it is confident', 'No, a person approves every change', 'Only for small changes'], answer: 1, why: 'The Lead suggests; a person approves with their name; code checks the safety floor first.' },
+      { q: 'Can a log entry be edited later?', options: ['Yes, to fix typos', 'No, logs are only ever added to', 'Only by the Master Agent'], answer: 1, why: 'The audit trail is add-only, so it can be trusted as a record of what happened.' },
+      { q: 'Who can mark a month "imported into QuickBooks"?', options: ['The Exporter', 'The Master Agent', 'Only a person'], answer: 2, why: 'People make every final mark: approved, sent, and imported.' }
+    ]);
+  };
+
+  // ---------- 6. under the hood
+  var PARTS = [
+    { id: 'folders', t: 'Client folders', s: 'The filing cabinet', d: 'One folder per client (for example clients/marias-tacos). Inside: the statements, the chart of accounts, vendor memory, the playbook, results, the Needs Review list, exports, and the logs. Adding a client means adding a folder. One client\'s agents never open another client\'s folder.' },
+    { id: 'agents', t: 'Agent programs', s: 'The staff', d: 'Each agent is a Python program (Python is a common programming language) in the agents folder, next to its SOP. sorter.py, report_writer.py, exporter.py, and so on. They read files, do their job, write files, and log every step.' },
+    { id: 'sops', t: 'SOPs (INSTRUCTIONS.md)', s: 'The procedures binder', d: 'A plain-English instruction file for each agent: job, inputs, steps, rules, when unsure, outputs. Written and approved before the code. If the code and the SOP ever disagree, work stops and the owner is asked.' },
+    { id: 'files', t: 'File types', s: 'The paperwork', d: 'CSV files are simple spreadsheets that Excel opens. JSON files hold settings and memory in a structured way (like vendor-memory.json). XLSX files are full Excel workbooks. HTML files are the monthly reports, opened in a browser.' },
+    { id: 'memory', t: 'Vendor memory', s: 'The staff\'s experience', d: 'Each client\'s list of vendors it has seen and their category, with where the answer came from (AI, a person, or the test answer key). A person\'s correction always replaces the AI\'s. Never shared between clients. This is why month two is faster and cheaper than month one.' },
+    { id: 'playbook', t: 'Playbook', s: 'The client file notes', d: 'How this client runs its money: accounts (never numbers), payroll, suppliers, owner habits, special rules, reporting needs. Built from the onboarding interview. Every change is suggested, checked against the safety floor, and approved by a person, then versioned.' },
+    { id: 'dashboard', t: 'The dashboard', s: 'The front desk', d: 'A small web server (a program that shows web pages) running on your Mac at 127.0.0.1:8765. "127.0.0.1" means "this computer", so nobody else on the internet or your Wi-Fi can open it. It shows the firm overview, each client, the review list, reports, exports, and the agent chats.' },
+    { id: 'gate', t: 'The AI gate', s: 'The spending approval', d: 'tools/ai_budget.py. Every agent asks it before calling the AI. It checks the switch (off, economy, best) and the monthly cap, and writes every call to the spending ledger with its cost.' },
+    { id: 'logs', t: 'Audit logs', s: 'The general journal', d: 'logs/activity-log.csv in each client folder: a time stamp, the agent, the run, the action, and the details, for every step. Only added to, never edited or deleted.' },
+    { id: 'tests', t: 'Tests', s: 'The internal audit', d: '233 automatic checks in 12 test files, run with ./petra safety. They break things on purpose (bad tie-outs, misbehaving AI stand-ins, real-client folders) and prove the system stops. They never use the real AI and never spend money.' },
+    { id: 'petra', t: 'The petra command', s: 'The office phone', d: 'One short command for everything, typed in Terminal: ./petra sort, ./petra report, ./petra export, ./petra dashboard, ./petra safety, and more. ./petra help lists them all.' },
+    { id: 'github', t: 'GitHub backup', s: 'The off-site copy', d: 'A private online copy of the whole project, saved after each finished piece of work, with a description of what changed. Before any real client, the clients folder must be kept out of it.' }
+  ];
+  VIEWS['under-the-hood'] = function () {
+    return '<section class="lesson">' + head(5, 'Under the hood', 'The backend is just an accounting office in software. Tap any piece to see what it is and what it is like in a real office.') +
+    '<div class="card"><div class="map" id="map">' + PARTS.map(function (p) { return '<button type="button" class="box" data-part="' + p.id + '"><b>' + esc(p.t) + '</b><small>' + esc(p.s) + '</small></button>'; }).join('') + '</div><div class="callout" id="part-detail">Tap a piece above.</div></div>' +
+    '<div class="card"><h3>How a click becomes a result</h3><div class="timeline small">' + [
+      ['You press "Run sorter" on the dashboard', 'The front desk takes the request. It checks the request came from this page on this computer, and that the client is a fake test client.'],
+      ['The dashboard starts sorter.py for that one client', 'Like handing the folder to one staff member.'],
+      ['The Sorter reads the client\'s files, does its job, writes new files', 'Results spreadsheet, Needs Review list, vendor memory, and a log line for every step.'],
+      ['The dashboard reads the new files and updates the screen', 'You watch the agent\'s orb work, then see the results and what needs review.']
+    ].map(function (s, k) { return '<div class="step"><div class="n">' + (k + 1) + '</div><div class="body"><b>' + s[0] + '</b><p class="muted">' + s[1] + '</p></div></div>'; }).join('') + '</div></div>' +
+    '<div class="card"><h3>Words you will hear</h3><div class="scroll"><table>' + [
+      ['Agent', 'A program with one job and its own rules, like one staff member.'],
+      ['Model', 'The AI itself (Claude Haiku or Claude Opus), made by Anthropic.'],
+      ['API key', 'The password the system uses to reach the AI. It lives only in a private file called .env and is never shown or shared.'],
+      ['Server', 'A program that shows web pages. Ours runs only on your Mac.'],
+      ['Terminal', 'The Mac app where you type commands like ./petra dashboard.'],
+      ['Run', 'One time an agent does its job, with its own ID in the log.'],
+      ['Voice', 'The microphone button uses Chrome\'s built-in speech recognition, and answers are read aloud by your Mac. Before real clients this switches to an on-device option, because Chrome sends audio to Google.']
+    ].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>'; }).join('') + '</table></div></div>' +
+    '<div class="card gold"><h2>Game: where does it live?</h2><div id="q6"></div></div>' + nextBar('under-the-hood') + '</section>';
+  };
+  VIEWS['under-the-hood'].after = function () {
+    document.querySelectorAll('[data-part]').forEach(function (b) {
+      b.onclick = function () {
+        document.querySelectorAll('[data-part]').forEach(function (x) { x.classList.toggle('on', x === b); });
+        var p = PARTS.find(function (x) { return x.id === b.dataset.part; });
+        document.getElementById('part-detail').innerHTML = '<b>' + esc(p.t) + '</b> <span class="muted">(' + esc(p.s) + ')</span><p style="margin-top:6px">' + esc(p.d) + '</p>';
+      };
+    });
+    quiz(document.getElementById('q6'), [
+      { q: 'Where does the Anthropic API key live?', options: ['In each client folder', 'Only in the private .env file', 'In the playbook', 'In GitHub'], answer: 1, why: 'The key is only ever in .env. It is never printed, logged, or uploaded.' },
+      { q: 'What does 127.0.0.1 mean for the dashboard?', options: ['It is on the public internet', 'Only this computer can open it', 'It runs in QuickBooks', 'It is a client\'s bank'], answer: 1, why: '127.0.0.1 always means "this computer". Nobody else can reach it.' },
+      { q: 'Maria\'s Tacos learned that "SQ *SYSCO FOODS" is Food Costs. Where is that saved?', options: ['The Master Agent', 'Maria\'s vendor memory', 'Every client\'s vendor memory', 'The AI remembers it'], answer: 1, why: 'Vendor memory belongs to one client and is never shared. The AI itself remembers nothing between runs.' },
+      { q: 'You want proof the safety rules still work after a change. What do you run?', options: ['./petra safety', './petra sort', './petra help', 'Nothing, just trust it'], answer: 0, why: './petra safety runs all 233 tests, free, with no real AI and no real data.' },
+      { q: 'Where would you look to see exactly when the October report was written, and by which agent?', options: ['The playbook', 'The client\'s activity log', 'The chart of accounts', 'Vendor memory'], answer: 1, why: 'The activity log records every action with a time stamp, the agent, and the details.' }
+    ]);
+  };
+
+  // ---------- 7. spot the problem
+  var FLAGS = ['Duplicate', 'Refund', 'Personal', 'Large purchase', 'Payment app', 'Looks fine'];
+  var TXNS = [
+    { d: '10/04', desc: 'SQ *SYSCO FOODS 8834', amt: -2217.77, flags: ['Looks fine'], why: 'A known supplier in vendor memory at a normal amount. Sorted automatically as Food Costs.' },
+    { d: '10/06', desc: 'AMZN Mktp US*MK7Q2', amt: -87.42, flags: ['Duplicate'], why: 'Same vendor, same amount, same day as the next line. The duplicate check sends both to review. "Approve all safe ones" will never include either.' },
+    { d: '10/06', desc: 'AMZN Mktp US*MK7Q9', amt: -87.42, flags: ['Duplicate'], why: 'The twin of the line above.' },
+    { d: '10/09', desc: 'NETFLIX.COM CA', amt: -22.99, flags: ['Personal'], why: 'A streaming subscription is usually personal. It goes to review as possible Owner Personal, and stays "always review" for this vendor.' },
+    { d: '10/12', desc: 'COSTCO WHSE #5662 REFUND', amt: 214.60, flags: ['Refund'], why: 'Money back from a supplier. It reduces Food Costs instead of counting as sales.' },
+    { d: '10/15', desc: 'VENMO PAYMENT 1022 JMORALES', amt: -400.00, flags: ['Payment app'], why: 'Venmo, Zelle, PayPal, and Cash App can be anything (a worker, a friend, rent). A fixed code rule always sends them to review.' },
+    { d: '10/18', desc: 'TRI-VALLEY RESTAURANT SUPPLY', amt: -6850.00, flags: ['Large purchase'], why: 'Over the $5,000 large purchase amount (and a first-time vendor). It might be equipment instead of a regular expense, so a person decides.' },
+    { d: '10/21', desc: 'PG&E WEB ONLINE', amt: -412.18, flags: ['Looks fine'], why: 'A regular utility bill at a normal amount. Sorted as Utilities.' }
+  ];
+  VIEWS['spot-it'] = function () {
+    return '<section class="lesson">' + head(6, 'Spot the problem', 'This is what the Sorter does on every transaction. Here is a pretend batch from a fake restaurant. Tick what you would flag, then compare with Petra.') +
+    '<div class="card"><div id="txns">' + TXNS.map(function (t, k) {
+      return '<div class="txn" data-t="' + k + '"><div class="txn-top"><code>' + t.d + '  ' + esc(t.desc) + '</code><b class="num" style="font-variant-numeric:tabular-nums">' + (t.amt < 0 ? '($' + Math.abs(t.amt).toFixed(2) + ')' : '$' + t.amt.toFixed(2)) + '</b></div>' +
+        '<div class="flags">' + FLAGS.map(function (f) { return '<label><input type="checkbox" value="' + f + '"> ' + f + '</label>'; }).join('') + '</div><div class="verdict"></div></div>';
+    }).join('') + '</div><div class="row"><button class="btn primary" type="button" id="spot-check">Check with Petra</button><button class="btn" type="button" id="spot-reset">Clear</button></div><div id="spot-score"></div></div>' +
+    '<div class="card"><h3>Every problem check the Sorter runs</h3><ul class="clean small"><li><b>Possible duplicate:</b> same amount, same vendor, close dates.</li><li><b>Refund:</b> money back from a vendor; it reduces that expense.</li><li><b>Personal:</b> things like groceries at home or streaming; goes to Owner Personal for review.</li><li><b>Unusual amount:</b> far above what this vendor usually charges.</li><li><b>Large purchase:</b> over $5,000, or a first-time vendor over $2,500 (each client\'s playbook can adjust these within the safety floor).</li><li><b>Payment apps:</b> Venmo, Zelle, PayPal, Cash App, always reviewed.</li><li><b>Income with money out:</b> a category that does not fit the direction of the money.</li></ul>' +
+    '<p class="small muted">On the three fake test clients, every planted problem reached a person, and there were 0 dangerous misses. These are fake-data test results, not results on real clients.</p></div>' + nextBar('spot-it') + '</section>';
+  };
+  VIEWS['spot-it'].after = function () {
+    document.getElementById('spot-check').onclick = function () {
+      var right = 0;
+      TXNS.forEach(function (t, k) {
+        var row = document.querySelector('[data-t="' + k + '"]');
+        var mine = [].slice.call(row.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+        var ok = mine.length === t.flags.length && t.flags.every(function (f) { return mine.indexOf(f) >= 0; });
+        if (ok) right++;
+        row.querySelector('.verdict').innerHTML = '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>Petra: ' + t.flags.join(', ') + '.</b> ' + esc(t.why) + '</div>';
+      });
+      document.getElementById('spot-score').innerHTML = '<div class="score">' + right + ' of ' + TXNS.length + '</div><p class="muted small">' + (right === TXNS.length ? 'You think like the Sorter.' : 'Read the notes under each line, then clear and try again.') + '</p>';
+    };
+    document.getElementById('spot-reset').onclick = function () { document.querySelectorAll('#txns input').forEach(function (i) { i.checked = false; }); document.querySelectorAll('.verdict').forEach(function (v) { v.innerHTML = ''; }); document.getElementById('spot-score').innerHTML = ''; };
+  };
+
+  // ---------- 8. explain it
+  var SCRIPTS = [
+    ['For Dad', 'Dad, this does the part of bookkeeping you have been doing in Excel by hand. It reads the bank and card statements, checks they tie out to the cent, and sorts every transaction. Anything it is not sure about, like a Venmo payment or a big purchase, goes on a short list for you to decide. Then it builds the Excel workbook you would review and a file you import into QuickBooks yourself. It never touches QuickBooks and never marks anything final. Every step is logged, so you can see exactly why it did what it did. I want to pilot it on two or three clients with you reviewing everything, and measure how many hours it saves.'],
+    ['For a new client', 'We use our own bookkeeping system, Petra AI, together with our accountants. You send us your statements each month. The system checks they balance to the cent, sorts every transaction, and flags anything unusual, like a duplicate charge or a large purchase. One of our accountants reviews every flagged item, and you get a plain-English report each month with any questions we have. Your books end up in QuickBooks as usual. Your information stays in its own private folder, separate from every other client.'],
+    ['For a skeptical CPA', 'The AI never does arithmetic. Code handles every total, tie-out, and match in integer cents, and every run must tie out to the statement or it stops. The AI only suggests categories for vendors it has not seen before and writes report sentences, which are not allowed to contain digits. Low-confidence items go to a human review list, and every final mark is made by a person. There is an append-only audit log of every action, and an automated test suite of 233 checks proves the controls hold. Accuracy is measured against answer keys on test clients.']
+  ];
+  var TOUGH = [
+    ['Is my data safe?', 'Each client\'s data lives in its own folder on the firm\'s computer. Agents working on one client never read another client\'s files, and the dashboard can only be opened on that computer. When AI is used, it gets only the description, amount, and date of a transaction, never account numbers. (Before real clients, we are also finishing a few more protections, like keeping client files out of the online backup and using on-device voice.)'],
+    ['What if the AI is wrong?', 'It is designed for that. The AI only guesses categories for new vendors, and anything it is unsure about goes to an accountant. Totals are calculated by code, not AI. And every number in an AI answer is checked against the real data.'],
+    ['Does this replace my bookkeeper?', 'No. It replaces the typing and sorting. A Petra accountant still reviews, decides the uncertain items, and approves your report.'],
+    ['Will it work with QuickBooks?', 'Yes. It prepares a QuickBooks import file, and an accountant imports it. Your books stay in QuickBooks like always.'],
+    ['How accurate is it?', 'On our test clients (made-up businesses with answer keys), it sorted 97.5% to 99.6% correctly, and every planted problem reached a person. We will measure real accuracy during the pilot before making any promises.'],
+    ['What does it cost to run?', 'Most of it is code, which is free to run. AI is only used for new vendors and writing, under a monthly cap the owner sets. As vendor memory grows, AI use drops.']
+  ];
+  VIEWS['explain-it'] = function () {
+    return '<section class="lesson">' + head(7, 'Explaining it to others', 'Ready-made words for three audiences, and honest answers to the tough questions. Read them out loud a few times and they become yours.') +
+    SCRIPTS.map(function (s, k) { return '<div class="card"><div class="row between"><h3>' + esc(s[0]) + '</h3><button class="btn" type="button" data-copy="' + k + '">Copy</button></div><p class="script" id="script-' + k + '">' + esc(s[1]) + '</p></div>'; }).join('') +
+    '<div class="card gold"><h2>Tough questions, flashcard style</h2><p class="muted">Say your answer out loud first, then tap to compare.</p><div class="grid-2">' +
+      TOUGH.map(function (t) { return '<button type="button" class="flip" data-flip style="min-height:220px"><div class="flip-in" style="min-height:220px"><div class="face"><span class="eyebrow">Client asks</span><h3>' + esc(t[0]) + '</h3><span class="tap">Tap for a good answer</span></div><div class="face back"><span class="small">' + esc(t[1]) + '</span><span class="tap">Tap to flip back</span></div></div></button>'; }).join('') +
+    '</div></div>' +
+    '<div class="card"><h3>Say this, not that</h3><div class="scroll"><table><tr><th>Avoid</th><th>Say instead</th><th>Why</th></tr>' +
+      '<tr><td>"The AI does your books."</td><td>"Our system does the sorting, and our accountant reviews it."</td><td>A person makes every final call.</td></tr>' +
+      '<tr><td>"It is 99.6% accurate."</td><td>"It scored 97.5% to 99.6% on our test clients, and we are measuring real results in our pilot."</td><td>Those are fake-data results. Never overstate.</td></tr>' +
+      '<tr><td>"It connects to your QuickBooks."</td><td>"It prepares the file, and we import it into your QuickBooks."</td><td>No agent touches QuickBooks.</td></tr>' +
+      '<tr><td>"It is completely automatic."</td><td>"It handles the repetitive work, so our time goes to the judgment calls."</td><td>That is the real value, and it is true.</td></tr></table></div></div>' +
+    nextBar('explain-it') + '</section>';
+  };
+  VIEWS['explain-it'].after = function () {
+    document.querySelectorAll('[data-flip]').forEach(function (b) { b.onclick = function () { b.classList.toggle('on'); }; });
+    document.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.onclick = function () {
+        var text = SCRIPTS[+b.dataset.copy][1];
+        try {
+          navigator.clipboard.writeText(text).then(function () { b.textContent = 'Copied'; }, select);
+        } catch (e) { select(); }
+        function select() { var r = document.createRange(); r.selectNodeContents(document.getElementById('script-' + b.dataset.copy)); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press Copy'; }
+      };
+    });
+  };
+
+  // ---------- final exam
+  var EXAM = [
+    { q: 'What does the Sorter do before it sorts anything?', options: ['Asks the AI', 'Ties out every statement', 'Emails the client', 'Imports into QuickBooks'], answer: 1, why: 'Tie-out first. If it fails, the run stops.' },
+    { q: 'In what order does the Sorter decide a category?', options: ['AI, memory, playbook, human', 'Human decisions, playbook, vendor memory, then AI', 'Vendor memory, then AI, then human', 'Random'], answer: 1, why: 'A person\'s decision always wins, then the client\'s rules, then experience, and AI only for brand-new vendors.' },
+    { q: 'With AI off, what happens to a brand-new vendor?', options: ['It is skipped', 'It goes to Needs Review for a person to categorize once', 'It is marked Owner Personal', 'The run stops'], answer: 1, why: 'Tick "use for this vendor from now on" and it is sorted free every month after.' },
+    { q: 'Which agent never sees a client\'s transactions?', options: ['Lead Agent', 'Sorter', 'Master Agent', 'Report Writer'], answer: 2, why: 'The Master sees status only and hands detail questions to the client\'s Lead.' },
+    { q: 'What does the Exporter do if items are still waiting for review?', options: ['Makes the QuickBooks file anyway', 'Makes the Excel workbook but no QuickBooks file', 'Approves them', 'Deletes them'], answer: 1, why: 'The import file is only made when the month ties out, nothing is open, and every account has a QuickBooks match.' },
+    { q: 'A card payment appears on checking and on the card. How many journal entries does it become?', options: ['Zero', 'One', 'Two', 'Three'], answer: 1, why: 'Code pairs the two lines into one entry: debit the credit card, credit checking.' },
+    { q: 'Can the AI write "$4,210" in a monthly report?', options: ['Yes', 'No, code fills every number', 'Only in economy mode'], answer: 1, why: 'The AI writes sentences with blanks. A sentence with a digit is rejected and code writes it instead.' },
+    { q: 'Who marks a report "sent to client"?', options: ['The Report Writer', 'The Lead Agent', 'A person', 'Nobody'], answer: 2, why: 'People only, and only after it is marked approved.' },
+    { q: 'What happens if a Lead Agent\'s answer contains a number not found in the data?', options: ['It is shown anyway', 'It is asked to fix it, and if it cannot, a warning is shown', 'The client is emailed'], answer: 1, why: 'That is the numbers check.' },
+    { q: 'Why does month two cost less AI than month one?', options: ['Prices drop', 'Vendor memory remembers vendors already seen', 'The AI gets lazy', 'It skips transactions'], answer: 1, why: 'Known vendors are sorted by code from memory, free.' },
+    { q: 'Where does the onboarding interview\'s result go?', options: ['Straight into effect', 'Into the playbook, after a person approves the changes', 'Into vendor memory', 'Into QuickBooks'], answer: 1, why: 'The Lead drafts playbook changes; a person approves them.' },
+    { q: 'What is the most the monthly AI cap can be set to?', options: ['$10', '$100', '$1,000', 'No limit'], answer: 1, why: 'The cap must be between $0 and $100, and a cap above $0 is required to turn AI on.' },
+    { q: 'What does "Approve all safe ones" never include?', options: ['Known vendors', 'Duplicates and personal charges', 'Items with high confidence', 'Small amounts'], answer: 1, why: 'Risky items always need a one-by-one look.' },
+    { q: 'What is a playbook?', options: ['The AI\'s memory', 'How one client runs its money and its special rules', 'The firm\'s rule book', 'A QuickBooks setting'], answer: 1, why: 'One per client, built from onboarding, changed only with a person\'s approval.' },
+    { q: 'Which can a playbook NEVER do?', options: ['Add a vendor rule', 'Set the large purchase amount to $500', 'Add a category', 'Add an open question'], answer: 1, why: 'The safety floor keeps large purchase amounts between $1,000 and $50,000.' },
+    { q: 'What runs when you type ./petra safety?', options: ['The Sorter', 'All the automatic tests', 'The AI', 'A backup'], answer: 1, why: '233 checks, free, nothing real touched.' },
+    { q: 'Why can nobody else open the dashboard?', options: ['It has a long password', 'It only listens on 127.0.0.1, this computer', 'It is hidden', 'It is in QuickBooks'], answer: 1, why: 'It is bound to this computer only, and it also checks every request.' },
+    { q: 'What must be true before using any real client data?', options: ['Nothing', 'The owner says so in writing, and the real-data safety work is done', 'AI must be on', 'The client signs up online'], answer: 1, why: 'Fake data only until the owner says otherwise in writing. PILOT-PREP.md lists the remaining steps.' },
+    { q: 'What is the honest way to describe accuracy to a client today?', options: ['"It is 99.6% accurate"', '"It scored 97.5% to 99.6% on test clients, and we are measuring real results"', '"It is never wrong"'], answer: 1, why: 'Current numbers are from fake test clients only.' },
+    { q: 'What proves the hours-saved number to new clients?', options: ['A guess', 'Measured review time and run time, tracked every month', 'The AI\'s opinion'], answer: 1, why: 'Review time is measured per decision, so the proof is real.' }
+  ];
+  VIEWS['final-exam'] = function () {
+    var passed = done['final-exam'];
+    return '<section class="lesson"><div style="display:grid;gap:10px"><div class="eyebrow">Final exam</div><h1>Become Petra Certified</h1><p class="lede">' + EXAM.length + ' questions from every lesson. Score 16 or better to earn the badge. Take it as many times as you like.</p></div>' +
+      '<div class="card" id="badge-card"' + (passed ? '' : ' hidden') + '><div class="badge">Petra<br>Certified</div><p style="text-align:center;margin:0 auto">You can explain every agent, every safeguard, and what Petra AI means for the firm.</p></div>' +
+      '<div class="card gold"><div id="exam"></div></div></section>';
+  };
+  VIEWS['final-exam'].after = function () {
+    quiz(document.getElementById('exam'), shuffle(EXAM), function (right) {
+      if (right >= 16) { markDone('final-exam'); document.getElementById('badge-card').hidden = false; document.getElementById('badge-card').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+  };
+
+  // ---------- router
+  function render() {
+    var id = current();
+    document.getElementById('view').innerHTML = VIEWS[id]();
+    if (VIEWS[id].after) VIEWS[id].after();
+    document.querySelectorAll('#view [data-go]').forEach(function (b) {
+      b.onclick = function () { if (b.dataset.finish) markDone(b.dataset.finish); location.hash = b.dataset.go; };
+    });
+    drawNav();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>

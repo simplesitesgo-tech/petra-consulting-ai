@@ -164,6 +164,7 @@ petra-consulting-ai/
     test_onboarding_dashboard.py  Dashboard onboarding: Add client, the interview, draft, approve all, fake statements
     test_ai_budget.py        AI off sends nothing to the AI; every agent's free path; the switch, cap, and ledger
     test_exporter.py         Exporter: balanced entries, ties to the statement, no double counting, blocked when not ready, imported mark
+  learning/                  learn-petra.html: the owner's training module (8 lessons, games, final exam). Update it when features change.
   design/                    Design guide for all future screens
     DESIGN-GUIDE.md
 ```
