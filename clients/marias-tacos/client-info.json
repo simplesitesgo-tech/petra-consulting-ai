@@ -1,0 +1,19 @@
+{
+  "client_name": "Maria's Tacos",
+  "business_type": "Restaurant",
+  "location": "San Luis Obispo, CA",
+  "employees": 8,
+  "is_fake_test_client": true,
+  "notes": "Fake test client. All data is made up for testing.",
+  "fake_data": {
+    "created_by": "tools/make_fake_client.py",
+    "created_at": "2026-11-16T18:14:24",
+    "months": [
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "seed": 42,
+    "transactions": 240
+  }
+}

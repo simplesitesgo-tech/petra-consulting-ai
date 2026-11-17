@@ -1,0 +1,501 @@
+transaction_id,account,date,description,amount,category,confidence,source,needs_review,reason,vendor
+card-2026-05-001,card,2026-05-01,SHELL OIL 57442148,-129.86,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-05-002,card,2026-05-02,SHELL OIL 57449707,-58.08,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-05-003,card,2026-05-04,SPOTIFY USA,-11.99,Owner Personal (Not Business),high,vendor memory,yes,Vendor is marked 'always review' in vendor memory.,SPOTIFY USA
+card-2026-05-004,card,2026-05-04,WINSUPPLY OF HAYWARD,-361.61,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-05-005,card,2026-05-04,SHELL OIL 57446106,-87.64,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-05-006,card,2026-05-05,HARBOR FREIGHT TOOLS 700,-301.82,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-05-007,card,2026-05-05,THE HOME DEPOT #6612,-68.31,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-05-008,card,2026-05-06,SHELL OIL 57448304,-99.07,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-05-009,card,2026-05-07,SHELL OIL 57448302,-102.50,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-05-010,card,2026-05-08,CHEVRON 1081,-142.69,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-05-011,card,2026-05-08,THE HOME DEPOT #6612,-493.95,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-05-012,card,2026-05-08,VZWRLSS*MY VZ VB P,-412.80,Phone and Software,high,vendor memory,no,,VZWRLSS VZ VB P
+card-2026-05-013,card,2026-05-09,ARCO #2219,-116.29,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-05-014,card,2026-05-10,FERGUSON ENT #4814,-1900.64,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-015,card,2026-05-10,AMZN Mktp US*BWHVLXYW,-77.83,Uncategorized,low,AI,yes,"Low confidence: Amazon sells almost everything, so these could be tools, parts, office items, or personal purchases. Receipts are needed to decide.",AMZN MKTP US
+card-2026-05-016,card,2026-05-10,CHEVRON 5678,-144.62,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-05-017,card,2026-05-10,HOUSECALL PRO,-189.00,Phone and Software,high,vendor memory,no,,HOUSECALL PRO
+card-2026-05-018,card,2026-05-11,HOME DEPOT PRO 6612,-797.06,Materials and Parts,high,vendor memory,no,,HOME DEPOT PRO
+card-2026-05-019,card,2026-05-11,INTUIT *QBOOKS ONLINE,-90.00,Phone and Software,high,vendor memory,no,,INTUIT *QBOOKS ONLINE
+card-2026-05-020,card,2026-05-12,FERGUSON ENT #3126,-392.57,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-021,card,2026-05-12,FERGUSON ENT #5103,-297.61,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-022,card,2026-05-13,FERGUSON ENT #8776,-469.91,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-023,card,2026-05-13,GOOGLE *ADS9319,-913.28,Advertising,high,vendor memory,no,,GOOGLE
+card-2026-05-024,card,2026-05-14,YELP INC 877-767-9357,-350.00,Advertising,high,vendor memory,no,,YELP INC
+card-2026-05-025,card,2026-05-15,CHEVRON 7267,-140.92,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-05-026,card,2026-05-15,WINSUPPLY OF HAYWARD,-289.30,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-05-027,card,2026-05-15,STAPLES 7844447,-21.89,Office Supplies,high,vendor memory,no,,STAPLES
+card-2026-05-028,card,2026-05-16,SHELL OIL 57442630,-99.03,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-05-029,card,2026-05-17,FERGUSON ENT #4104,-1694.54,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-030,card,2026-05-17,LOWE'S #4525,-130.85,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-05-031,card,2026-05-18,SHELL OIL 57449617,-70.06,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-05-032,card,2026-05-19,OREILLY AUTO 4767,-35.26,Vehicle and Fuel,high,vendor memory,no,,OREILLY AUTO
+card-2026-05-033,card,2026-05-21,FERGUSON ENT #2718,-1195.57,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-034,card,2026-05-22,CHEVRON 9944,-141.10,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-05-035,card,2026-05-25,WINSUPPLY OF HAYWARD,-418.98,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-05-036,card,2026-05-25,AUTOPAY PAYMENT THANK YOU,4118.62,Credit Card Payment (Transfer),high,code: transfer match,no,,AUTOPAY PAYMENT THANK YOU
+card-2026-05-037,card,2026-05-26,ARCO #3282,-91.41,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-05-038,card,2026-05-27,FERGUSON ENT #9404,-2124.35,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-039,card,2026-05-27,FERGUSON ENT #9289,-1248.45,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-040,card,2026-05-27,HOMEDEPOT.COM,-503.15,Materials and Parts,high,vendor memory,no,,HOMEDEPOT.COM
+card-2026-05-041,card,2026-05-29,CHEVRON 8057,-101.87,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-05-042,card,2026-05-29,FERGUSON ENT #4569,-1061.46,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-05-043,card,2026-05-30,WINSUPPLY OF HAYWARD,-558.93,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-05-044,card,2026-05-31,HARBOR FREIGHT TOOLS 375,-334.55,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-06-001,card,2026-06-01,LOWE'S #3565,-172.26,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-06-002,card,2026-06-02,FERGUSON ENT #9979,-1549.25,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-003,card,2026-06-02,FERGUSON ENT #3334,-1695.84,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-004,card,2026-06-02,HOMEDEPOT.COM,-173.67,Materials and Parts,high,vendor memory,no,,HOMEDEPOT.COM
+card-2026-06-005,card,2026-06-03,AMZN Mktp US*WNSFKS7D,-61.92,Uncategorized,low,AI,yes,"Low confidence: Amazon sells almost everything, so these could be tools, parts, office items, or personal purchases. Receipts are needed to decide.",AMZN MKTP US
+card-2026-06-006,card,2026-06-03,SHELL OIL 57449263,-127.41,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-06-007,card,2026-06-06,FERGUSON ENT #5442,-1292.73,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-008,card,2026-06-06,SHELL OIL 57441057,-58.82,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-06-009,card,2026-06-06,WINSUPPLY OF HAYWARD,-984.36,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-06-010,card,2026-06-07,CHEVRON 3997,-137.48,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-06-011,card,2026-06-08,SHELL OIL 57448508,-128.20,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-06-012,card,2026-06-08,VZWRLSS*MY VZ VB P,-412.80,Phone and Software,high,vendor memory,no,,VZWRLSS VZ VB P
+card-2026-06-013,card,2026-06-09,AMZN Mktp US*3FS7HJSL,-89.14,Uncategorized,low,AI,yes,"Low confidence: Amazon sells almost everything, so these could be tools, parts, office items, or personal purchases. Receipts are needed to decide.",AMZN MKTP US
+card-2026-06-014,card,2026-06-10,HOUSECALL PRO,-189.00,Phone and Software,high,vendor memory,no,,HOUSECALL PRO
+card-2026-06-015,card,2026-06-10,THE HOME DEPOT #6612,-313.83,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-06-016,card,2026-06-11,INTUIT *QBOOKS ONLINE,-90.00,Phone and Software,high,vendor memory,no,,INTUIT *QBOOKS ONLINE
+card-2026-06-017,card,2026-06-13,HARBOR FREIGHT TOOLS 168,-110.17,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-06-018,card,2026-06-13,GOOGLE *ADS9135,-686.97,Advertising,high,vendor memory,no,,GOOGLE
+card-2026-06-019,card,2026-06-13,WINSUPPLY OF HAYWARD,-1013.55,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-06-020,card,2026-06-13,HARBOR FREIGHT TOOLS 571,-279.02,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-06-021,card,2026-06-14,HARBOR FREIGHT TOOLS 289,-283.66,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-06-022,card,2026-06-14,YELP INC 877-767-9357,-350.00,Advertising,high,vendor memory,no,,YELP INC
+card-2026-06-023,card,2026-06-17,RIDGID TOOL STORE,-1689.00,Tools and Equipment,high,vendor memory,no,,RIDGID TOOL STORE
+card-2026-06-024,card,2026-06-17,FERGUSON ENT #7284,-660.20,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-025,card,2026-06-18,CHEVRON 7882,-110.17,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-06-026,card,2026-06-19,THE HOME DEPOT #6612,-274.08,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-06-027,card,2026-06-20,CHEVRON 4565,-117.29,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-06-028,card,2026-06-20,FERGUSON ENT #1103,-931.43,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-029,card,2026-06-20,FERGUSON ENT #2795,-2169.11,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-030,card,2026-06-21,CHEVRON 2413,-123.55,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-06-031,card,2026-06-21,FERGUSON ENT #2347,-591.49,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-032,card,2026-06-22,STAPLES 6311783,-26.24,Office Supplies,high,vendor memory,no,,STAPLES
+card-2026-06-033,card,2026-06-22,COSTCO WHSE #1013 DUBLIN,-243.18,Uncategorized,low,AI (invalid answer),yes,"AI suggested 'Owner Personal (Not Business) (Equity)', which is not in the chart of accounts.",COSTCO WHSE DUBLIN
+card-2026-06-034,card,2026-06-24,THE HOME DEPOT #6612,-375.20,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-06-035,card,2026-06-24,FERGUSON ENT #4333,-1958.24,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-036,card,2026-06-24,FERGUSON ENT #1673,-754.87,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-037,card,2026-06-25,THE HOME DEPOT #6612,-387.81,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-06-038,card,2026-06-25,AUTOPAY PAYMENT THANK YOU,18270.80,Credit Card Payment (Transfer),high,code: transfer match,no,,AUTOPAY PAYMENT THANK YOU
+card-2026-06-039,card,2026-06-25,FERGUSON ENT #4230,-1203.63,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-06-040,card,2026-06-26,HARBOR FREIGHT TOOLS 408,-169.32,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-06-041,card,2026-06-26,LOWE'S #3532,-159.53,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-06-042,card,2026-06-27,CHEVRON 4638,-86.25,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-06-043,card,2026-06-28,STAPLES 9543668,-94.22,Office Supplies,high,vendor memory,yes,Much larger than usual for this vendor (usual is about $30.10).,STAPLES
+card-2026-06-044,card,2026-06-29,OREILLY AUTO 3231,-153.81,Vehicle and Fuel,high,vendor memory,no,,OREILLY AUTO
+card-2026-06-045,card,2026-06-29,ARCO #3764,-80.87,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-07-001,card,2026-07-02,THE HOME DEPOT #6612,-581.80,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-07-002,card,2026-07-02,STAPLES 6319947,-33.97,Office Supplies,high,vendor memory,no,,STAPLES
+card-2026-07-003,card,2026-07-03,WINSUPPLY OF HAYWARD,-1009.77,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-07-004,card,2026-07-03,WINSUPPLY OF HAYWARD,-1122.43,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-07-005,card,2026-07-04,CHEVRON 5333,-79.40,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-07-006,card,2026-07-05,LOWE'S #2547,-140.95,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-07-007,card,2026-07-06,HARBOR FREIGHT TOOLS 784,-99.24,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-07-008,card,2026-07-08,VZWRLSS*MY VZ VB P,-412.80,Phone and Software,high,vendor memory,no,,VZWRLSS VZ VB P
+card-2026-07-009,card,2026-07-10,HOUSECALL PRO,-189.00,Phone and Software,high,vendor memory,no,,HOUSECALL PRO
+card-2026-07-010,card,2026-07-10,FERGUSON ENT #4471,-485.00,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-07-011,card,2026-07-10,FERGUSON ENT #4471,-485.00,Materials and Parts,high,vendor memory,yes,"Same vendor, same amount, same day as card-2026-07-010. Possible duplicate charge.",FERGUSON ENT
+card-2026-07-012,card,2026-07-11,INTUIT *QBOOKS ONLINE,-90.00,Phone and Software,high,vendor memory,no,,INTUIT *QBOOKS ONLINE
+card-2026-07-013,card,2026-07-13,GOOGLE *ADS7900,-881.82,Advertising,high,vendor memory,no,,GOOGLE
+card-2026-07-014,card,2026-07-14,ARCO #4045,-105.60,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-07-015,card,2026-07-14,YELP INC 877-767-9357,-350.00,Advertising,high,vendor memory,no,,YELP INC
+card-2026-07-016,card,2026-07-15,THE HOME DEPOT #6612,-285.73,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-07-017,card,2026-07-15,AMZN Mktp US*C2GXZ3FX,-129.99,Uncategorized,low,AI,yes,"Low confidence: Amazon sells almost everything, so these could be tools, parts, office items, or personal purchases. Receipts are needed to decide.",AMZN MKTP US
+card-2026-07-018,card,2026-07-16,WINSUPPLY OF HAYWARD,-1188.02,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-07-019,card,2026-07-16,HOMEDEPOT.COM,-304.58,Materials and Parts,high,vendor memory,no,,HOMEDEPOT.COM
+card-2026-07-020,card,2026-07-16,THE HOME DEPOT #6612,-357.79,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-07-021,card,2026-07-16,HOME DEPOT PRO 6612,-768.83,Materials and Parts,high,vendor memory,no,,HOME DEPOT PRO
+card-2026-07-022,card,2026-07-16,SQ *BAY AREA TOOL REPAIR,-251.57,Repairs,high,vendor memory,no,,SQ *BAY AREA TOOL REPAIR
+card-2026-07-023,card,2026-07-19,CHEVRON 4827,-83.38,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-07-024,card,2026-07-20,FERGUSON ENT #1108,-2175.68,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-07-025,card,2026-07-20,CHEVRON 2359,-84.09,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-07-026,card,2026-07-21,HOME DEPOT PRO 6612,-117.39,Materials and Parts,high,vendor memory,no,,HOME DEPOT PRO
+card-2026-07-027,card,2026-07-21,SHELL OIL 57444233,-103.66,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-07-028,card,2026-07-22,CITY OF DUBLIN PERMITS,-229.41,Licenses and Permits,high,vendor memory,no,,CITY OF DUBLIN PERMITS
+card-2026-07-029,card,2026-07-22,CHEVRON 3502,-119.38,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-07-030,card,2026-07-23,WINSUPPLY OF HAYWARD,-542.19,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-07-031,card,2026-07-23,THE HOME DEPOT #6612,-408.68,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-07-032,card,2026-07-24,FERGUSON ENT #2539,-1116.27,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-07-033,card,2026-07-25,SHELL OIL 57449205,-64.85,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-07-034,card,2026-07-25,AUTOPAY PAYMENT THANK YOU,22559.57,Credit Card Payment (Transfer),high,code: transfer match,no,,AUTOPAY PAYMENT THANK YOU
+card-2026-07-035,card,2026-07-26,HARBOR FREIGHT TOOLS 466,-224.29,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-07-036,card,2026-07-26,SHELL OIL 57444416,-80.01,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-07-037,card,2026-07-27,FERGUSON ENT #1245,-1154.79,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-07-038,card,2026-07-28,CITY OF DUBLIN PERMITS,-511.89,Licenses and Permits,high,vendor memory,no,,CITY OF DUBLIN PERMITS
+card-2026-07-039,card,2026-07-29,SHELL OIL 57441555,-78.67,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-07-040,card,2026-07-29,SHELL OIL 57449050,-78.66,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-08-001,card,2026-08-04,FERGUSON ENT #4071,-1641.45,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-08-002,card,2026-08-05,LOWE'S #4726,-207.47,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-08-003,card,2026-08-06,FERGUSON ENT #5473,-368.41,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-08-004,card,2026-08-07,THE HOME DEPOT #6612,-233.66,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-08-005,card,2026-08-08,CHEVRON 7014,-90.48,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-08-006,card,2026-08-08,VZWRLSS*MY VZ VB P,-412.80,Phone and Software,high,vendor memory,no,,VZWRLSS VZ VB P
+card-2026-08-007,card,2026-08-08,HOMEDEPOT.COM,-575.12,Materials and Parts,high,vendor memory,no,,HOMEDEPOT.COM
+card-2026-08-008,card,2026-08-09,CA CSLB LICENSE RENEWAL,-450.00,Licenses and Permits,high,vendor memory,no,,CA CSLB LICENSE RENEWAL
+card-2026-08-009,card,2026-08-10,FERGUSON ENT #1492,-906.56,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-08-010,card,2026-08-10,FERGUSON ENT #1492,-906.56,Materials and Parts,high,vendor memory,yes,"Same vendor, same amount, same day as card-2026-08-009. Possible duplicate charge.",FERGUSON ENT
+card-2026-08-011,card,2026-08-10,HOUSECALL PRO,-189.00,Phone and Software,high,vendor memory,no,,HOUSECALL PRO
+card-2026-08-012,card,2026-08-10,FERGUSON ENT #5723,-1315.73,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-08-013,card,2026-08-10,SHELL OIL 57444969,-60.07,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-08-014,card,2026-08-10,AMZN Mktp US*D0QA2EID,-86.50,Uncategorized,low,AI,yes,"Low confidence: Amazon sells almost everything, so these could be tools, parts, office items, or personal purchases. Receipts are needed to decide.",AMZN MKTP US
+card-2026-08-015,card,2026-08-11,INTUIT *QBOOKS ONLINE,-90.00,Phone and Software,high,vendor memory,no,,INTUIT *QBOOKS ONLINE
+card-2026-08-016,card,2026-08-11,SHELL OIL 57443402,-139.76,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-08-017,card,2026-08-13,GOOGLE *ADS6480,-794.34,Advertising,high,vendor memory,no,,GOOGLE
+card-2026-08-018,card,2026-08-14,SHELL OIL 57441645,-93.77,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-08-019,card,2026-08-14,YELP INC 877-767-9357,-350.00,Advertising,high,vendor memory,no,,YELP INC
+card-2026-08-020,card,2026-08-15,WINSUPPLY OF HAYWARD,-284.82,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-08-021,card,2026-08-15,ARCO #5975,-94.89,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-08-022,card,2026-08-17,SHELL OIL 57442802,-100.81,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-08-023,card,2026-08-17,SHELL OIL 57444694,-58.41,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-08-024,card,2026-08-18,TVM SVCS LLC 925,-1386.40,Uncategorized,low,AI,yes,"Low confidence: The name TVM SVCS LLC does not tell us what this business does, so we need more details.",TVM SVCS LLC
+card-2026-08-025,card,2026-08-18,FERGUSON ENT #6701,-425.10,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-08-026,card,2026-08-18,WINSUPPLY OF HAYWARD,-576.61,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-08-027,card,2026-08-18,WINSUPPLY OF HAYWARD,-652.23,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-08-028,card,2026-08-19,FERGUSON ENT #7498,-1461.24,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-08-029,card,2026-08-19,CHEVRON 7334,-96.30,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-08-030,card,2026-08-19,ARCO #1076,-98.73,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-08-031,card,2026-08-21,THE HOME DEPOT #6612,-149.43,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-08-032,card,2026-08-21,SQ *BAY AREA TOOL REPAIR,-278.90,Repairs,high,vendor memory,no,,SQ *BAY AREA TOOL REPAIR
+card-2026-08-033,card,2026-08-24,ARCO #5704,-94.75,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-08-034,card,2026-08-25,AUTOPAY PAYMENT THANK YOU,16526.58,Credit Card Payment (Transfer),high,code: transfer match,no,,AUTOPAY PAYMENT THANK YOU
+card-2026-08-035,card,2026-08-27,LOWE'S #9611,-227.52,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-08-036,card,2026-08-30,CHEVRON 8208,-84.31,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-08-037,card,2026-08-30,SHELL OIL 57442646,-60.86,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-08-038,card,2026-08-30,LOWE'S #3659,-145.55,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-08-039,card,2026-08-31,CHEVRON 5397,-144.17,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-08-040,card,2026-08-31,SQ *BAY AREA TOOL REPAIR,-298.07,Repairs,high,vendor memory,no,,SQ *BAY AREA TOOL REPAIR
+card-2026-09-001,card,2026-09-01,ARCO #7476,-113.44,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-09-002,card,2026-09-01,FERGUSON ENT #3888,-1996.15,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-003,card,2026-09-02,LOWE'S #8200,-308.74,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-09-004,card,2026-09-02,FERGUSON ENT #7901,-1599.05,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-005,card,2026-09-05,WINSUPPLY OF HAYWARD,-730.89,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-09-006,card,2026-09-05,ARCO #6758,-102.50,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-09-007,card,2026-09-05,CHEVRON 7653,-135.55,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-09-008,card,2026-09-06,THE HOME DEPOT #6612,-458.18,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-09-009,card,2026-09-08,VZWRLSS*MY VZ VB P,-412.80,Phone and Software,high,vendor memory,no,,VZWRLSS VZ VB P
+card-2026-09-010,card,2026-09-10,FERGUSON ENT #2314,-1829.74,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-011,card,2026-09-10,HOUSECALL PRO,-189.00,Phone and Software,high,vendor memory,no,,HOUSECALL PRO
+card-2026-09-012,card,2026-09-10,FERGUSON ENT #6906,-282.43,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-013,card,2026-09-10,FERGUSON ENT #8260,-260.99,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-014,card,2026-09-11,INTUIT *QBOOKS ONLINE,-90.00,Phone and Software,high,vendor memory,no,,INTUIT *QBOOKS ONLINE
+card-2026-09-015,card,2026-09-12,WINSUPPLY OF HAYWARD,-153.67,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-09-016,card,2026-09-12,FERGUSON ENT #4471 CREDIT,486.20,Materials and Parts,high,vendor memory,yes,Money came back from a vendor. Looks like a refund. Match it to the original purchase.,FERGUSON ENT CREDIT
+card-2026-09-017,card,2026-09-12,CHEVRON 6898,-128.21,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-09-018,card,2026-09-12,SHELL OIL 57443754,-102.43,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-09-019,card,2026-09-12,HOMEDEPOT.COM,-99.61,Materials and Parts,high,vendor memory,no,,HOMEDEPOT.COM
+card-2026-09-020,card,2026-09-13,GOOGLE *ADS2600,-1012.10,Advertising,high,vendor memory,no,,GOOGLE
+card-2026-09-021,card,2026-09-13,SHELL OIL 57442871,-97.77,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-09-022,card,2026-09-14,YELP INC 877-767-9357,-350.00,Advertising,high,vendor memory,no,,YELP INC
+card-2026-09-023,card,2026-09-14,CHEVRON 4109,-140.01,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-09-024,card,2026-09-15,ARCO #3643,-59.25,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-09-025,card,2026-09-15,FERGUSON ENT #2375,-1522.77,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-026,card,2026-09-15,HOMEDEPOT.COM,-320.73,Materials and Parts,high,vendor memory,no,,HOMEDEPOT.COM
+card-2026-09-027,card,2026-09-17,FERGUSON ENT #9310,-1693.26,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-028,card,2026-09-18,HARBOR FREIGHT TOOLS 878,-318.28,Tools and Equipment,high,vendor memory,no,,HARBOR FREIGHT TOOLS
+card-2026-09-029,card,2026-09-19,CHEVRON 8681,-92.01,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-09-030,card,2026-09-19,FERGUSON ENT #7606,-1896.81,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-031,card,2026-09-22,AMZN Mktp US*DZLWNXMI,-28.80,Uncategorized,low,AI,yes,"Low confidence: Amazon sells almost everything, so these could be tools, parts, office items, or personal purchases. Receipts are needed to decide.",AMZN MKTP US
+card-2026-09-032,card,2026-09-23,FERGUSON ENT #4944,-621.95,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-033,card,2026-09-23,SHELL OIL 57449408,-73.51,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-09-034,card,2026-09-24,HOMEDEPOT.COM,-409.39,Materials and Parts,high,vendor memory,no,,HOMEDEPOT.COM
+card-2026-09-035,card,2026-09-25,AUTOPAY PAYMENT THANK YOU,15630.78,Credit Card Payment (Transfer),high,code: transfer match,no,,AUTOPAY PAYMENT THANK YOU
+card-2026-09-036,card,2026-09-27,CHEVRON 7970,-143.76,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-09-037,card,2026-09-28,AMZN Mktp US*98W3CYVK,-27.64,Uncategorized,low,AI,yes,"Low confidence: Amazon sells almost everything, so these could be tools, parts, office items, or personal purchases. Receipts are needed to decide.",AMZN MKTP US
+card-2026-09-038,card,2026-09-28,SHELL OIL 57442203,-121.85,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-09-039,card,2026-09-29,FERGUSON ENT #5979,-986.31,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-09-040,card,2026-09-30,CHEVRON 5030,-101.19,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-10-001,card,2026-10-01,SHELL OIL 57441945,-97.54,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-10-002,card,2026-10-02,CHEVRON 7648,-68.11,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-10-003,card,2026-10-02,WINSUPPLY OF HAYWARD,-684.93,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-10-004,card,2026-10-04,SHELL OIL 57449130,-112.92,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-10-005,card,2026-10-06,CHEVRON 6275,-67.08,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-10-006,card,2026-10-07,FERGUSON ENT #2186,-837.09,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-10-007,card,2026-10-08,VZWRLSS*MY VZ VB P,-412.80,Phone and Software,high,vendor memory,no,,VZWRLSS VZ VB P
+card-2026-10-008,card,2026-10-08,CITY OF DUBLIN PERMITS,-592.55,Licenses and Permits,high,vendor memory,no,,CITY OF DUBLIN PERMITS
+card-2026-10-009,card,2026-10-08,THE HOME DEPOT #6612,-292.54,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-10-010,card,2026-10-08,SHELL OIL 57442078,-78.27,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-10-011,card,2026-10-09,FERGUSON ENT #2684,-1233.42,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-10-012,card,2026-10-09,THE HOME DEPOT #6612,-586.66,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-10-013,card,2026-10-09,OREILLY AUTO 6697,-185.08,Vehicle and Fuel,high,vendor memory,no,,OREILLY AUTO
+card-2026-10-014,card,2026-10-09,FERGUSON ENT #2129,-955.17,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-10-015,card,2026-10-10,HOUSECALL PRO,-189.00,Phone and Software,high,vendor memory,no,,HOUSECALL PRO
+card-2026-10-016,card,2026-10-11,INTUIT *QBOOKS ONLINE,-90.00,Phone and Software,high,vendor memory,no,,INTUIT *QBOOKS ONLINE
+card-2026-10-017,card,2026-10-12,ARCO #9531,-90.04,Vehicle and Fuel,high,vendor memory,no,,ARCO
+card-2026-10-018,card,2026-10-12,STAPLES 7447165,-136.68,Office Supplies,high,vendor memory,yes,Much larger than usual for this vendor (usual is about $30.10).,STAPLES
+card-2026-10-019,card,2026-10-13,GOOGLE *ADS4329,-832.19,Advertising,high,vendor memory,no,,GOOGLE
+card-2026-10-020,card,2026-10-13,FERGUSON ENT #8310,-1011.52,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-10-021,card,2026-10-13,HOME DEPOT PRO 6612,-617.35,Materials and Parts,high,vendor memory,no,,HOME DEPOT PRO
+card-2026-10-022,card,2026-10-14,YELP INC 877-767-9357,-350.00,Advertising,high,vendor memory,no,,YELP INC
+card-2026-10-023,card,2026-10-16,SHELL OIL 57444304,-69.55,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-10-024,card,2026-10-16,SHELL OIL 57449476,-83.59,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-10-025,card,2026-10-16,CHEVRON 6609,-143.57,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-10-026,card,2026-10-16,CHEVRON 6609,-143.57,Vehicle and Fuel,high,vendor memory,yes,"Same vendor, same amount, same day as card-2026-10-025. Possible duplicate charge.",CHEVRON
+card-2026-10-027,card,2026-10-17,SHELL OIL 57449642,-88.56,Vehicle and Fuel,high,vendor memory,no,,SHELL OIL
+card-2026-10-028,card,2026-10-17,CHEVRON 7244,-115.72,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-10-029,card,2026-10-17,CHEVRON 5954,-145.41,Vehicle and Fuel,high,vendor memory,no,,CHEVRON
+card-2026-10-030,card,2026-10-18,WINSUPPLY OF HAYWARD,-343.90,Materials and Parts,high,vendor memory,no,,WINSUPPLY OF HAYWARD
+card-2026-10-031,card,2026-10-18,THE HOME DEPOT #6612,-219.95,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-10-032,card,2026-10-18,LOWE'S #7274,-167.34,Materials and Parts,high,vendor memory,no,,LOWE'S
+card-2026-10-033,card,2026-10-19,THE HOME DEPOT #6612,-40.61,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-10-034,card,2026-10-20,FERGUSON ENT #7100,-752.29,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-10-035,card,2026-10-21,AMZN Mktp US*IS9Y093X,-15.43,Uncategorized,low,AI,yes,"Low confidence: Amazon sells almost everything, so these could be tools, parts, office items, or personal purchases. Receipts are needed to decide.",AMZN MKTP US
+card-2026-10-036,card,2026-10-21,HOMEDEPOT.COM,-329.94,Materials and Parts,high,vendor memory,no,,HOMEDEPOT.COM
+card-2026-10-037,card,2026-10-22,HOME DEPOT PRO 6612,-305.90,Materials and Parts,high,vendor memory,no,,HOME DEPOT PRO
+card-2026-10-038,card,2026-10-22,THE HOME DEPOT #6612,-483.81,Materials and Parts,high,vendor memory,no,,THE HOME DEPOT
+card-2026-10-039,card,2026-10-25,AUTOPAY PAYMENT THANK YOU,18524.57,Credit Card Payment (Transfer),high,code: transfer match,no,,AUTOPAY PAYMENT THANK YOU
+card-2026-10-040,card,2026-10-26,FERGUSON ENT #4657,-1673.61,Materials and Parts,high,vendor memory,no,,FERGUSON ENT
+card-2026-10-041,card,2026-10-27,SQ *BAY AREA TOOL REPAIR,-230.26,Repairs,high,vendor memory,no,,SQ *BAY AREA TOOL REPAIR
+checking-2026-05-001,checking,2026-05-01,STRIPE DES:TRANSFER ID:OB3DU6HD,3749.43,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-002,checking,2026-05-01,ACH PMT TRI-VALLEY TRENCHLESS LLC,-3318.27,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-05-003,checking,2026-05-01,ACH DEBIT DUBLIN COMMERCE PARK LLC ID:BHS1LT4C,-4850.00,Rent,high,vendor memory,no,,ACH DEBIT DUBLIN COMMERCE PARK LLC
+checking-2026-05-004,checking,2026-05-02,STRIPE DES:TRANSFER ID:TCU8WUCV,2666.19,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-005,checking,2026-05-02,NEXT INSURANCE DES:PREMIUM ID:X3S35EFS,-612.40,Insurance,high,vendor memory,no,,NEXT INSURANCE PREMIUM
+checking-2026-05-006,checking,2026-05-03,STATE COMP INS FUND DES:PREMIUM ID:V1FFWECY,-1140.00,Insurance,high,vendor memory,no,,STATE COMP INS FUND PREMIUM
+checking-2026-05-007,checking,2026-05-05,STRIPE DES:TRANSFER ID:UEPTUUYD,2636.20,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-008,checking,2026-05-06,PROGRESSIVE INS DES:AUTOPAY ID:2DUIJ1SU,-884.15,Insurance,high,vendor memory,no,,PROGRESSIVE INS AUTOPAY
+checking-2026-05-009,checking,2026-05-06,STRIPE DES:TRANSFER ID:DZUWRT1Q,2585.33,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-010,checking,2026-05-07,MOBILE DEPOSIT REF NUMBER 87716741,5206.40,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-05-011,checking,2026-05-07,STRIPE DES:TRANSFER ID:IG2CKRMQ,2851.41,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-012,checking,2026-05-08,STRIPE DES:TRANSFER ID:SFM7P8CU,2409.69,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-013,checking,2026-05-09,STRIPE DES:TRANSFER ID:MMR2CDJZ,3551.05,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-014,checking,2026-05-12,STRIPE DES:TRANSFER ID:LUYQZ5M7,3417.50,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-015,checking,2026-05-13,STRIPE DES:TRANSFER ID:RHK0O7RF,3233.32,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-016,checking,2026-05-14,MOBILE DEPOSIT REF NUMBER 31461350,4874.59,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-05-017,checking,2026-05-14,STRIPE DES:TRANSFER ID:EPTZ9YNI,2723.14,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-018,checking,2026-05-15,STRIPE DES:TRANSFER ID:XA3GKFTV,2529.31,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-019,checking,2026-05-15,ADP TAX DES:ADP TAX ID:93FPSMHL,-4413.37,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-05-020,checking,2026-05-15,ADP WAGE PAY DES:WAGE PAY ID:4EEPCICY,-17062.14,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-05-021,checking,2026-05-16,STRIPE DES:TRANSFER ID:48X0Q58Y,2489.78,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-022,checking,2026-05-16,PG&E WEB ONLINE DES:WEB ONLINE ID:8DJB2JEP,-247.44,Utilities,high,vendor memory,no,,PG&E WEB ONLINE WEB ONLINE
+checking-2026-05-023,checking,2026-05-19,STRIPE DES:TRANSFER ID:OROG9PDV,2907.30,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-024,checking,2026-05-19,DUBLIN SAN RAMON SVCS DIST WEB PMT 7651,-101.18,Utilities,high,vendor memory,no,,DUBLIN SAN RAMON SVCS DIST WEB PMT
+checking-2026-05-025,checking,2026-05-20,STRIPE DES:TRANSFER ID:T8WCHNW8,3165.72,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-026,checking,2026-05-21,STRIPE DES:TRANSFER ID:ER9RLF00,3023.83,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-027,checking,2026-05-21,MOBILE DEPOSIT REF NUMBER 26839627,5808.27,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-05-028,checking,2026-05-22,STRIPE DES:TRANSFER ID:SH8NY61K,3357.60,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-029,checking,2026-05-23,STRIPE DES:TRANSFER ID:4S6MITSW,2436.97,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-030,checking,2026-05-25,CARD SERVICES DES:AUTOPAY ID:DCYPC7W2,-4118.62,Credit Card Payment (Transfer),high,code: transfer match,no,,CARD SERVICES AUTOPAY
+checking-2026-05-031,checking,2026-05-26,STRIPE DES:TRANSFER ID:1HIO2HR0,3505.17,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-032,checking,2026-05-27,STRIPE DES:TRANSFER ID:RGVM30M9,3507.80,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-033,checking,2026-05-28,BILL.COM DES:ROCKRIDGE CONCRETE ID:F62V1ZRK,-2867.49,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-05-034,checking,2026-05-28,STRIPE DES:TRANSFER ID:QMR9VA6M,2454.04,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-035,checking,2026-05-28,MOBILE DEPOSIT REF NUMBER 81074191,2730.07,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-05-036,checking,2026-05-29,STRIPE DES:TRANSFER ID:ENZH6PWD,3576.01,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-037,checking,2026-05-30,STRIPE DES:TRANSFER ID:Q0DF9AVQ,3403.20,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-05-038,checking,2026-05-31,MONTHLY SERVICE FEE,-30.00,Bank and Card Fees,high,vendor memory,no,,MONTHLY SERVICE FEE
+checking-2026-05-039,checking,2026-05-31,ADP WAGE PAY DES:WAGE PAY ID:7XNJEQ0D,-16809.74,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-05-040,checking,2026-05-31,ADP TAX DES:ADP TAX ID:MQZNSK8E,-4225.53,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-06-001,checking,2026-06-01,ACH DEBIT DUBLIN COMMERCE PARK LLC ID:U1N1L2DZ,-4850.00,Rent,high,vendor memory,no,,ACH DEBIT DUBLIN COMMERCE PARK LLC
+checking-2026-06-002,checking,2026-06-02,NEXT INSURANCE DES:PREMIUM ID:GN6BO31B,-612.40,Insurance,high,vendor memory,no,,NEXT INSURANCE PREMIUM
+checking-2026-06-003,checking,2026-06-02,STRIPE DES:TRANSFER ID:D0JMVWKE,2482.24,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-004,checking,2026-06-03,STATE COMP INS FUND DES:PREMIUM ID:2CHCVNM8,-1140.00,Insurance,high,vendor memory,no,,STATE COMP INS FUND PREMIUM
+checking-2026-06-005,checking,2026-06-03,STRIPE DES:TRANSFER ID:5OF8YO0O,3149.50,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-006,checking,2026-06-04,MOBILE DEPOSIT REF NUMBER 95988661,5420.81,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-06-007,checking,2026-06-04,STRIPE DES:TRANSFER ID:LLMO7HA0,2555.22,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-008,checking,2026-06-05,STRIPE DES:TRANSFER ID:O5C714KB,2467.05,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-009,checking,2026-06-06,PROGRESSIVE INS DES:AUTOPAY ID:7KZV38C3,-884.15,Insurance,high,vendor memory,no,,PROGRESSIVE INS AUTOPAY
+checking-2026-06-010,checking,2026-06-06,STRIPE DES:TRANSFER ID:F8PL12PB,3365.58,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-011,checking,2026-06-09,STRIPE DES:TRANSFER ID:5THC7OWE,2995.25,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-012,checking,2026-06-10,STRIPE DES:TRANSFER ID:6TGOKJ0X,3130.09,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-013,checking,2026-06-11,STRIPE DES:TRANSFER ID:RYEXCS3T,2740.85,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-014,checking,2026-06-11,MOBILE DEPOSIT REF NUMBER 72037125,5483.52,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-06-015,checking,2026-06-12,STRIPE DES:TRANSFER ID:1PTIGULN,2889.30,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-016,checking,2026-06-13,STRIPE DES:TRANSFER ID:A5N0HJ1R,2683.28,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-017,checking,2026-06-15,ADP WAGE PAY DES:WAGE PAY ID:VLLN2CH1,-16793.32,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-06-018,checking,2026-06-15,ADP TAX DES:ADP TAX ID:RZQIPWY0,-4751.89,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-06-019,checking,2026-06-16,BILL.COM DES:ROCKRIDGE CONCRETE ID:86F27CM1,-1654.66,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-06-020,checking,2026-06-16,STRIPE DES:TRANSFER ID:YT24D6NX,2932.36,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-021,checking,2026-06-16,PG&E WEB ONLINE DES:WEB ONLINE ID:F5ULO9SI,-248.58,Utilities,high,vendor memory,no,,PG&E WEB ONLINE WEB ONLINE
+checking-2026-06-022,checking,2026-06-17,STRIPE DES:TRANSFER ID:38EP128R,2856.48,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-023,checking,2026-06-18,MOBILE DEPOSIT REF NUMBER 37732785,4319.63,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-06-024,checking,2026-06-18,STRIPE DES:TRANSFER ID:7TQQ2IF8,3831.06,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-025,checking,2026-06-19,STRIPE DES:TRANSFER ID:Z46D1AEU,3665.78,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-026,checking,2026-06-19,DUBLIN SAN RAMON SVCS DIST WEB PMT 8600,-133.52,Utilities,high,vendor memory,no,,DUBLIN SAN RAMON SVCS DIST WEB PMT
+checking-2026-06-027,checking,2026-06-20,STRIPE DES:TRANSFER ID:8WTP1DK7,3491.79,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-028,checking,2026-06-23,STRIPE DES:TRANSFER ID:2AT9KL4I,2775.88,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-029,checking,2026-06-24,STRIPE DES:TRANSFER ID:BOXBG5XC,3226.92,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-030,checking,2026-06-25,MOBILE DEPOSIT REF NUMBER 23236758,3466.99,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-06-031,checking,2026-06-25,CARD SERVICES DES:AUTOPAY ID:5IQN5IBV,-18270.80,Credit Card Payment (Transfer),high,code: transfer match,no,,CARD SERVICES AUTOPAY
+checking-2026-06-032,checking,2026-06-25,STRIPE DES:TRANSFER ID:NRZZNOAK,3033.53,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-033,checking,2026-06-26,STRIPE DES:TRANSFER ID:RH1GQJ6D,2470.92,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-034,checking,2026-06-27,STRIPE DES:TRANSFER ID:6R6CV7BA,3326.39,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-035,checking,2026-06-30,MONTHLY SERVICE FEE,-30.00,Bank and Card Fees,high,vendor memory,no,,MONTHLY SERVICE FEE
+checking-2026-06-036,checking,2026-06-30,ADP TAX DES:ADP TAX ID:12KKJJJP,-5070.87,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-06-037,checking,2026-06-30,STRIPE DES:TRANSFER ID:ZGQZLECF,3019.44,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-06-038,checking,2026-06-30,ADP WAGE PAY DES:WAGE PAY ID:XRTFPDCW,-16339.38,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-06-039,checking,2026-06-30,ACH PMT TRI-VALLEY TRENCHLESS LLC,-4330.92,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-07-001,checking,2026-07-01,STRIPE DES:TRANSFER ID:T40NNNFL,2479.38,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-002,checking,2026-07-01,ACH DEBIT DUBLIN COMMERCE PARK LLC ID:UEQ5IGKZ,-4850.00,Rent,high,vendor memory,no,,ACH DEBIT DUBLIN COMMERCE PARK LLC
+checking-2026-07-003,checking,2026-07-02,MOBILE DEPOSIT REF NUMBER 92113803,4857.03,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-07-004,checking,2026-07-02,STRIPE DES:TRANSFER ID:W8KSL857,2448.27,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-005,checking,2026-07-02,NEXT INSURANCE DES:PREMIUM ID:090VMI8J,-612.40,Insurance,high,vendor memory,no,,NEXT INSURANCE PREMIUM
+checking-2026-07-006,checking,2026-07-03,STATE COMP INS FUND DES:PREMIUM ID:FXHFFKKJ,-1140.00,Insurance,high,vendor memory,no,,STATE COMP INS FUND PREMIUM
+checking-2026-07-007,checking,2026-07-03,STRIPE DES:TRANSFER ID:0HKWPNBR,3160.08,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-008,checking,2026-07-03,BILL.COM DES:ROCKRIDGE CONCRETE ID:9OTOUODB,-2955.77,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-07-009,checking,2026-07-04,STRIPE DES:TRANSFER ID:BUKSTOKE,2187.23,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-010,checking,2026-07-06,PROGRESSIVE INS DES:AUTOPAY ID:K5QA4PI9,-884.15,Insurance,high,vendor memory,no,,PROGRESSIVE INS AUTOPAY
+checking-2026-07-011,checking,2026-07-07,STRIPE DES:TRANSFER ID:FA2ZQCFX,3295.13,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-012,checking,2026-07-08,STRIPE DES:TRANSFER ID:8C36VUVS,3271.21,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-013,checking,2026-07-09,MOBILE DEPOSIT REF NUMBER 48268551,5306.91,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-07-014,checking,2026-07-09,STRIPE DES:TRANSFER ID:ACAGF6DW,2356.36,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-015,checking,2026-07-10,ACH PMT TRI-VALLEY TRENCHLESS LLC,-4081.64,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-07-016,checking,2026-07-10,STRIPE DES:TRANSFER ID:OSXXOWSC,2401.87,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-017,checking,2026-07-11,STRIPE DES:TRANSFER ID:0RTNP6CX,3529.47,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-018,checking,2026-07-14,STRIPE DES:TRANSFER ID:JXE677JB,3533.07,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-019,checking,2026-07-15,STRIPE DES:TRANSFER ID:Y78K76DS,3083.94,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-020,checking,2026-07-15,ADP WAGE PAY DES:WAGE PAY ID:QLWDP2ZW,-16651.24,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-07-021,checking,2026-07-15,ADP TAX DES:ADP TAX ID:6DJHZ8HM,-4842.04,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-07-022,checking,2026-07-16,PG&E WEB ONLINE DES:WEB ONLINE ID:GS70WWJN,-322.12,Utilities,high,vendor memory,no,,PG&E WEB ONLINE WEB ONLINE
+checking-2026-07-023,checking,2026-07-16,MOBILE DEPOSIT REF NUMBER 15556709,5114.73,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-07-024,checking,2026-07-16,STRIPE DES:TRANSFER ID:4HF6GNVN,3403.01,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-025,checking,2026-07-17,STRIPE DES:TRANSFER ID:94TQTAA8,3427.03,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-026,checking,2026-07-18,STRIPE DES:TRANSFER ID:2OVUGBEW,3374.79,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-027,checking,2026-07-19,DUBLIN SAN RAMON SVCS DIST WEB PMT 7858,-86.15,Utilities,high,vendor memory,no,,DUBLIN SAN RAMON SVCS DIST WEB PMT
+checking-2026-07-028,checking,2026-07-21,STRIPE DES:TRANSFER ID:ZBEXBCB4,3505.90,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-029,checking,2026-07-22,STRIPE DES:TRANSFER ID:8TX51ZNI,2404.78,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-030,checking,2026-07-23,MOBILE DEPOSIT REF NUMBER 35448377,4735.37,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-07-031,checking,2026-07-23,STRIPE DES:TRANSFER ID:861D1WRE,2170.64,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-032,checking,2026-07-24,STRIPE DES:TRANSFER ID:KMJM7B16,3037.36,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-033,checking,2026-07-25,STRIPE DES:TRANSFER ID:RK02BSDQ,2974.65,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-034,checking,2026-07-25,CARD SERVICES DES:AUTOPAY ID:DKO8898Q,-22559.57,Credit Card Payment (Transfer),high,code: transfer match,no,,CARD SERVICES AUTOPAY
+checking-2026-07-035,checking,2026-07-27,VENMO DES:PAYMENT INDN:CARLOS MENDOZA ID:2O91X2Q2,-1450.00,Subcontractors,low,AI,yes,"Low confidence: A Venmo payment to an individual may be for subcontracted job work, but we cannot confirm who Carlos Mendoza is.",VENMO PAYMENT INDN:CARLOS MENDOZA
+checking-2026-07-036,checking,2026-07-28,STRIPE DES:TRANSFER ID:Z3UKPSK1,2923.83,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-037,checking,2026-07-29,STRIPE DES:TRANSFER ID:DZ38V8SU,2614.91,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-038,checking,2026-07-30,STRIPE DES:TRANSFER ID:7IF71R9U,3276.41,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-039,checking,2026-07-30,MOBILE DEPOSIT REF NUMBER 62973777,5890.15,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-07-040,checking,2026-07-31,ADP WAGE PAY DES:WAGE PAY ID:RA4SX56L,-18220.77,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-07-041,checking,2026-07-31,ADP TAX DES:ADP TAX ID:TZSX3SO8,-4798.71,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-07-042,checking,2026-07-31,STRIPE DES:TRANSFER ID:D760PXNK,2584.97,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-07-043,checking,2026-07-31,MONTHLY SERVICE FEE,-30.00,Bank and Card Fees,high,vendor memory,no,,MONTHLY SERVICE FEE
+checking-2026-08-001,checking,2026-08-01,ACH DEBIT DUBLIN COMMERCE PARK LLC ID:VPXQNONN,-4850.00,Rent,high,vendor memory,no,,ACH DEBIT DUBLIN COMMERCE PARK LLC
+checking-2026-08-002,checking,2026-08-01,STRIPE DES:TRANSFER ID:WGX5PD7A,3606.47,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-003,checking,2026-08-02,BILL.COM DES:ROCKRIDGE CONCRETE ID:NO4Z4U9L,-2936.61,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-08-004,checking,2026-08-02,NEXT INSURANCE DES:PREMIUM ID:66Q62F3C,-612.40,Insurance,high,vendor memory,no,,NEXT INSURANCE PREMIUM
+checking-2026-08-005,checking,2026-08-03,STATE COMP INS FUND DES:PREMIUM ID:5FQD74WQ,-1140.00,Insurance,high,vendor memory,no,,STATE COMP INS FUND PREMIUM
+checking-2026-08-006,checking,2026-08-04,STRIPE DES:TRANSFER ID:LZ5GBAUU,2769.93,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-007,checking,2026-08-05,STRIPE DES:TRANSFER ID:S31PZOCY,3376.88,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-008,checking,2026-08-06,STRIPE DES:TRANSFER ID:XF1TCQ6W,4214.20,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-009,checking,2026-08-06,PROGRESSIVE INS DES:AUTOPAY ID:RWFHCZTF,-884.15,Insurance,high,vendor memory,no,,PROGRESSIVE INS AUTOPAY
+checking-2026-08-010,checking,2026-08-06,MOBILE DEPOSIT REF NUMBER 16325192,2902.42,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-08-011,checking,2026-08-07,STRIPE DES:TRANSFER ID:Y94HERJU,2551.26,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-012,checking,2026-08-08,STRIPE DES:TRANSFER ID:7N0ZF1KU,3793.45,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-013,checking,2026-08-08,ACH PMT TRI-VALLEY TRENCHLESS LLC,-4013.20,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-08-014,checking,2026-08-11,STRIPE DES:TRANSFER ID:66BBC5YW,3667.24,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-015,checking,2026-08-12,STRIPE DES:TRANSFER ID:V84VL80Q,3063.71,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-016,checking,2026-08-13,MOBILE DEPOSIT REF NUMBER 14551770,2310.78,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-08-017,checking,2026-08-13,STRIPE DES:TRANSFER ID:E8F2R2QJ,4168.95,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-018,checking,2026-08-14,STRIPE DES:TRANSFER ID:KWX2V50A,3099.87,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-019,checking,2026-08-15,STRIPE DES:TRANSFER ID:V9INN1IQ,3942.90,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-020,checking,2026-08-15,ADP TAX DES:ADP TAX ID:39FXPSSP,-4275.34,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-08-021,checking,2026-08-15,ADP WAGE PAY DES:WAGE PAY ID:QRFSW27U,-17667.58,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-08-022,checking,2026-08-16,PG&E WEB ONLINE DES:WEB ONLINE ID:HCDVRJHW,-238.77,Utilities,high,vendor memory,no,,PG&E WEB ONLINE WEB ONLINE
+checking-2026-08-023,checking,2026-08-18,STRIPE DES:TRANSFER ID:JF712KF6,3078.97,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-024,checking,2026-08-19,DUBLIN SAN RAMON SVCS DIST WEB PMT 6046,-95.74,Utilities,high,vendor memory,no,,DUBLIN SAN RAMON SVCS DIST WEB PMT
+checking-2026-08-025,checking,2026-08-19,STRIPE DES:TRANSFER ID:92T1RTTR,2783.97,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-026,checking,2026-08-20,STRIPE DES:TRANSFER ID:Z9LCOZ7V,3866.95,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-027,checking,2026-08-20,MOBILE DEPOSIT REF NUMBER 89201913,4691.35,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-08-028,checking,2026-08-21,STRIPE DES:TRANSFER ID:TTMCOSJ3,3186.22,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-029,checking,2026-08-22,STRIPE DES:TRANSFER ID:HHD3KUM2,3391.08,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-030,checking,2026-08-24,ACH PMT TRI-VALLEY TRENCHLESS LLC,-2822.80,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-08-031,checking,2026-08-25,CARD SERVICES DES:AUTOPAY ID:S46SMKX8,-16526.58,Credit Card Payment (Transfer),high,code: transfer match,no,,CARD SERVICES AUTOPAY
+checking-2026-08-032,checking,2026-08-25,BILL.COM DES:ROCKRIDGE CONCRETE ID:W355BXJY,-2089.42,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-08-033,checking,2026-08-25,STRIPE DES:TRANSFER ID:7R5NQCLB,2951.83,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-034,checking,2026-08-25,ACH PMT TRI-VALLEY TRENCHLESS LLC,-3799.57,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-08-035,checking,2026-08-26,STRIPE DES:TRANSFER ID:DH5UVH7K,3561.75,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-036,checking,2026-08-27,STRIPE DES:TRANSFER ID:VVE4M9NA,3290.83,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-037,checking,2026-08-27,MOBILE DEPOSIT REF NUMBER 10944259,3665.57,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-08-038,checking,2026-08-28,STRIPE DES:TRANSFER ID:ZR465X7Z,3160.29,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-039,checking,2026-08-29,STRIPE DES:TRANSFER ID:ID7SG4NI,3074.22,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-08-040,checking,2026-08-31,ACH PMT TRI-VALLEY TRENCHLESS LLC,-4503.36,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-08-041,checking,2026-08-31,ADP TAX DES:ADP TAX ID:KMBOJG4S,-4890.20,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-08-042,checking,2026-08-31,MONTHLY SERVICE FEE,-30.00,Bank and Card Fees,high,vendor memory,no,,MONTHLY SERVICE FEE
+checking-2026-08-043,checking,2026-08-31,ADP WAGE PAY DES:WAGE PAY ID:JHN997DK,-16624.89,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-09-001,checking,2026-09-01,STRIPE DES:TRANSFER ID:P0DI80FM,2978.61,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-002,checking,2026-09-01,ACH DEBIT DUBLIN COMMERCE PARK LLC ID:E1YD401B,-4850.00,Rent,high,vendor memory,no,,ACH DEBIT DUBLIN COMMERCE PARK LLC
+checking-2026-09-003,checking,2026-09-02,NEXT INSURANCE DES:PREMIUM ID:LODG4LXD,-612.40,Insurance,high,vendor memory,no,,NEXT INSURANCE PREMIUM
+checking-2026-09-004,checking,2026-09-02,STRIPE DES:TRANSFER ID:W43S001R,3432.14,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-005,checking,2026-09-03,STATE COMP INS FUND DES:PREMIUM ID:21GZDK3O,-1140.00,Insurance,high,vendor memory,no,,STATE COMP INS FUND PREMIUM
+checking-2026-09-006,checking,2026-09-03,STRIPE DES:TRANSFER ID:6E5A1VR8,3484.54,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-007,checking,2026-09-03,MOBILE DEPOSIT REF NUMBER 44085870,5044.76,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-09-008,checking,2026-09-04,STRIPE DES:TRANSFER ID:25VNQQ0K,3025.98,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-009,checking,2026-09-05,STRIPE DES:TRANSFER ID:NL24RPGK,3242.83,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-010,checking,2026-09-06,PROGRESSIVE INS DES:AUTOPAY ID:155EJBYX,-884.15,Insurance,high,vendor memory,no,,PROGRESSIVE INS AUTOPAY
+checking-2026-09-011,checking,2026-09-07,BILL.COM DES:ROCKRIDGE CONCRETE ID:0H4XGYZI,-2336.84,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-09-012,checking,2026-09-08,STRIPE DES:TRANSFER ID:UD7L448H,3274.51,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-013,checking,2026-09-09,STRIPE DES:TRANSFER ID:ABUR71T9,3803.28,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-014,checking,2026-09-10,STRIPE DES:TRANSFER ID:YOMVM8YS,3182.74,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-015,checking,2026-09-10,MOBILE DEPOSIT REF NUMBER 43494723,4646.76,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-09-016,checking,2026-09-11,STRIPE DES:TRANSFER ID:OUU58RPW,2957.35,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-017,checking,2026-09-12,STRIPE DES:TRANSFER ID:T3GL93SD,2908.23,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-018,checking,2026-09-15,STRIPE DES:TRANSFER ID:395PFKSS,3455.09,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-019,checking,2026-09-15,ADP TAX DES:ADP TAX ID:KB4VBIE2,-5059.07,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-09-020,checking,2026-09-15,ADP WAGE PAY DES:WAGE PAY ID:ZBBFHKNB,-17149.19,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-09-021,checking,2026-09-16,BILL.COM DES:ROCKRIDGE CONCRETE ID:XKM5BGYQ,-2620.96,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-09-022,checking,2026-09-16,PG&E WEB ONLINE DES:WEB ONLINE ID:PMSY4WSY,-279.46,Utilities,high,vendor memory,no,,PG&E WEB ONLINE WEB ONLINE
+checking-2026-09-023,checking,2026-09-16,STRIPE DES:TRANSFER ID:WVM9WBO2,2654.42,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-024,checking,2026-09-16,ACH PMT TRI-VALLEY TRENCHLESS LLC,-4017.63,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-09-025,checking,2026-09-17,STRIPE DES:TRANSFER ID:AK4VYHRT,3456.37,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-026,checking,2026-09-17,MOBILE DEPOSIT REF NUMBER 31455272,5540.52,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-09-027,checking,2026-09-18,STRIPE DES:TRANSFER ID:T9UOEF1D,3387.13,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-028,checking,2026-09-19,STRIPE DES:TRANSFER ID:S3W3CA1L,2635.68,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-029,checking,2026-09-19,DUBLIN SAN RAMON SVCS DIST WEB PMT 9386,-135.14,Utilities,high,vendor memory,no,,DUBLIN SAN RAMON SVCS DIST WEB PMT
+checking-2026-09-030,checking,2026-09-20,BAY AREA FORD DES:DOWN PMT ID:MDWEYRRZ,-14800.00,Vehicle and Fuel,high,vendor memory,yes,"Large purchase: $14,800.00. A human should confirm it.",BAY AREA FORD DOWN PMT
+checking-2026-09-031,checking,2026-09-22,STRIPE DES:TRANSFER ID:GJD6UMQN,2924.90,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-032,checking,2026-09-23,STRIPE DES:TRANSFER ID:U8PWIB74,3771.67,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-033,checking,2026-09-24,MOBILE DEPOSIT REF NUMBER 70299759,4308.68,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-09-034,checking,2026-09-24,STRIPE DES:TRANSFER ID:3KV8R8IO,3784.81,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-035,checking,2026-09-25,CARD SERVICES DES:AUTOPAY ID:G83UGF2I,-15630.78,Credit Card Payment (Transfer),high,code: transfer match,no,,CARD SERVICES AUTOPAY
+checking-2026-09-036,checking,2026-09-25,STRIPE DES:TRANSFER ID:L5R2IGMG,2715.93,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-037,checking,2026-09-26,STRIPE DES:TRANSFER ID:UETNOCE3,2825.27,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-038,checking,2026-09-27,ACH PMT TRI-VALLEY TRENCHLESS LLC,-3129.33,Subcontractors,high,vendor memory,no,,ACH PMT TRI-VALLEY TRENCHLESS LLC
+checking-2026-09-039,checking,2026-09-29,STRIPE DES:TRANSFER ID:GKIBXMFZ,2753.07,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-040,checking,2026-09-30,ADP WAGE PAY DES:WAGE PAY ID:UIRS7YU7,-16941.99,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-09-041,checking,2026-09-30,STRIPE DES:TRANSFER ID:4EP42FM0,2792.09,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-09-042,checking,2026-09-30,MONTHLY SERVICE FEE,-30.00,Bank and Card Fees,high,vendor memory,no,,MONTHLY SERVICE FEE
+checking-2026-09-043,checking,2026-09-30,ADP TAX DES:ADP TAX ID:0DZO03KD,-4653.06,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-10-001,checking,2026-10-01,ACH DEBIT DUBLIN COMMERCE PARK LLC ID:FWO97WET,-4850.00,Rent,high,vendor memory,no,,ACH DEBIT DUBLIN COMMERCE PARK LLC
+checking-2026-10-002,checking,2026-10-01,STRIPE DES:TRANSFER ID:W8SQYT8G,3828.42,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-003,checking,2026-10-01,MOBILE DEPOSIT REF NUMBER 64204768,2804.30,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-10-004,checking,2026-10-02,STRIPE DES:TRANSFER ID:NWOBBZ8Q,2491.37,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-005,checking,2026-10-02,NEXT INSURANCE DES:PREMIUM ID:JV06542T,-612.40,Insurance,high,vendor memory,no,,NEXT INSURANCE PREMIUM
+checking-2026-10-006,checking,2026-10-03,STATE COMP INS FUND DES:PREMIUM ID:P4H66OH2,-1140.00,Insurance,high,vendor memory,no,,STATE COMP INS FUND PREMIUM
+checking-2026-10-007,checking,2026-10-03,STRIPE DES:TRANSFER ID:6D9HE0MN,2557.80,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-008,checking,2026-10-06,STRIPE DES:TRANSFER ID:0AJISSMR,3603.25,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-009,checking,2026-10-06,PROGRESSIVE INS DES:AUTOPAY ID:CXO5CUO7,-884.15,Insurance,high,vendor memory,no,,PROGRESSIVE INS AUTOPAY
+checking-2026-10-010,checking,2026-10-07,STRIPE DES:TRANSFER ID:MLVB6IMY,2898.48,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-011,checking,2026-10-08,STRIPE DES:TRANSFER ID:P2RCJF75,3891.97,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-012,checking,2026-10-08,MOBILE DEPOSIT REF NUMBER 88241518,3351.77,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-10-013,checking,2026-10-09,BILL.COM DES:ROCKRIDGE CONCRETE ID:LBQKLO90,-927.76,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-10-014,checking,2026-10-09,STRIPE DES:TRANSFER ID:VJ91JPA9,3653.45,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-015,checking,2026-10-10,BILL.COM DES:ROCKRIDGE CONCRETE ID:27ZNB18P,-2519.68,Subcontractors,high,vendor memory,no,,BILL.COM ROCKRIDGE CONCRETE
+checking-2026-10-016,checking,2026-10-10,STRIPE DES:TRANSFER ID:B4CWXV48,3102.61,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-017,checking,2026-10-13,STRIPE DES:TRANSFER ID:I8SMTLEW,3047.27,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-018,checking,2026-10-14,STRIPE DES:TRANSFER ID:0LQ7LMRI,3626.82,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-019,checking,2026-10-15,ADP WAGE PAY DES:WAGE PAY ID:5R92R718,-17564.79,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-10-020,checking,2026-10-15,MOBILE DEPOSIT REF NUMBER 84245559,3621.37,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-10-021,checking,2026-10-15,STRIPE DES:TRANSFER ID:VW0FNC9M,3716.11,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-022,checking,2026-10-15,ADP TAX DES:ADP TAX ID:40B1PPF7,-4475.01,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-10-023,checking,2026-10-16,STRIPE DES:TRANSFER ID:FZ66DHPU,3259.68,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-024,checking,2026-10-16,PG&E WEB ONLINE DES:WEB ONLINE ID:M7Z59BI2,-277.86,Utilities,high,vendor memory,no,,PG&E WEB ONLINE WEB ONLINE
+checking-2026-10-025,checking,2026-10-17,STRIPE DES:TRANSFER ID:2I2FC8MN,3584.16,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-026,checking,2026-10-19,DUBLIN SAN RAMON SVCS DIST WEB PMT 3209,-83.10,Utilities,high,vendor memory,no,,DUBLIN SAN RAMON SVCS DIST WEB PMT
+checking-2026-10-027,checking,2026-10-20,STRIPE DES:TRANSFER ID:5ZMZY52S,2729.21,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-028,checking,2026-10-21,STRIPE DES:TRANSFER ID:9FH5YOO1,3611.24,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-029,checking,2026-10-22,MOBILE DEPOSIT REF NUMBER 54883160,4776.80,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-10-030,checking,2026-10-22,STRIPE DES:TRANSFER ID:FZJUX8CG,3263.41,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-031,checking,2026-10-23,STRIPE DES:TRANSFER ID:KMQ8YZ74,3260.48,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-032,checking,2026-10-24,STRIPE DES:TRANSFER ID:6T1WIABQ,2619.79,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-033,checking,2026-10-25,CARD SERVICES DES:AUTOPAY ID:Z0B6CD88,-18524.57,Credit Card Payment (Transfer),high,code: transfer match,no,,CARD SERVICES AUTOPAY
+checking-2026-10-034,checking,2026-10-27,STRIPE DES:TRANSFER ID:SDICEBC3,2787.75,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-035,checking,2026-10-28,STRIPE DES:TRANSFER ID:AJXALAL5,3470.18,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-036,checking,2026-10-29,MOBILE DEPOSIT REF NUMBER 87942634,4926.21,Service Revenue,high,vendor memory,no,,MOBILE DEPOSIT REF NUMBER
+checking-2026-10-037,checking,2026-10-29,STRIPE DES:TRANSFER ID:V2G52DW1,3106.29,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-038,checking,2026-10-30,STRIPE DES:TRANSFER ID:75ALXLOZ,2970.60,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER
+checking-2026-10-039,checking,2026-10-31,ADP TAX DES:ADP TAX ID:F6EKSM1Q,-4346.22,Payroll Taxes,high,vendor memory,no,,ADP TAX ADP TAX
+checking-2026-10-040,checking,2026-10-31,MONTHLY SERVICE FEE,-30.00,Bank and Card Fees,high,vendor memory,no,,MONTHLY SERVICE FEE
+checking-2026-10-041,checking,2026-10-31,ADP WAGE PAY DES:WAGE PAY ID:KLR6FYVQ,-17573.30,Payroll,high,vendor memory,no,,ADP WAGE PAY WAGE PAY
+checking-2026-10-042,checking,2026-10-31,STRIPE DES:TRANSFER ID:AHT4MNMY,2590.78,Service Revenue,high,vendor memory,no,,STRIPE TRANSFER

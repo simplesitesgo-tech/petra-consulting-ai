@@ -1,0 +1,22 @@
+{
+  "client_name": "Bayside Plumbing & Drain",
+  "business_type": "Contractor (plumbing)",
+  "location": "Dublin, CA",
+  "employees": 6,
+  "is_fake_test_client": true,
+  "notes": "Fake test client. All data is made up for testing.",
+  "fake_data": {
+    "created_by": "tools/make_fake_client.py",
+    "created_at": "2026-11-16T18:42:16",
+    "months": [
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "seed": 7,
+    "transactions": 500
+  }
+}

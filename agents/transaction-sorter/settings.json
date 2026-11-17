@@ -1,0 +1,20 @@
+{
+  "_notes": "Settings for the Transaction Sorter. Change the time assumptions once you know the firm's real numbers.",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "vendors_per_ai_request": 40,
+
+  "minutes_per_transaction_by_hand": 1.5,
+  "minutes_per_statement_tie_out_by_hand": 15,
+  "minutes_per_review_item_for_human": 2,
+
+  "unusual_amount_multiplier": 3,
+  "unusual_amount_min_history": 3,
+
+  "large_purchase_amount": 5000,
+  "large_new_vendor_amount": 2500,
+  "large_purchase_skip_categories": ["Payroll", "Payroll Taxes", "Rent", "Credit Card Payment (Transfer)"],
+
+  "price_per_million_input_tokens": 4.00,
+  "price_per_million_output_tokens": 20.00
+}

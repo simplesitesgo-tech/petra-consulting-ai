@@ -1,0 +1,9 @@
+# Secrets: never upload
+.env
+.env.*
+
+# Computer clutter
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
