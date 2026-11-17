@@ -86,6 +86,7 @@ Each client has its own vendor memory file. When an agent categorizes a vendor i
 petra-consulting-ai/
   CLAUDE.md                  This file. Firm rules.
   HOW-TO-RUN.md              Plain English guide to running everything
+  PILOT-PREP.md              Open questions for Dad and decisions before any real client. Read it every session and keep it current.
   petra                      The one short command: ./petra sort CLIENT, ./petra test CLIENT, ./petra help
   .env                       Secret settings, like the Anthropic API key. Private. Never shared or uploaded.
   agents/                    One folder per agent
