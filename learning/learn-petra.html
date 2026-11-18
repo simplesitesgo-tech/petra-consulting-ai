@@ -489,6 +489,20 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
       ['The Sorter reads the client\'s files, does its job, writes new files', 'Results spreadsheet, Needs Review list, vendor memory, and a log line for every step.'],
       ['The dashboard reads the new files and updates the screen', 'You watch the agent\'s orb work, then see the results and what needs review.']
     ].map(function (s, k) { return '<div class="step"><div class="n">' + (k + 1) + '</div><div class="body"><b>' + s[0] + '</b><p class="muted">' + s[1] + '</p></div></div>'; }).join('') + '</div></div>' +
+    '<div class="card"><h2>Workflows vs. agents</h2><p>Technical people will ask which parts are "real agents". Here is the honest answer.</p>' +
+      '<div class="grid-2"><div class="callout teal"><b>Workflow</b><p class="small">Code runs fixed steps in a fixed order, like an SOP checklist. The AI, if used at all, makes one judgment at one step, and code checks the answer. Predictable, cheap, easy to audit.</p></div>' +
+      '<div class="callout"><b>Agent (tool-use loop)</b><p class="small">The AI decides which tools to use and in what order, and loops until it has an answer, like a staff accountant deciding which files to pull. Flexible, good for open-ended questions.</p></div></div>' +
+      '<div class="scroll"><table><tr><th>Part</th><th>Pattern</th><th>How the AI is used</th></tr>' + [
+        ['Importer', 'Workflow', 'No AI'],
+        ['Sorter', 'Workflow, one AI step', 'One call for brand-new vendors only, answered in a fixed form, then checked by code'],
+        ['Report Writer', 'Workflow, one AI step plus a checker', 'Writes sentences with blanks; code rejects any digit, retries once, then writes it itself'],
+        ['Exporter', 'Workflow', 'No AI'],
+        ['Onboarding', 'Workflow with AI steps', '22 fixed questions; AI may follow up and drafts the playbook; code checks the safety floor; a person approves'],
+        ['Lead Agent', 'Real agent', 'Chooses among 9 tools written by us (status, playbook, search, totals, review list, report, suggest a change, ask client, run an agent), up to 12 rounds'],
+        ['Master Agent', 'Real agent', 'Chooses among 3 tools (firm status, client status, hand to Lead), up to 10 rounds; hands detail questions to the client\'s Lead']
+      ].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="small">' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
+      '<p class="small"><b>Why:</b> anything that touches money must give the same answer every time, so it is a workflow. Only the open-ended job, answering your questions, is a real agent, and even there code checks the numbers and a person presses the button for any action.</p>' +
+      '<p class="small"><b>MCP</b> (Model Context Protocol) is a standard plug for connecting AI apps to outside tools and data, like a universal adapter. <b>Petra AI does not use MCP.</b> Every tool is written into the project itself. A QuickBooks Online connection could be a later step, only after the pilot proves accuracy and with the owner\'s written OK, because today a person always does the import.</p></div>' +
     '<div class="card"><h3>Words you will hear</h3><div class="scroll"><table>' + [
       ['Agent', 'A program with one job and its own rules, like one staff member.'],
       ['Model', 'The AI itself (Claude Haiku or Claude Opus), made by Anthropic.'],
@@ -513,6 +527,8 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
       { q: 'What does 127.0.0.1 mean for the dashboard?', options: ['It is on the public internet', 'Only this computer can open it', 'It runs in QuickBooks', 'It is a client\'s bank'], answer: 1, why: '127.0.0.1 always means "this computer". Nobody else can reach it.' },
       { q: 'Maria\'s Tacos learned that "SQ *SYSCO FOODS" is Food Costs. Where is that saved?', options: ['The Master Agent', 'Maria\'s vendor memory', 'Every client\'s vendor memory', 'The AI remembers it'], answer: 1, why: 'Vendor memory belongs to one client and is never shared. The AI itself remembers nothing between runs.' },
       { q: 'You want proof the safety rules still work after a change. What do you run?', options: ['./petra safety', './petra sort', './petra help', 'Nothing, just trust it'], answer: 0, why: './petra safety runs all 233 tests, free, with no real AI and no real data.' },
+      { q: 'Which two parts of Petra AI are real agents that choose their own tools?', options: ['Sorter and Exporter', 'Lead Agent and Master Agent', 'Importer and Report Writer', 'All of them'], answer: 1, why: 'Everything that touches money is a workflow with fixed steps. Only the Lead and Master run a tool-use loop, and code still checks their numbers.' },
+      { q: 'Does Petra AI use MCP?', options: ['Yes, for every agent', 'No, every tool is written into the project', 'Only for QuickBooks'], answer: 1, why: 'MCP is a standard plug for outside tools. Petra\'s tools are its own code, and nothing connects to QuickBooks directly.' },
       { q: 'Where would you look to see exactly when the October report was written, and by which agent?', options: ['The playbook', 'The client\'s activity log', 'The chart of accounts', 'Vendor memory'], answer: 1, why: 'The activity log records every action with a time stamp, the agent, and the details.' }
     ]);
   };
