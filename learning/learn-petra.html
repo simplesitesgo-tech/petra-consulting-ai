@@ -502,7 +502,37 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
         ['Master Agent', 'Real agent', 'Chooses among 3 tools (firm status, client status, hand to Lead), up to 10 rounds; hands detail questions to the client\'s Lead']
       ].map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="small">' + r[2] + '</td></tr>'; }).join('') + '</table></div>' +
       '<p class="small"><b>Why:</b> anything that touches money must give the same answer every time, so it is a workflow. Only the open-ended job, answering your questions, is a real agent, and even there code checks the numbers and a person presses the button for any action.</p>' +
-      '<p class="small"><b>MCP</b> (Model Context Protocol) is a standard plug for connecting AI apps to outside tools and data, like a universal adapter. <b>Petra AI does not use MCP.</b> Every tool is written into the project itself. A QuickBooks Online connection could be a later step, only after the pilot proves accuracy and with the owner\'s written OK, because today a person always does the import.</p></div>' +
+      '<p class="small"><b>Does Petra use MCP?</b> Not today. Every tool is written into the project itself. See "MCP explained" below.</p></div>' +
+    '<div class="card gold"><h2>MCP explained</h2>' +
+      '<p><b>MCP (Model Context Protocol)</b> is an open standard Anthropic released in late 2024. It is a common plug that lets an AI app connect to outside systems, the way USB-C lets one cable fit many devices.</p>' +
+      '<div class="scroll"><svg viewBox="0 0 640 230" role="img" aria-label="One AI app plugs into several MCP servers: QuickBooks, Google Drive, and Slack" style="width:100%;min-width:480px;height:auto;display:block">' +
+        '<rect x="10" y="75" width="150" height="80" rx="14" style="fill:var(--gold-soft);stroke:var(--gold)"/>' +
+        '<text x="85" y="108" text-anchor="middle" style="fill:var(--text);font:600 15px Inter,sans-serif">AI app</text>' +
+        '<text x="85" y="130" text-anchor="middle" style="fill:var(--muted);font:12px Inter,sans-serif">the MCP client</text>' +
+        '<rect x="200" y="96" width="70" height="38" rx="8" style="fill:var(--chip);stroke:var(--teal)"/>' +
+        '<text x="235" y="120" text-anchor="middle" style="fill:var(--teal);font:700 13px Inter,sans-serif">MCP</text>' +
+        '<line x1="160" y1="115" x2="200" y2="115" style="stroke:var(--gold);stroke-width:2"/>' +
+        [['QuickBooks', 'create invoice, run P&amp;L', 20], ['Google Drive', 'find a file, read it', 85], ['Slack', 'read, post a message', 150]].map(function (s) {
+          return '<path d="M270 115 C 320 115, 320 ' + (s[2] + 30) + ', 370 ' + (s[2] + 30) + '" style="fill:none;stroke:var(--teal);stroke-width:2"/>' +
+            '<rect x="370" y="' + s[2] + '" width="250" height="60" rx="12" style="fill:var(--chip);stroke:var(--edge)"/>' +
+            '<text x="390" y="' + (s[2] + 26) + '" style="fill:var(--text);font:600 14px Inter,sans-serif">' + s[0] + ' (MCP server)</text>' +
+            '<text x="390" y="' + (s[2] + 45) + '" style="fill:var(--muted);font:12px Inter,sans-serif">tools: ' + s[1] + '</text>';
+        }).join('') +
+      '</svg></div>' +
+      '<div class="grid-2"><div><b>The two sides</b><ul class="clean small"><li><b>MCP server:</b> wraps one system and offers a menu of tools (actions), resources (data to read), and prompts.</li><li><b>MCP client:</b> the AI app that plugs in. The AI reads the menu and picks what to use.</li></ul></div>' +
+      '<div><b>Why it matters</b><p class="small">Before MCP, every AI app built its own connection to every system: 10 apps and 10 systems meant 100 custom connections. Now each system is wrapped once and every AI app can use it. That is why AI engineers call it so important.</p></div></div>' +
+      '<h3>Why Petra does not use it yet</h3><ul class="clean small">' +
+        '<li><b>Petra\'s tools are all inside Petra.</b> The Lead\'s and Master\'s tools only read Petra\'s own client folders. Wrapping them in MCP would be like setting up a mail system between two desks in the same office.</li>' +
+        '<li><b>Only one app uses them.</b> MCP pays off when many apps share the same tools.</li>' +
+        '<li><b>The outside systems are off-limits on purpose.</b> Agents never touch QuickBooks or the bank during the pilot, and a person makes every final call.</li>' +
+        '<li><b>Every connection is another door.</b> A connector sees the data that passes through it, third-party servers are someone else\'s code, and outside data can hide instructions meant to trick an AI ("prompt injection"). With client money, fewer doors is safer until the controls are proven.</li>' +
+        '<li><b>Simpler is safer for the pilot.</b> Fewer moving parts to understand, explain, and fix.</li></ul>' +
+      '<h3>When Petra will use it</h3><div class="timeline small">' + [
+        ['Read-only QuickBooks (after the pilot)', 'Intuit publishes an official QuickBooks Online MCP server that runs on your own computer. First use: pull each client\'s chart of accounts and check that an imported month matches Petra\'s totals. Reading cannot change the books.'],
+        ['Petra as an MCP server (after the privacy decisions)', 'Offer read-only status so the regular Claude app could answer "what is on today\'s agenda?"'],
+        ['Writing to QuickBooks (much later, if ever)', 'Only as "a person presses Approve, then it posts", with the owner\'s written OK and proof from the read-only stage.']
+      ].map(function (s, k) { return '<div class="step' + (k > 0 ? ' dim' : '') + '"><div class="n">' + (k + 1) + '</div><div class="body"><b>' + s[0] + '</b><p class="muted">' + s[1] + '</p></div></div>'; }).join('') + '</div>' +
+      '<div class="callout teal small"><b>Say it in one sentence:</b> "MCP is the standard way to plug AI into outside systems. Petra\'s tools are all built in, and we deliberately keep the AI away from the bank and QuickBooks during the pilot. Our first planned MCP use is a read-only QuickBooks connection to check that the books match."</div></div>' +
     '<div class="card"><h3>Words you will hear</h3><div class="scroll"><table>' + [
       ['Agent', 'A program with one job and its own rules, like one staff member.'],
       ['Model', 'The AI itself (Claude Haiku or Claude Opus), made by Anthropic.'],
@@ -529,6 +559,7 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
       { q: 'You want proof the safety rules still work after a change. What do you run?', options: ['./petra safety', './petra sort', './petra help', 'Nothing, just trust it'], answer: 0, why: './petra safety runs all 233 tests, free, with no real AI and no real data.' },
       { q: 'Which two parts of Petra AI are real agents that choose their own tools?', options: ['Sorter and Exporter', 'Lead Agent and Master Agent', 'Importer and Report Writer', 'All of them'], answer: 1, why: 'Everything that touches money is a workflow with fixed steps. Only the Lead and Master run a tool-use loop, and code still checks their numbers.' },
       { q: 'Does Petra AI use MCP?', options: ['Yes, for every agent', 'No, every tool is written into the project', 'Only for QuickBooks'], answer: 1, why: 'MCP is a standard plug for outside tools. Petra\'s tools are its own code, and nothing connects to QuickBooks directly.' },
+      { q: 'What is the first MCP connection Petra plans to use, and why that one?', options: ['Write entries straight into QuickBooks, to save time', 'Read-only QuickBooks, because reading cannot change the books', 'Connect to the bank, to skip downloads'], answer: 1, why: 'Start with read-only: pull the chart of accounts and check imports match. Writing comes much later, if ever, and only with a person approving.' },
       { q: 'Where would you look to see exactly when the October report was written, and by which agent?', options: ['The playbook', 'The client\'s activity log', 'The chart of accounts', 'Vendor memory'], answer: 1, why: 'The activity log records every action with a time stamp, the agent, and the details.' }
     ]);
   };
